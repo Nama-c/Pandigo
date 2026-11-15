@@ -28,7 +28,7 @@ Sources : addendum v1.1 du cahier des charges et document « Décisions produit 
 ### Deux remarques sur les documents
 
 0. **Le lien de « handoff » est le canevas Design** (§4.0). Le document `HANDOFF.md`, lui, a été déposé dans `docs/` le 15 novembre 2026 et analysé (§4.3). Il est antérieur à la spécification et en partie périmé : il se lit comme un recueil de propositions.
-1. **Le texte des décisions v1.2 n'est pas dans le dépôt.** Il n'existe que dans l'échange du 15 novembre. Il devrait être déposé dans `docs/` pour faire référence au même titre que le cahier des charges.
+1. **Le texte des décisions v1.2 n'est pas dans le dépôt.** Les décisions qui en dépendent et leurs ambiguïtés sont recensées dans `DECISIONS_LOG.md` §2. Il devrait être déposé dans `docs/` pour faire référence au même titre que le cahier des charges.
 2. **Collision de numérotation.** Le §3 du document v1.2 réutilise Q-06 à Q-09 pour d'autres sujets que la spécification (dans celle-ci : Q-06 heure de la transaction, Q-07 doublons, Q-08 budgets, Q-09 voix). Pour éviter toute confusion, les documents d'architecture désignent les décisions complémentaires par leur sujet : versions minimales, rapports de plantage, ressources de design, Git.
 
 ## 2. Questions nouvelles issues de l'analyse d'architecture
@@ -47,10 +47,10 @@ Priorité : **A** bloque le modèle de données ou une étape proche · **B** bl
 | N-08 | A | Solde initial : un seul, ou un par devise ? Apparaît-il dans l'historique ? Que signifie-t-il si l'utilisateur saisit ensuite des transactions antérieures ? | Conséquence directe de « devise d'origine » et de « dates passées » | Recommandation : un solde de départ par devise, sans date d'effet |
 | N-09 | A | Dictée sur Android 8 à 11 : la reconnaissance strictement locale n'y est pas garantie. Masquer « Dicter », ou accepter le moteur du système avec une information à l'utilisateur ? | Constat vérifié dans le plugin ; la décision validée interdit tout cloud non consenti | Recommandation : masquer « Dicter » quand la reconnaissance locale du français n'est pas confirmée |
 | N-10 | B | Phrase secrète : longueur ou règles minimales ? La restauration est-elle proposée dès la première utilisation, sur un nouvel appareil ? | Une phrase faible affaiblit le chiffrement ; « restaurable sur un nouvel appareil » suppose un point d'entrée | Recommandation : proposer la restauration dès l'écran de bienvenue |
-| N-11 | A | Faut-il exclure les données de Pandigo des sauvegardes du système (iCloud, sauvegarde automatique d'Android) ? | Par défaut, ces mécanismes copient la base hors du téléphone, ce qui contredit « données uniquement sur l'appareil » | Recommandation : les exclure ; la sauvegarde chiffrée de Pandigo devient le seul moyen de transfert |
-| N-12 | B | Versions minimales à figer : iOS 15 et Android 8.0 ? | Hypothèses de travail compatibles avec tous les composants vérifiés | Recommandation : les conserver ; l'enjeu est N-09, pas la compilation |
+| N-11 | ✅ Tranchée | Faut-il exclure les données de Pandigo des sauvegardes du système (iCloud, sauvegarde automatique d'Android) ? | Par défaut, ces mécanismes copient la base hors du téléphone, ce qui contredit « données uniquement sur l'appareil » | **Tranchée le 15/11/2026 (D-04)** : exclues ; la sauvegarde chiffrée de Pandigo est la méthode de référence |
+| N-12 | ✅ Tranchée | Versions minimales à figer : iOS 15 et Android 8.0 ? | Hypothèses de travail compatibles avec tous les composants vérifiés | **Tranchée le 15/11/2026 (D-05)** : iOS 15 et API 26 |
 | N-13 | A | Écrans à dessiner pour les décisions v1.1 et v1.2 (voir §4.2). Les icônes ne sont plus un manque : leur source est dans le canevas (§4.1) | Bloque l'interface de neuf fonctions validées, pas leur logique | — |
-| N-14 | A | Que versionner : les sources du canevas Design (17 fichiers, 0,4 Mo), `Pandigo.html` (14 Mo), `Pandigo.pdf` (11 Mo) ? | À décider avant le premier commit, car l'historique ne se réécrit pas sans autorisation | Recommandation révisée : versionner les sources du canevas, laisser les deux exports hors dépôt ; Git LFS devient inutile (ADR-0018) |
+| N-14 | ✅ Tranchée | Que versionner : les sources du canevas Design (17 fichiers, 0,4 Mo), `Pandigo.html` (14 Mo), `Pandigo.pdf` (11 Mo) ? | À décider avant le premier commit, car l'historique ne se réécrit pas sans autorisation | **Tranchée le 15/11/2026 (D-03)** : sources du canevas dans `design/canvas/` ; exports retirés du suivi, historique conservé |
 
 ## 3. Questions de la spécification toujours ouvertes
 
@@ -201,7 +201,7 @@ Le handoff est le document de passation rédigé pendant la conception (itérati
 | I-7 | Tokens Dart « générés » | En-tête du fichier | Aucun générateur dans le dépôt | Créer le générateur |
 | I-8 | Titre de l'historique | Onglet « Historique » | Titre d'écran « Transactions » | À trancher (annexe A5 de la spécification) |
 | I-9 | Suffixe monétaire | « FCFA » codé partout dans le prototype | Devises EUR et USD proposées | Le suffixe dépend de la devise de chaque montant |
-| I-10 | `CLAUDE.md` | « the directory is not a git repository » | Le dépôt est initialisé | Corriger à l'amorçage |
+| I-10 | `CLAUDE.md` | « the directory is not a git repository » | Le dépôt est initialisé | **Corrigé** (`feature/repository-setup`) |
 | I-11 | Tokens absents du JSON | `design-tokens.json` | Prototype : couleurs décoratives du splash (`deco1`, `deco2`), ombre de carte, ombre du segment actif | Ajouter au JSON |
 | I-12 | Noms des tokens | JSON : `statusOk`, `statusWarn`, `statusOver`, `skeleton`, `expenseBar` | Prototype : `ok`, `warn`, `over`, `skel`, `expBar` | Sans effet : les valeurs sont identiques ; garder les noms du JSON |
 | I-13 | Identifiant d'écran | Spécification : `archiveSheet` (E18) | Prototype : pas d'écran de ce nom, la confirmation dépend de l'état `archiveId` | Sans effet sur le produit |

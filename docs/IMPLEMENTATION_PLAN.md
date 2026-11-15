@@ -2,9 +2,9 @@
 
 | Élément | Valeur |
 |---|---|
-| Version | 1.0 (proposition soumise à approbation) |
+| Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Proposé** — aucune étape n'est commencée |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étape 0 en cours |
 | Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
 
 Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
@@ -25,11 +25,11 @@ L'ordre conseillé par le handoff (§14) est proche. Il place la sécurité plus
 
 | Action | Détail | Accord requis |
 |---|---|---|
-| Fichiers de dépôt | `.gitignore` et `.gitattributes` (ADR-0018) | Oui |
-| Ressources de design | Décision N-14 ; si l'option recommandée est retenue, copie des sources du canevas dans `design/canvas/`, exports HTML et PDF hors dépôt | Oui |
-| Commit initial sur `main` | Documents, design, `CLAUDE.md` ; seule exception à « aucun commit direct sur `main` » | **Oui, explicite** |
-| Branche `develop` | Créée depuis le commit initial | Oui |
-| Mise à jour de `CLAUDE.md` | Branches `bugfix/*`, priorité des décisions v1.2, renvoi vers `docs/` | Oui |
+| Fichiers de dépôt | `.gitignore` et `.gitattributes` (ADR-0018) | Fait (`feature/repository-setup`) |
+| Ressources de design | N-14 tranchée (D-03) : sources du canevas dans `design/canvas/`, exports HTML et PDF retirés du suivi, historique conservé | Fait (`feature/repository-setup`) |
+| Commit initial sur `main` | Documents, design, `CLAUDE.md` ; seule exception à « aucun commit direct sur `main` » | Fait |
+| Branche `develop` | Créée depuis le commit initial | Fait |
+| Mise à jour de `CLAUDE.md` | Branches `bugfix/*`, registre des décisions, renvoi vers `docs/` | Fait (`feature/repository-setup`) |
 
 ### Essais préalables sur appareils réels
 
@@ -45,9 +45,9 @@ Ils lèvent les incertitudes techniques avant d'engager les étapes concernées.
 ## 3. Étapes
 
 ### Étape 1 — `feature/project-scaffold`
-- **Contenu** : création du projet Flutter, identifiants d'application, versions minimales, arborescence de `ARCHITECTURE.md` §3, règles d'analyse, localisation française, polices embarquées, script de vérification, test d'architecture sur les imports.
+- **Contenu** : création du projet Flutter, identifiant `com.pandigo.app` (D-06), versions minimales iOS 15 et API 26 (D-05), exclusion des sauvegardes du système (D-04), arborescence de `ARCHITECTURE.md` §3, règles d'analyse, localisation française, polices embarquées, script de vérification, test d'architecture sur les imports.
 - **Sortie** : l'application vide se lance sur iOS et Android ; le script de vérification passe.
-- **Dépend de** : N-12 (versions minimales, hypothèses acceptables pour démarrer).
+- **Dépend de** : outils de développement iOS et Android complets sur le poste (Xcode, CocoaPods, outils Android).
 
 ### Étape 2 — `feature/design-system`
 - **Contenu** : correction de `design-tokens.json` d'après le prototype (écarts I-3 à I-5 et I-11 de `OPEN_PRODUCT_DECISIONS.md` §5) ; générateur de tokens ; alignement du thème (palette de 11 couleurs) ; extraction des icônes du canevas vers `assets/icons/` (23 icônes de catégorie depuis `CatIcon.dc.html`, icônes d'interface depuis `Prototype.dc.html`) ; composants Pdg* de l'inventaire §8.6, avec les noms et les états décrits par le handoff (§5 et §15.4) ; catalogue interne des composants en clair et en sombre.
@@ -57,7 +57,7 @@ Ils lèvent les incertitudes techniques avant d'engager les étapes concernées.
 ### Étape 3 — `feature/local-database`
 - **Contenu** : schéma version 1 de `DATA_MODEL.md`, déclencheurs, DAO, prédicats, repositories, catégories de référence ; `Money` et registre des devises ; horloge et périodes ; formatage des montants et des dates ; purge de la corbeille ; journal de diagnostic.
 - **Sortie** : tests unitaires des règles (§7.8 de la spécification) ; tests de données en mémoire ; instantané du schéma version 1.
-- **Dépend de** : approbation de `DATA_MODEL.md` et des ADR-0004 à 0010 ; essai E-4.
+- **Dépend de** : essai E-4 (`DATA_MODEL.md` et ADR-0004 à 0010 acceptés).
 
 ### Étape 4 — `feature/app-shell-onboarding`
 - **Contenu** : routeur, coquille à onglets, FAB, feuilles, toast ; splash, présentation, configuration (devise, apparence, favorites, premier budget).
@@ -131,7 +131,7 @@ Les étapes 13 et 14 ne dépendent que de l'étape 5 ; elles sont placées en fi
 
 ## 5. Ce qui peut démarrer dès l'approbation
 
-Les étapes 0 à 3 ne dépendent d'aucune décision produit ouverte ni d'aucun écran manquant. Elles peuvent commencer dès que l'architecture, le modèle de données et l'amorçage du dépôt sont approuvés.
+Les étapes 0 à 3 ne dépendent d'aucune décision produit ouverte ni d'aucun écran manquant. L'architecture et le modèle de données sont acceptés ; elles peuvent commencer dès la fin de l'amorçage du dépôt.
 
 ## 6. Définition de « terminé » pour une étape
 
