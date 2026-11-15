@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+
+# Sources du canevas Design : texte, une planche par fichier
+design/canvas/** text eol=lf
+
+# Code généré
+*.g.dart linguist-generated=true
