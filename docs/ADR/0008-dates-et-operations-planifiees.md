@@ -1,6 +1,6 @@
 # ADR-0008 — Jour civil local et opérations planifiées déduites de la date
 
-- **Statut** : proposé
+- **Statut** : accepté par le Product Owner le 15 novembre 2026
 - **Date** : 15 novembre 2026
 
 ## Contexte
