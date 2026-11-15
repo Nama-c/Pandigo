@@ -1,6 +1,6 @@
 # ADR-0007 — Montants en unités mineures, devise par ligne
 
-- **Statut** : proposé
+- **Statut** : accepté par le Product Owner le 15 novembre 2026
 - **Date** : 15 novembre 2026
 
 ## Contexte

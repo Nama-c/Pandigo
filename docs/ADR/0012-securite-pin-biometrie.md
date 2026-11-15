@@ -1,6 +1,6 @@
 # ADR-0012 — PIN, biométrie et stockage des secrets
 
-- **Statut** : proposé
+- **Statut** : accepté par le Product Owner le 15 novembre 2026
 - **Date** : 15 novembre 2026
 
 ## Contexte
