@@ -1,0 +1,143 @@
+# Pandigo — Plan d'implémentation
+
+| Élément | Valeur |
+|---|---|
+| Version | 1.0 (proposition soumise à approbation) |
+| Date | 15 novembre 2026 |
+| Statut | **Proposé** — aucune étape n'est commencée |
+| Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
+
+Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
+
+L'ordre conseillé par le handoff (§14) est proche. Il place la sécurité plus tôt, juste après la première utilisation ; ici elle vient après les fonctions de saisie et de consultation, parce que le code est facultatif et que la récupération du PIN attend un essai sur appareil et un écran à dessiner.
+
+## 1. Règles communes à toutes les étapes
+
+1. **Une étape = une branche** `feature/<nom>` créée depuis `develop`, fusionnée dans `develop` sans avance rapide.
+2. **Avant de créer une branche** : annoncer son objet et sa branche d'origine, vérifier la branche courante et l'état de l'arbre de travail.
+3. **Condition de fusion** : formatage, `flutter analyze` et `flutter test` au vert, critères de sortie de l'étape remplis, relecture du Product Owner.
+4. **Commits** au format Conventional Commits. Aucun push automatique.
+5. **Aucune règle produit inventée.** Une étape qui rencontre une question ouverte s'arrête sur ce point et le signale ; le reste de l'étape continue.
+6. **Écrans non dessinés** : la logique (domaine, données, tests) est livrée ; l'interface attend le design. Ces points sont marqués ⛔ ci-dessous.
+7. **Textes** : libellés exacts de la spécification, dans les fichiers ARB.
+
+## 2. Étape 0 — Amorçage
+
+| Action | Détail | Accord requis |
+|---|---|---|
+| Fichiers de dépôt | `.gitignore` et `.gitattributes` (ADR-0018) | Oui |
+| Ressources de design | Décision N-14 ; si l'option recommandée est retenue, copie des sources du canevas dans `design/canvas/`, exports HTML et PDF hors dépôt | Oui |
+| Commit initial sur `main` | Documents, design, `CLAUDE.md` ; seule exception à « aucun commit direct sur `main` » | **Oui, explicite** |
+| Branche `develop` | Créée depuis le commit initial | Oui |
+| Mise à jour de `CLAUDE.md` | Branches `bugfix/*`, priorité des décisions v1.2, renvoi vers `docs/` | Oui |
+
+### Essais préalables sur appareils réels
+
+Ils lèvent les incertitudes techniques avant d'engager les étapes concernées. Leur code est jetable et n'est pas fusionné.
+
+| Essai | Question | Étape qui en dépend |
+|---|---|---|
+| E-1 Voix locale | Le français est-il reconnu hors ligne sur un iPhone sous iOS 15 et sur des téléphones Android 8, 11, 12 et 14 ? | 13 |
+| E-2 Dérivation de clé | Durée d'Argon2id en Dart sur un téléphone Android d'entrée de gamme | 12 |
+| E-3 Code de l'appareil | `local_auth` propose-t-il bien le code de l'appareil sur Android 8 à 10 ? | 11 |
+| E-4 SQLite embarqué | `sqlite3` 3.x se compile-t-il pour iOS 15 et l'API 26 ? | 3 |
+
+## 3. Étapes
+
+### Étape 1 — `feature/project-scaffold`
+- **Contenu** : création du projet Flutter, identifiants d'application, versions minimales, arborescence de `ARCHITECTURE.md` §3, règles d'analyse, localisation française, polices embarquées, script de vérification, test d'architecture sur les imports.
+- **Sortie** : l'application vide se lance sur iOS et Android ; le script de vérification passe.
+- **Dépend de** : N-12 (versions minimales, hypothèses acceptables pour démarrer).
+
+### Étape 2 — `feature/design-system`
+- **Contenu** : correction de `design-tokens.json` d'après le prototype (écarts I-3 à I-5 et I-11 de `OPEN_PRODUCT_DECISIONS.md` §5) ; générateur de tokens ; alignement du thème (palette de 11 couleurs) ; extraction des icônes du canevas vers `assets/icons/` (23 icônes de catégorie depuis `CatIcon.dc.html`, icônes d'interface depuis `Prototype.dc.html`) ; composants Pdg* de l'inventaire §8.6, avec les noms et les états décrits par le handoff (§5 et §15.4) ; catalogue interne des composants en clair et en sombre.
+- **Sortie** : chaque composant a un test de widget dans les deux thèmes ; images de référence pour les composants complexes ; comparaison visuelle avec le prototype sur appareil.
+- **Dépend de** : rien d'extérieur. Les icônes et les valeurs sont dans le canevas (ADR-0016).
+
+### Étape 3 — `feature/local-database`
+- **Contenu** : schéma version 1 de `DATA_MODEL.md`, déclencheurs, DAO, prédicats, repositories, catégories de référence ; `Money` et registre des devises ; horloge et périodes ; formatage des montants et des dates ; purge de la corbeille ; journal de diagnostic.
+- **Sortie** : tests unitaires des règles (§7.8 de la spécification) ; tests de données en mémoire ; instantané du schéma version 1.
+- **Dépend de** : approbation de `DATA_MODEL.md` et des ADR-0004 à 0010 ; essai E-4.
+
+### Étape 4 — `feature/app-shell-onboarding`
+- **Contenu** : routeur, coquille à onglets, FAB, feuilles, toast ; splash, présentation, configuration (devise, apparence, favorites, premier budget).
+- **Sortie** : parcours A.
+- ⛔ Saisie du solde initial pendant la configuration : écran non dessiné.
+
+### Étape 5 — `feature/transactions`
+- **Contenu** : E08, E09, E11, E06, E07 ; création, modification, recherche, filtres, totaux selon le filtre.
+- **Sortie** : parcours B et D.
+- ⛔ Sélecteur de date, confirmation de suppression, corbeille, liste des opérations planifiées : non dessinés (N-05, N-07, N-13).
+
+### Étape 6 — `feature/categories`
+- **Contenu** : E16, E17, E18 ; archivage, restauration, anti-doublon, création depuis une saisie.
+- **Sortie** : parcours E.
+
+### Étape 7 — `feature/budgets`
+- **Contenu** : E12, E13 ; statuts, repère du jour, aperçu d'impact dans le formulaire, toast de statut.
+- **Sortie** : parcours F.
+- ⛔ Modification, suspension, suppression : logique livrée, écrans non dessinés. Règles de rétroactivité : N-06.
+
+### Étape 8 — `feature/dashboard`
+- **Contenu** : E05 complet, états vide, chargement, erreur.
+- **Dépend de** : N-01 pour l'affichage en présence de plusieurs devises ; à défaut, seule la devise principale est affichée et le cas est signalé.
+
+### Étape 9 — `feature/statistics`
+- **Contenu** : E14, cinq graphiques, comparaisons.
+- **Sortie** : parcours G, sur données réelles et non sur l'historique fictif du prototype.
+
+### Étape 10 — `feature/settings-export`
+- **Contenu** : E15, export CSV, export du rapport de diagnostic.
+- **Sortie** : parcours H.
+- **Dépend de** : Q-11 (format CSV).
+- ⛔ Changement de devise, solde initial dans les paramètres : non dessinés (N-03, N-08).
+
+### Étape 11 — `feature/security`
+- **Contenu** : E19 à E23, E04, verrouillage automatique, biométrie, essais et blocage, récupération du PIN.
+- **Sortie** : parcours I et J.
+- **Dépend de** : essai E-3 ; Q-18, Q-19, N-04.
+- ⛔ Parcours « PIN oublié » : non dessiné.
+
+### Étape 12 — `feature/backup-restore`
+- **Contenu** : codec de sauvegarde, chiffrement, restauration par remplacement, sauvegarde de sécurité préalable.
+- **Sortie** : tests du codec (aller-retour, altération, mauvaise phrase, version trop récente) ; test de restauration atomique.
+- **Dépend de** : essai E-2 ; approbation d'ADR-0013 ; N-10.
+- ⛔ Tous les écrans de sauvegarde et de restauration : non dessinés.
+
+### Étape 13 — `feature/voice-entry`
+- **Contenu** : parseur et son corpus, machine d'états, adaptateur de reconnaissance locale, E10, permissions.
+- **Sortie** : parcours C.
+- **Dépend de** : essai E-1 ; N-09 ; Q-22, Q-23, Q-25.
+- **Ordre interne** : parseur et tests, puis machine d'états, puis interface.
+
+### Étape 14 — `feature/payment-detection`
+- **Contenu** : service Android, file de suggestions, E24, carte de suggestion.
+- **Dépend de** : Q-07, Q-24.
+
+### Étape 15 — `release/1.0.0`
+- **Contenu** : passe d'accessibilité, mode clair, états limites, parcours A à J sur appareils, numéro de version.
+- **Sortie** : fusion dans `main` avec l'étiquette `v1.0.0`, puis dans `develop`.
+
+## 4. Dépendances entre étapes
+
+```
+0 ─► 1 ─► 2 ─┐
+        └► 3 ─┴► 4 ─► 5 ─► 6 ─► 7 ─► 8 ─► 9 ─► 10 ─► 11 ─► 12 ─► 15
+                      │                                      ▲
+                      └────────────► 13 ─► 14 ───────────────┘
+```
+
+Les étapes 13 et 14 ne dépendent que de l'étape 5 ; elles sont placées en fin de plan parce qu'elles portent le plus d'incertitude et attendent le plus de décisions.
+
+## 5. Ce qui peut démarrer dès l'approbation
+
+Les étapes 0 à 3 ne dépendent d'aucune décision produit ouverte ni d'aucun écran manquant. Elles peuvent commencer dès que l'architecture, le modèle de données et l'amorçage du dépôt sont approuvés.
+
+## 6. Définition de « terminé » pour une étape
+
+- Critères de sortie atteints.
+- Tests unitaires, de données et de widgets écrits pour le code livré.
+- Aucun texte en dur ; les deux thèmes vérifiés.
+- Aucune règle produit ouverte tranchée en silence : les points rencontrés sont consignés dans `OPEN_PRODUCT_DECISIONS.md`.
+- Toute migration de schéma livrée avec son instantané, son test et, si une table sauvegardée est touchée, la mise à niveau de la charge utile de sauvegarde.
+- `CLAUDE.md` mis à jour si une commande ou une convention change.

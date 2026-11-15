@@ -1,0 +1,334 @@
+{
+  "$schema": "pandigo-design-tokens/v1",
+  "meta": {
+    "product": "Pandigo",
+    "version": "1.0.0",
+    "note": "Source de vérité des tokens. Les mêmes valeurs alimentent lib/core/theme/pandigo_tokens.dart. Unités : px logiques Flutter (dp)."
+  },
+  "color": {
+    "dark": {
+      "bg": "#0A0A0F",
+      "surface": "#15151C",
+      "surface2": "#1E1E27",
+      "segTrack": "#15151C",
+      "line": "#23232E",
+      "line2": "#2A2A36",
+      "track": "#2A2A36",
+      "text": "#F3F3F7",
+      "text2": "#C4C4D2",
+      "text3": "#A3A3B3",
+      "text4": "#868696",
+      "placeholder": "#4A4A5A",
+      "primary": "#5E55F2",
+      "onPrimary": "#FFFFFF",
+      "accent": "#9C96FF",
+      "chipBg": "#2B2766",
+      "chipFg": "#C9C6FF",
+      "spark": "#D4F25C",
+      "onSpark": "#0A0A0F",
+      "income": "#57D9A3",
+      "expenseBar": "#7C74FF",
+      "statusOk": "#9C96FF",
+      "statusWarn": "#F5B13D",
+      "statusWarnBg": "#2A2213",
+      "statusOver": "#FF6B5B",
+      "statusOverText": "#FF8E81",
+      "statusOverBg": "#2A1614",
+      "statusOverLine": "#4A2622",
+      "hatch": "#5A2A26",
+      "goodBg": "#13261E",
+      "segOn": "#F3F3F7",
+      "segOnFg": "#0A0A0F",
+      "toastBg": "#F3F3F7",
+      "toastFg": "#0A0A0F",
+      "skeleton": "#17171F",
+      "skeletonHighlight": "#24242F"
+    },
+    "light": {
+      "bg": "#F5F5F8",
+      "surface": "#FFFFFF",
+      "surface2": "#F0F0F5",
+      "segTrack": "#E7E7EE",
+      "line": "#ECECF2",
+      "line2": "#DCDCE5",
+      "track": "#E6E6EE",
+      "text": "#0E0E14",
+      "text2": "#34343F",
+      "text3": "#5B5B6B",
+      "text4": "#6E6E7E",
+      "placeholder": "#B4B4C2",
+      "primary": "#5E55F2",
+      "onPrimary": "#FFFFFF",
+      "accent": "#4B42DE",
+      "chipBg": "#E8E6FF",
+      "chipFg": "#3F36C9",
+      "spark": "#D4F25C",
+      "onSpark": "#0A0A0F",
+      "income": "#14855A",
+      "expenseBar": "#6D64F5",
+      "statusOk": "#5E55F2",
+      "statusWarn": "#A86A00",
+      "statusWarnBg": "#FFF4DD",
+      "statusOver": "#D23F31",
+      "statusOverText": "#C4382B",
+      "statusOverBg": "#FDECEA",
+      "statusOverLine": "#F5C7C1",
+      "hatch": "#F7C9C3",
+      "goodBg": "#E3F6EC",
+      "segOn": "#FFFFFF",
+      "segOnFg": "#0E0E14",
+      "toastBg": "#0E0E14",
+      "toastFg": "#F5F5F8",
+      "skeleton": "#ECECF2",
+      "skeletonHighlight": "#F7F7FA"
+    },
+    "category": {
+      "dark": {
+        "food": "#F59E5B",
+        "transport": "#4FA3F7",
+        "leisure": "#E66BA8",
+        "bills": "#3CC6B0",
+        "shopping": "#A78BFA",
+        "health": "#F4D35E",
+        "communication": "#8A93A6",
+        "income": "#57D9A3",
+        "rest": "#4A4A5A"
+      },
+      "light": {
+        "food": "#E0782A",
+        "transport": "#2F7FD6",
+        "leisure": "#CF4A8D",
+        "bills": "#169C86",
+        "shopping": "#7B5BE0",
+        "health": "#B8930A",
+        "communication": "#677085",
+        "income": "#14855A",
+        "rest": "#B4B4C2"
+      },
+      "tintOpacity": {
+        "iconBackground": 0.16,
+        "selectedTile": 0.12
+      }
+    },
+    "brand": {
+      "indigo": "#5E55F2",
+      "lime": "#D4F25C",
+      "ink": "#0A0A0F",
+      "white": "#FFFFFF"
+    },
+    "categoryPalette": {
+      "note": "Itération 03 : couleurs choisies pour les catégories (prédéfinies et personnalisées). Remplace l’association fixe catégorie → couleur ; stocker color_key en base.",
+      "dark": {
+        "orange": "#F59E5B",
+        "blue": "#4FA3F7",
+        "pink": "#E66BA8",
+        "teal": "#3CC6B0",
+        "violet": "#A78BFA",
+        "yellow": "#F4D35E",
+        "green": "#57D9A3",
+        "cyan": "#38BDF8",
+        "indigo": "#8B85FF",
+        "brown": "#C8946A",
+        "slate": "#8A93A6"
+      },
+      "light": {
+        "orange": "#E0782A",
+        "blue": "#2F7FD6",
+        "pink": "#CF4A8D",
+        "teal": "#169C86",
+        "violet": "#7B5BE0",
+        "yellow": "#B8930A",
+        "green": "#14855A",
+        "cyan": "#0E8FC7",
+        "indigo": "#5E55F2",
+        "brown": "#9A6532",
+        "slate": "#677085"
+      }
+    }
+  },
+  "typography": {
+    "fontFamilies": {
+      "display": "Space Grotesk",
+      "text": "Inter"
+    },
+    "numerals": "tabular (FontFeature.tabularFigures) sur tous les montants",
+    "styles": {
+      "amountXL": {
+        "family": "display",
+        "size": 38,
+        "height": 1.05,
+        "weight": 600,
+        "letterSpacing": -0.76
+      },
+      "amountHero": {
+        "family": "display",
+        "size": 56,
+        "height": 1.0,
+        "weight": 600,
+        "letterSpacing": -1.68
+      },
+      "titleLarge": {
+        "family": "display",
+        "size": 32,
+        "height": 1.25,
+        "weight": 700,
+        "letterSpacing": -0.64
+      },
+      "titleOnb": {
+        "family": "display",
+        "size": 28,
+        "height": 1.15,
+        "weight": 700,
+        "letterSpacing": -0.56
+      },
+      "titleMedium": {
+        "family": "display",
+        "size": 18,
+        "height": 1.3,
+        "weight": 600,
+        "letterSpacing": 0
+      },
+      "amountMedium": {
+        "family": "display",
+        "size": 16,
+        "height": 1.3,
+        "weight": 600,
+        "letterSpacing": 0
+      },
+      "body": {
+        "family": "text",
+        "size": 15,
+        "height": 1.47,
+        "weight": 500,
+        "letterSpacing": 0
+      },
+      "bodyRegular": {
+        "family": "text",
+        "size": 15,
+        "height": 1.5,
+        "weight": 400,
+        "letterSpacing": 0
+      },
+      "subtle": {
+        "family": "text",
+        "size": 13,
+        "height": 1.38,
+        "weight": 400,
+        "letterSpacing": 0
+      },
+      "button": {
+        "family": "text",
+        "size": 16,
+        "height": 1.25,
+        "weight": 600,
+        "letterSpacing": 0
+      },
+      "overline": {
+        "family": "text",
+        "size": 11,
+        "height": 1.27,
+        "weight": 600,
+        "letterSpacing": 0.88,
+        "uppercase": true
+      },
+      "tabLabel": {
+        "family": "text",
+        "size": 10,
+        "height": 1.2,
+        "weight": 500,
+        "letterSpacing": 0
+      }
+    }
+  },
+  "spacing": {
+    "xxs": 4,
+    "xs": 8,
+    "sm": 12,
+    "md": 16,
+    "lg": 20,
+    "xl": 24,
+    "xxl": 32,
+    "screenGutter": 20,
+    "cardPadding": 16,
+    "sectionGap": 16
+  },
+  "radius": {
+    "xs": 6,
+    "sm": 10,
+    "md": 14,
+    "lg": 16,
+    "xl": 20,
+    "tabBar": 22,
+    "pinKey": 36,
+    "pill": 999
+  },
+  "size": {
+    "touchMin": 44,
+    "iconButton": 44,
+    "buttonHeight": 54,
+    "fieldHeight": 50,
+    "segmentedHeight": 44,
+    "chipHeight": 36,
+    "categoryIcon": 38,
+    "categoryTile": [
+      74,
+      72
+    ],
+    "keypadKey": 52,
+    "pinKey": 72,
+    "tabBarHeight": 66,
+    "fab": 50,
+    "progressBar": 8,
+    "progressBarSummary": 10,
+    "ringGauge": 78,
+    "donut": 168
+  },
+  "elevation": {
+    "dark": "Aucune ombre : l’élévation se lit par la surface (bg → surface → surface2).",
+    "light": {
+      "card": "0 1px 2px rgba(14,14,20,0.05)",
+      "segOn": "0 1px 3px rgba(14,14,20,0.12)",
+      "toast": "0 8px 24px rgba(0,0,0,0.30)"
+    }
+  },
+  "motion": {
+    "screenEnter": {
+      "durationMs": 280,
+      "curve": "easeOut",
+      "offsetY": 6
+    },
+    "sheetEnter": {
+      "durationMs": 340,
+      "curve": "cubic(0.2,0.8,0.2,1)",
+      "offsetY": 48
+    },
+    "segmented": {
+      "durationMs": 200,
+      "curve": "easeInOut"
+    },
+    "toast": {
+      "visibleMs": 2800
+    },
+    "pinShake": {
+      "durationMs": 420
+    },
+    "biometricScan": {
+      "pulseMs": 1000
+    },
+    "splash": {
+      "arcDrawMs": 1100,
+      "minVisibleMs": 1800
+    },
+    "skeletonShimmerMs": 1300
+  },
+  "budget": {
+    "warnThreshold": 0.8,
+    "overThreshold": 1.0,
+    "softLimit": true,
+    "statusColors": {
+      "ok": "statusOk",
+      "warn": "statusWarn",
+      "over": "statusOver"
+    }
+  }
+}
