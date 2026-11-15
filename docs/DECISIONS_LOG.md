@@ -1,0 +1,41 @@
+# Pandigo — Registre des décisions du Product Owner
+
+| Élément | Valeur |
+|---|---|
+| Objet | Consigner les décisions explicites du Product Owner prises après l'addendum v1.1 du cahier des charges |
+| Mise à jour | 15 novembre 2026 |
+| Règle | Ce registre ne contient que des décisions énoncées explicitement par le Product Owner. Il ne reconstitue aucun document absent et n'invente aucune règle |
+
+Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécification v1.0 ; les ADR acceptés (`docs/ADR/`) en sont la traduction technique.
+
+## 1. Décisions consignées
+
+| ID | Date | Sujet | Décision | Effet |
+|---|---|---|---|---|
+| D-01 | 15/11/2026 | Architecture | Les 18 ADR (0001 à 0018) sont acceptés et font référence. | `docs/ADR/README.md` |
+| D-02 | 15/11/2026 | Suppression des transactions | Suppression logique, restauration possible pendant 30 jours, puis purge définitive. Aucune transaction active n'est jamais supprimée automatiquement. | Addendum v1.1 (Q-01, §2.1, §3) aligné ; ADR-0006 |
+| D-03 | 15/11/2026 | Exports du canevas dans Git | L'historique existant est conservé, sans réécriture. `design/Pandigo.html` et `design/Pandigo.pdf` sont retirés du suivi pour les commits suivants et restent sur le poste. Les sources du canevas sont versionnées dans `design/canvas/`. | ADR-0018, option V ; N-14 tranchée |
+| D-04 | 15/11/2026 | Sauvegardes du système | Les données de Pandigo sont exclues des sauvegardes automatiques du système. Android : `allowBackup` et règles d'extraction des données configurés en conséquence. iOS : données sensibles exclues des sauvegardes iCloud. La sauvegarde chiffrée de Pandigo reste la méthode de sauvegarde de référence. | N-11 tranchée ; appliqué dans `feature/project-scaffold` |
+| D-05 | 15/11/2026 | Versions minimales | iOS 15 ; Android 8.0 (API 26). | N-12 tranchée ; ADR-0017 |
+| D-06 | 15/11/2026 | Identifiant de l'application | `com.pandigo.app` : `applicationId` et `namespace` Android, Bundle Identifier iOS. | Appliqué dans `feature/project-scaffold` |
+| D-07 | 15/11/2026 | Statut des documents d'architecture | `ARCHITECTURE.md`, `DATA_MODEL.md`, `TECH_STACK.md` et `IMPLEMENTATION_PLAN.md` sont acceptés : ils détaillent les ADR acceptés. Les points marqués **[O]** restent ouverts. | Statuts harmonisés |
+
+## 2. Décisions issues du document « Décisions produit » v1.2, dont le texte manque
+
+Les ADR citent comme validées **[V]** des décisions d'un document « Décisions produit et questions tranchées » v1.2 du 15 novembre 2026. **Ce document n'est pas dans le dépôt.** Les ADR qui les citent sont acceptés (D-01) ; leur contenu technique fait donc référence. Le texte source de la décision produit reste à déposer.
+
+| Décision citée | ADR | Ce que dit l'addendum v1.1 | Ambiguïté à lever |
+|---|---|---|---|
+| Suppression logique, 30 jours, purge | 0006 | « Ne jamais purger automatiquement » ; choix logique ou physique laissé à la conception | **Levée** par D-02 |
+| Chaque transaction garde sa devise ; aucune conversion ; jamais d'addition entre devises ; aucun taux inventé | 0007 | « Règle recommandée à confirmer » (§2.3) | Confirmer que la recommandation v1.1 est devenue une décision |
+| Transaction future = opération planifiée, consultable à part, hors budgets et statistiques, non récurrente | 0008 | « Règle à définir » (§2.5) | Confirmer |
+| Solde initial positif, nul ou négatif ; modification traçable | 0009 | Modifier ou remplacer l'ouverture « reste à spécifier » (§2.2) | Confirmer |
+| Aucun prestataire vocal cloud en V1, point d'extension pour plus tard | 0011 | Une option cloud peut être proposée après consentement (Q-09) | Compatibles si la V1 ne livre simplement pas l'option cloud ; confirmer |
+| Restauration par remplacement après confirmation, sauvegarde de sécurité proposée, aucune fusion, phrase secrète indépendante du PIN | 0013 | « Remplacement ou fusion à spécifier » (§2.8) | Confirmer |
+| Aucun service distant de rapport de plantage ; journaux locaux ; export volontaire | 0015 | Non traité | Confirmer |
+| Branches `bugfix/*` dans Git Flow | 0018 | Non traité ; absent de la version initiale de `CLAUDE.md` | Couvert par l'ADR accepté ; confirmer |
+| La sauvegarde contient la corbeille (option 1) | 0006 | Non traité | L'ADR retient l'option 1 mais la cite parmi les points restant ouverts (N-07) |
+
+**Collision de numérotation** : le §3 du document v1.2 réutilise Q-06 à Q-09 pour d'autres sujets que la spécification. Les documents du dépôt désignent ces décisions par leur sujet, jamais par ces numéros.
+
+Les questions encore ouvertes sont suivies dans `OPEN_PRODUCT_DECISIONS.md`.
