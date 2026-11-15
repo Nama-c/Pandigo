@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pandigo — Première utilisation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 3066px; height: 1000px; box-sizing: border-box; padding: 48px; background: #101016; font-family: Inter, system-ui, sans-serif; color: #F3F3F7; display: flex; gap: 40px">
+  <sc-for list="{{screens}}" as="sc" hint-placeholder-count="7">
+    <div style="display: flex; flex-direction: column; gap: 16px; flex: none">
+      <div style="display: flex; flex-direction: column; gap: 4px; height: 44px">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">{{sc.title}}</span>
+        <span style="font-size: 13px; color: #A3A3B3">{{sc.note}}</span>
+      </div>
+      <div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; border: 1px solid #2A2A36">
+        <dc-import name="Prototype" start="{{sc.start}}" platform="{{sc.platform}}" theme="{{sc.theme}}" hint-size="390px,844px"></dc-import>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3066,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      screens: [
+        { title: "Intro 1 · Bienvenue", note: "Proposition de valeur", start: "onboarding-1", platform: "Android", theme: "Sombre" },
+        { title: "Intro 2 · Comprendre", note: "Catégories, budgets, alertes", start: "onboarding-2", platform: "Android", theme: "Sombre" },
+        { title: "Intro 3 · Saisir", note: "Clavier ou voix, toujours vérifié", start: "onboarding-3", platform: "Android", theme: "Sombre" },
+        { title: "Config 1/3 · Devise", note: "XOF par défaut + apparence", start: "config-devise", platform: "Android", theme: "Sombre" },
+        { title: "Config 2/3 · Catégories", note: "Favorites, facultatif", start: "config-categories", platform: "Android", theme: "Sombre" },
+        { title: "Config 3/3 · Budget", note: "Premier budget, facultatif", start: "config-budget", platform: "Android", theme: "Sombre" },
+        { title: "Arrivée", note: "Tableau de bord sans données", start: "etat-vide", platform: "Android", theme: "Sombre" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

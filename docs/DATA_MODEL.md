@@ -2,9 +2,9 @@
 
 | Élément | Valeur |
 |---|---|
-| Version | 1.0 (proposition soumise à approbation) |
+| Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Proposé** |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) : ce document détaille les ADR 0001 à 0018 acceptés ; les points marqués **[O]** restent ouverts |
 | Portée | Schéma SQLite version 1, règles de calcul, contenu de la sauvegarde |
 
 Étiquettes : **[V]** décision produit validée · **[R]** recommandation technique · **[T]** détail technique à déterminer · **[O]** décision produit ouverte (voir `OPEN_PRODUCT_DECISIONS.md`).

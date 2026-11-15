@@ -5,12 +5,14 @@
 > **Statut de ce document :** cette version consolide la spécification initiale v1.0 et les décisions explicitement validées par le product owner dans la conversation du 15 novembre 2026. En cas de contradiction avec une ancienne mention [À DÉCIDER] de la spécification v1.0, les décisions ci-dessous prévalent.
 >
 > Les décisions marquées **[VALIDÉ]** sont approuvées. Les recommandations signalées **[RECOMMANDATION À CONFIRMER]** ne deviennent pas automatiquement des exigences. Les autres questions ouvertes de la spécification initiale restent ouvertes.
+>
+> **Révision du 15 novembre 2026 :** la politique de suppression des transactions (Q-01, §2.1 et §3) est précisée par le product owner : suppression logique, restauration possible pendant 30 jours, puis purge définitive. Les décisions prises après la v1.1 sont consignées dans `docs/DECISIONS_LOG.md`.
 
 ### 1. Registre des décisions validées
 
 | ID | Sujet | Décision consolidée | Statut |
 |---|---|---|---|
-| Q-01 | Suppression d'une transaction | La suppression manuelle d'une transaction est autorisée. Elle doit être déclenchée explicitement par l'utilisateur et protégée par une confirmation. Aucune suppression automatique n'est autorisée. | **[VALIDÉ]** |
+| Q-01 | Suppression d'une transaction | La suppression manuelle d'une transaction est autorisée. Elle doit être déclenchée explicitement par l'utilisateur et protégée par une confirmation. Aucune transaction active n'est supprimée automatiquement. Une transaction supprimée est conservée en suppression logique et restaurable pendant 30 jours, puis purgée définitivement (précision du 15/11/2026). | **[VALIDÉ]** |
 | Q-02 | Solde initial | Un solde initial est facultatif. Il peut être défini pendant la configuration initiale ou ultérieurement dans les paramètres. Il est représenté par une opération d'ouverture distincte, et non par un revenu ordinaire. Il est exclu des statistiques de revenus et dépenses ordinaires. | **[VALIDÉ]** |
 | Q-03 | Changement de devise | L'utilisateur peut changer la devise de référence de l'application après la configuration initiale. | **[VALIDÉ]** |
 | Q-04 | PIN oublié | L'utilisateur peut s'authentifier au moyen du mécanisme de sécurité de l'appareil (identifiants de l'appareil et/ou biométrie système, selon les capacités disponibles), puis définir un nouveau PIN Pandigo. | **[VALIDÉ]** |
@@ -25,8 +27,8 @@
 
 - Une transaction peut être supprimée à la demande explicite de l'utilisateur.
 - Une confirmation doit prévenir l'utilisateur avant suppression.
-- Le système ne doit jamais purger automatiquement l'historique.
-- Le comportement exact de persistance (suppression physique ou logique) relève de la conception technique. Il devra être choisi en tenant compte de l'intégrité locale et d'une éventuelle synchronisation future.
+- Aucune transaction active n'est jamais supprimée automatiquement : le système ne purge pas l'historique de lui-même.
+- La suppression est **logique** : la transaction disparaît immédiatement des calculs, budgets, statistiques et historiques actifs, et reste restaurable pendant **30 jours**. Passé ce délai, elle est **purgée définitivement**. Seules les transactions supprimées par l'utilisateur peuvent être purgées. **[VALIDÉ — 15/11/2026]** (mise en œuvre : ADR-0006)
 - La suppression d'une transaction ne doit pas supprimer sa catégorie ni les autres transactions associées.
 
 #### 2.2 Solde initial — Q-02
@@ -100,7 +102,7 @@
 
 Les fonctionnalités suivantes sont ajoutées ou précisées dans le périmètre V1 :
 
-1. Suppression manuelle confirmée des transactions.
+1. Suppression manuelle confirmée des transactions : suppression logique, restauration possible pendant 30 jours, puis purge définitive.
 2. Solde initial facultatif, représenté séparément et exclu des revenus ordinaires.
 3. Changement de devise de référence (règles de conversion et d'historique à préciser).
 4. Sélecteur de date permettant les dates passées et futures.

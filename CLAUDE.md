@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-Pandigo is a personal-finance mobile app (French UI, XOF/FCFA by default, West Africa focus) to be built as a single **Flutter/Dart** codebase for iOS and Android. **No application code exists yet**: there is no `pubspec.yaml`, no `lib/`, no tests, and the directory is not a git repository. The repo currently holds only the design handoff and the requirements. There are therefore no build, lint or test commands until the Flutter project is scaffolded; add them here when it is.
+Pandigo is a personal-finance mobile app (French UI, XOF/FCFA by default, West Africa focus) to be built as a single **Flutter/Dart** codebase for iOS and Android. **No application code exists yet**: there is no `pubspec.yaml`, no `lib/` and no tests. The Git repository (Git Flow, no remote) holds the requirements, the architecture (`docs/`, 18 accepted ADRs) and the design sources. There are therefore no build, lint or test commands until the Flutter project is scaffolded (step 1, `feature/project-scaffold`); add them here when it is.
+
+Fixed platform decisions (`docs/DECISIONS_LOG.md`): application id **`com.pandigo.app`** (Android `applicationId` and `namespace`, iOS Bundle Identifier); minimum **iOS 15** and **Android 8.0 (API 26)**; Pandigo data is **excluded from system backups** (Android `allowBackup` and data extraction rules, iOS iCloud exclusion of sensitive data), Pandigo's own encrypted backup being the reference. Flutter 3.44.x or later (3.44.6 installed).
 
 All specification documents are written in French, and every user-facing string in the app is French. Exact labels are quoted in the spec between « » and should be reused verbatim.
 
@@ -12,18 +14,23 @@ All specification documents are written in French, and every user-facing string 
 
 | File | Role |
 |---|---|
-| `docs/PANDIGO_CAHIER_DES_CHARGES_CONSOLIDE_v1.1.md` | **Authoritative.** Lines 1–170 are the v1.1 decision addendum; the rest is a verbatim copy of the v1.0 spec. |
+| `docs/PANDIGO_CAHIER_DES_CHARGES_CONSOLIDE_v1.1.md` | **Authoritative.** Everything before the heading « Spécification initiale v1.0 » is the v1.1 decision addendum (revised on 15 Nov 2026 for the deletion policy); the rest is a verbatim copy of the v1.0 spec. |
+| `docs/DECISIONS_LOG.md` | Product Owner decisions made after v1.1 (D-01…), and the decisions ADRs cite from the missing v1.2 document, with their ambiguities. |
+| `docs/ADR/` | 18 accepted architecture decision records. An accepted ADR is never edited; a change needs a new ADR. |
+| `docs/ARCHITECTURE.md`, `DATA_MODEL.md`, `TECH_STACK.md`, `IMPLEMENTATION_PLAN.md` | Accepted architecture, SQLite schema v1, packages, implementation steps 0–15. |
+| `docs/OPEN_PRODUCT_DECISIONS.md` | Open questions (N-xx, Q-xx) and known inconsistencies between artefacts (I-xx). |
+| `docs/HANDOFF.md` | Design handoff: component sheet (§5, §15.4), routes; older than the spec, partly stale, a set of proposals. |
 | `design/PANDIGO_SPECIFICATION.md` | The v1.0 spec on its own (identical to the copy embedded in the cahier des charges). Screen-by-screen audit of the prototype. |
-| `design/Pandigo.html` | Bundled interactive prototype (14 MB, single file). Source of truth for *behaviour*. Do not read it whole; open it in a browser instead. |
-| `design/Pandigo.pdf` | Static export of the design canvas (11 MB). |
+| `design/canvas/` | Sources of the Claude Design canvas (17 `*.dc.html` boards + `canvas.json`), copied from https://claude.ai/code/artifact/74a1c999-fd1a-42a4-a83e-957e0bcbbc7a. **`design/canvas/Prototype.dc.html` is the source of truth for behaviour and exact visual values**; `CatIcon.dc.html` holds the 23 category icon paths. If the canvas changes online, copy its sources again. |
+| `design/Pandigo.html`, `design/Pandigo.pdf` | Bundled and static exports of the canvas (14 MB, 11 MB). Kept locally, **not tracked** (ignored since `feature/repository-setup`; still present in commit `721597a`). |
 | `design/design-tokens.json` | Source of truth for design tokens. |
 | `design/pandigo_tokens.dart`, `design/pandigo_theme.dart` | Dart tokens and theme generated from the JSON, destined for `lib/core/theme/`. |
 | `design/assets/brand/*.svg` | Logo mark and glyph. |
 
 Precedence rules:
 
-1. The v1.1 addendum overrides v1.0 for Q-01, Q-02, Q-03, Q-04, Q-05, Q-08, Q-09 and Q-10. The v1.0 text still shows those as open (`[À DÉCIDER]`) and says things like "no deletion screen exists"; that is stale.
-2. Within v1.0, the interactive prototype beats the static V1 boards and the handoff (see Annexe A for the known discrepancies).
+1. The decisions register and the v1.1 addendum override v1.0 (for v1.1: Q-01, Q-02, Q-03, Q-04, Q-05, Q-08, Q-09 and Q-10). The v1.0 text still shows those as open (`[À DÉCIDER]`) and says things like "no deletion screen exists"; that is stale. Accepted ADRs are the technical translation of these decisions.
+2. Within v1.0, the interactive prototype beats the static V1 boards and the handoff (see Annexe A for the known discrepancies). For a visual value: `Prototype.dc.html`, then `design-tokens.json`, then the spec, then the handoff (ADR-0016).
 3. Anything still open (addendum §5, spec §11) or marked "à préciser" **must not be decided silently**. Ask the product owner, or flag the choice explicitly as a proposal.
 
 ### Reading the status tags
@@ -45,17 +52,18 @@ Section numbers refer to `design/PANDIGO_SPECIFICATION.md`: §2 screen inventory
 ## Product rules that shape the architecture
 
 - **Offline and local only.** SQLite is the V1 store. No account, no network dependency, no sync or remote auth in V1. Keep business logic separated from persistence so that sync can be added later (the handoff suggests UUIDs, `updated_at`, soft deletes).
-- **Amounts are integers** with no decimals, strictly positive on input, 9 digits at most; the sign comes from the transaction type. A transaction's type must match its category's type.
+- **Amounts are integers** in minor units with a currency code on every row (ADR-0007), strictly positive on input, 9 digits at most; the sign comes from the transaction type. XOF has no decimals; decimal entry for EUR/USD is open (N-02). A transaction's type must match its category's type.
 - **Budgets are soft limits.** Expense categories only, at most one per (category, period), weekly (Monday–Sunday) or monthly. Warn at 80 %, over at 100 %; an entry is never blocked. Budgets can be edited, suspended and deleted (v1.1).
 - **Categories are never deleted**, only archived; an archived category stays attached to its past transactions. Type is immutable, names are 1–24 characters and unique per type on the normalised name (archived included). 9 expense and 5 income categories are predefined; custom ones pick from 22 icons and an 11-colour palette.
-- **Balance** = opening balance + all income − all expenses, across all dates. The optional opening balance (v1.1) is a distinct "ouverture de solde" operation and must be excluded from income indicators and statistics.
-- **Nothing is saved without explicit confirmation** from voice entry or Android payment detection. No automatic deletion of history, ever; manual deletion of a transaction is allowed with confirmation (v1.1).
-- **Voice entry is an input method, not an assistant.** Speech recognition (audio → text) and the transaction parser (text → structured data) must be separate contracts. Recognition is on-device first; cloud only after explicit consent; manual entry always remains available. The parser is deterministic, never invents an amount, and asks for clarification when the amount is missing.
+- **Balance** = current opening balance + realised income − realised expenses, across all dates, per currency (ADR-0008, ADR-0009). The optional opening balance (v1.1) is a distinct "ouverture de solde" operation, stored in its own append-only table, and must be excluded from income indicators and statistics.
+- **Nothing is saved without explicit confirmation** from voice entry or Android payment detection. Deletion (validated 15 Nov 2026): manual with confirmation, **logical**, restorable for **30 days**, then **purged permanently**; an active transaction is never deleted automatically (ADR-0006).
+- **Voice entry is an input method, not an assistant.** Speech recognition (audio → text) and the transaction parser (text → structured data) must be separate contracts. Recognition is on-device first; no cloud provider ships in V1, only an extension point for a later consented one (ADR-0011); manual entry always remains available. The parser is deterministic, never invents an amount, and asks for clarification when the amount is missing.
 - **PIN and biometrics are optional and never imposed**; biometrics requires a PIN. The PIN locks the UI only and the app must never imply that it encrypts the data. Forgotten-PIN recovery goes through device authentication (v1.1).
-- **Dates**: any past or future date can be chosen (v1.1). How future transactions count in budgets and statistics is still open.
-- **Currency**: XOF by default and changeable later (v1.1), but no conversion engine exists and the rule for historical amounts is only a recommendation awaiting confirmation. The prototype hard-codes "FCFA" everywhere.
-- **Backup**: V1 includes a versioned, encrypted full-backup file plus restore, distinct from the CSV export (v1.1). Use an established cryptographic scheme; replace-versus-merge behaviour on restore is still open.
+- **Dates**: any past or future date can be chosen (v1.1). A future-dated transaction is a planned operation, derived from the date, excluded from balance, budgets and statistics until its day (ADR-0008). Its screen is open (N-05).
+- **Currency**: XOF by default and changeable later (v1.1). Each transaction keeps its original currency, nothing is converted and amounts of different currencies are never added (ADR-0007). Multi-currency display and the currency list are open (N-01, N-03). The prototype hard-codes "FCFA" everywhere.
+- **Backup**: V1 includes a versioned, encrypted full-backup file plus restore, distinct from the CSV export (v1.1). Use an established cryptographic scheme; restore replaces the local data after confirmation, never merges (ADR-0013).
 - **Android only**: optional payment detection via notification access, producing suggestions to confirm. It must not be presented as a bank integration, and no third-party logos are used.
+- Several of these rules (ADR-0007, 0008, 0009, 0011, 0013, 0015) come from a v1.2 decision document that is **not in the repository**. They stand through the accepted ADRs; `docs/DECISIONS_LOG.md` §2 lists the ambiguities. Do not reconstruct that document.
 
 ## UI and theming
 
@@ -80,7 +88,8 @@ Use the following branch structure:
 
 - `main`: production-ready and stable code only.
 - `develop`: integration branch for approved development work.
-- `feature/<name>`: new features and functionality.
+- `feature/<name>`: new features and functionality, documentation and architecture changes.
+- `bugfix/<name>`: ordinary fixes, from `develop` back into `develop` (ADR-0018).
 - `release/<version>`: release preparation, stabilization and final testing.
 - `hotfix/<name>`: urgent fixes for production issues.
 
@@ -95,6 +104,7 @@ Use the following branch structure:
 7. Never force-push or rewrite shared branch history without explicit authorization.
 8. Never merge untested code.
 9. Use meaningful, consistent commit messages following Conventional Commits.
+10. Merge without fast-forward (`--no-ff`) to keep branch history; tag releases `vX.Y.Z` on `main`. With no remote, review means validation by the Product Owner.
 
 ### Commit message convention
 
@@ -133,7 +143,7 @@ Do not automatically push to a remote repository.
 
 ### Initial repository setup
 
-If `develop` does not exist, create it from the initial `main` branch after the initial repository state has been reviewed.
+Done on 15 Nov 2026: initial commit on `main` (the only direct commit allowed there), then `develop`. `.gitignore` and `.gitattributes` follow ADR-0018. If `develop` is ever missing, recreate it from `main` after reviewing the repository state.
 
 Do not assume that the repository is empty or that no commits exist. Inspect its current state first.
 

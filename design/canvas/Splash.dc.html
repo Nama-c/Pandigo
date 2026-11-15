@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pandigo — Splash</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#9C96FF}a:hover{color:#C9C6FF}
+@keyframes pdg-draw{from{stroke-dashoffset:89}to{stroke-dashoffset:0}}
+@keyframes pdg-pop{0%,70%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes pdg-rise{0%,40%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.pdg-arc{stroke-dasharray:89;animation:pdg-draw 1.1s cubic-bezier(.6,0,.2,1) both}
+.pdg-dot{transform-origin:47.5px 57.7px;animation:pdg-pop 1.3s cubic-bezier(.3,1.4,.5,1) both}
+.pdg-word{animation:pdg-rise 1.4s ease-out both}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0A0A0F; color: #F3F3F7; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center">
+  <svg width="620" height="620" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; left: -115px; top: 112px">
+    <path d="M39 43 A17 17 0 1 1 47.5 57.7" fill="none" stroke="#14141E" stroke-width="0.6"></path>
+    <path d="M30 43 A26 26 0 1 1 43 65.5" fill="none" stroke="#111119" stroke-width="0.4"></path>
+  </svg>
+
+  <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: -40px">
+    <svg width="112" height="112" viewBox="0 0 100 100" role="img" aria-label="Pandigo">
+      <rect width="100" height="100" rx="24" fill="#5E55F2"></rect>
+      <rect x="27" y="25" width="12" height="51" rx="6" fill="#FFFFFF"></rect>
+      <path class="pdg-arc" d="M39 43 A17 17 0 1 1 47.5 57.7" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"></path>
+      <circle class="pdg-dot" cx="47.5" cy="57.7" r="5.5" fill="#D4F25C"></circle>
+    </svg>
+    <div class="pdg-word" style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+      <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1">pandigo</div>
+      <div style="font-size: 15px; color: #A3A3B3">Vos finances, en clair.</div>
+    </div>
+  </div>
+
+  <div style="position: absolute; bottom: 64px; left: 0; right: 0; display: flex; justify-content: center">
+    <div style="width: 40px; height: 4px; border-radius: 2px; background: #1E1E27; overflow: hidden"><div style="width: 60%; height: 4px; border-radius: 2px; background: #5E55F2"></div></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

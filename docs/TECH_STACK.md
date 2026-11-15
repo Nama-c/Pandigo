@@ -2,13 +2,13 @@
 
 | Élément | Valeur |
 |---|---|
-| Version | 1.0 (proposition soumise à approbation) |
+| Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Proposé** |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) : ce document détaille les ADR 0001 à 0018 acceptés ; les points marqués **[O]** restent ouverts |
 
 Étiquettes : **[V]** décision produit validée · **[R]** recommandation technique · **[T]** à déterminer par mesure ou essai.
 
-Seuls Flutter/Dart, SQLite et l'absence de service distant sont des exigences validées. **Tout le reste de ce document est une recommandation.**
+Seuls Flutter/Dart, SQLite et l'absence de service distant sont des exigences produit. Le reste est une recommandation technique, acceptée avec les ADR ; les versions de paquets se figent dans `pubspec.lock`.
 
 ## 1. Socle
 
@@ -18,8 +18,9 @@ Seuls Flutter/Dart, SQLite et l'absence de service distant sont des exigences va
 | Version installée | Flutter 3.44.6, Dart 3.12.2 (canal stable) | Constaté sur le poste |
 | Version à retenir | 3.44.x ou plus récente : `go_router`, `speech_to_text`, `flutter_svg` et `local_auth_android` exigent Flutter ≥ 3.44.0 | **[R]** |
 | Fixation de la version | Version de Flutter consignée dans le dépôt et dans `CLAUDE.md` à la création du projet | **[R]** |
-| iOS minimum | 15 (hypothèse de travail) ; Flutter exige 13 | Non figé |
-| Android minimum | 8.0 / API 26 (hypothèse de travail) ; Flutter exige API 24 | Non figé |
+| iOS minimum | 15 ; Flutter exige 13 | **[V]** figé le 15/11/2026 (D-05) |
+| Android minimum | 8.0 / API 26 ; Flutter exige API 24 | **[V]** figé le 15/11/2026 (D-05) |
+| Identifiant de l'application | `com.pandigo.app` (Android : `applicationId` et `namespace` ; iOS : Bundle Identifier) | **[V]** (D-06) |
 
 Le détail de la vérification des versions minimales est dans `ARCHITECTURE.md` §17 et ADR-0017.
 
@@ -95,7 +96,7 @@ Le handoff (`docs/HANDOFF.md` §3) propose une liste de paquets. Elle concorde a
 | Voix | Textes d'usage du micro et de la reconnaissance vocale | Permission `RECORD_AUDIO` |
 | Biométrie | Texte d'usage de Face ID | `USE_BIOMETRIC` |
 | Détection des paiements | Sans objet | Service d'écoute des notifications, en Kotlin, dans le module `payment_detection` |
-| Sauvegarde du système | Exclusion du fichier de base, selon N-11 | Sauvegarde automatique désactivée, selon N-11 |
+| Sauvegarde du système | Données sensibles exclues des sauvegardes iCloud (D-04) | `allowBackup` et règles d'extraction des données excluant Pandigo des sauvegardes (D-04) |
 | Icône d'application | `pandigo_mark.svg` | Icône adaptative à partir de `pandigo_glyph.svg` |
 
 ## 5. Outillage
