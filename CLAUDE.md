@@ -4,7 +4,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-Pandigo is a personal-finance mobile app (French UI, XOF/FCFA by default, West Africa focus) to be built as a single **Flutter/Dart** codebase for iOS and Android. **No application code exists yet**: there is no `pubspec.yaml`, no `lib/` and no tests. The Git repository (Git Flow, no remote) holds the requirements, the architecture (`docs/`, 18 accepted ADRs) and the design sources. There are therefore no build, lint or test commands until the Flutter project is scaffolded (step 1, `feature/project-scaffold`); add them here when it is.
+Pandigo is a personal-finance mobile app (French UI, XOF/FCFA by default, West Africa focus) built as a single **Flutter/Dart** codebase for iOS and Android. The Git repository (Git Flow, no remote) holds the requirements, the architecture (`docs/`, 18 accepted ADRs), the design sources and the Flutter project. The project is scaffolded (step 1 of `docs/IMPLEMENTATION_PLAN.md`): an empty French app with the theme, fonts and tests; no feature is implemented yet.
+
+## Commands
+
+```sh
+flutter pub get                          # dependencies; also generates lib/core/l10n/generated/
+tool/check.sh                            # pub get, gen-l10n, format check, analyze, all tests: run before every commit and merge
+dart format lib test                     # format
+flutter analyze                          # static analysis (design/ is excluded)
+flutter test                             # all tests
+flutter test test/theme/theme_test.dart  # a single file
+flutter test --name "thème sombre"       # tests whose name matches
+flutter build apk --debug                # Android build
+flutter build ios --debug --no-codesign  # iOS build without signing
+flutter run -d <device>                  # run on a device (flutter devices)
+```
+
+Code layout follows `docs/ARCHITECTURE.md` §3: `lib/app/` (bootstrap, `PandigoApp`), `lib/core/` (theme, l10n, later database, money, time…), `lib/features/<feature>/{domain,data,presentation}`. `test/` mirrors `lib/`. `test/architecture/` enforces the dependency rules of `ARCHITECTURE.md` §2 on imports (domain is pure Dart, `core/` never imports a feature, a feature only imports another feature's domain); a new rule goes into `test/architecture/import_rules.dart`.
+
+- Strings live in `lib/core/l10n/app_fr.arb` (French only); the generated `AppLocalizations` is not tracked.
+- `lib/core/theme/` is a copy of `design/pandigo_tokens.dart` and `design/pandigo_theme.dart`, still uncorrected; aligning it with the prototype and generating it from `design-tokens.json` is step 2.
+- Fonts are bundled in `assets/fonts/` (provenance in `assets/fonts/README.md`); no Material icon font (`uses-material-design: false`).
+- Platform settings live in `android/app/build.gradle.kts` (`minSdk = 26`, `com.pandigo.app`), `android/app/src/main/AndroidManifest.xml` and `res/xml/data_extraction_rules.xml` (system backup exclusion), `ios/Runner.xcodeproj` (iOS 15, `com.pandigo.app`) and `ios/Runner/AppDelegate.swift` (Application Support and Documents excluded from iCloud backup at launch). iOS uses Swift Package Manager, so there is no Podfile.
 
 Fixed platform decisions (`docs/DECISIONS_LOG.md`): application id **`com.pandigo.app`** (Android `applicationId` and `namespace`, iOS Bundle Identifier); minimum **iOS 15** and **Android 8.0 (API 26)**; Pandigo data is **excluded from system backups** (Android `allowBackup` and data extraction rules, iOS iCloud exclusion of sensitive data), Pandigo's own encrypted backup being the reference. Flutter 3.44.x or later (3.44.6 installed).
 
@@ -71,7 +93,7 @@ Section numbers refer to `design/PANDIGO_SPECIFICATION.md`: §2 screen inventory
 - Components read colours through `context.pdg` (`PdgColors`) and text styles through `context.pdgText` (`PdgTextStyles`), both `ThemeExtension`s defined in `pandigo_theme.dart`. Spacing, radii, sizes, motion and budget thresholds are constants in `pandigo_tokens.dart` (`PdgSpace`, `PdgRadius`, `PdgSize`, `PdgMotion`, `PdgBudgetRules`).
 - `design-tokens.json` is the source of truth; the Dart token file must not be edited by hand without updating the JSON.
 - **Known gap**: `pandigo_theme.dart` still maps one fixed colour to each of 9 `PdgCategoryKey` values. It predates the 14 predefined categories and the 11-colour palette for custom categories, and has to be aligned before the category work (spec §8.8, Annexe A6).
-- Fonts are Space Grotesk (display, amounts) and Inter (text), to be declared in `pubspec.yaml` under the family names `SpaceGrotesk` and `Inter`.
+- Fonts are Space Grotesk (display, amounts; 600, 700) and Inter (text; 400, 500, 600), declared in `pubspec.yaml` under the family names `SpaceGrotesk` and `Inter`.
 - Dark is the primary theme; Light and System are also supported and switch live.
 - Display formats: thousands separator U+202F, typographic minus U+2212 for expenses, "+" for income, no decimals, smaller grey "FCFA" suffix. Income is green; expenses use the normal text colour, deliberately not red.
 - Accessibility is a design requirement: touch targets of at least 44 dp, contrast of at least 4.5:1, `Semantics` labels, and status never conveyed by colour alone (budget states pair colour with text and hatching).
