@@ -2,7 +2,7 @@
   "$schema": "pandigo-design-tokens/v1",
   "meta": {
     "product": "Pandigo",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "note": "Source de vérité des tokens, alignée sur design/canvas/Prototype.dc.html le 16 novembre 2026. lib/core/theme/pandigo_tokens.dart est généré à partir de ce fichier par tool/generate_tokens.dart : ne jamais le modifier à la main. Unités : px logiques Flutter (dp). Couleurs : #RRGGBB ou #RRGGBBAA."
   },
   "color": {
@@ -429,7 +429,20 @@
       "arcDrawMs": 1100,
       "minVisibleMs": 1800
     },
-    "skeletonShimmerMs": 1300
+    "skeletonShimmerMs": 1300,
+    "spinner": {
+      "durationMs": 800,
+      "curve": "linear"
+    },
+    "toggle": {
+      "durationMs": 200,
+      "curve": "ease"
+    }
+  },
+  "state": {
+    "note": "Opacités d'état. pressed : retour au toucher du prototype (:active, 0,7). disabled : ligne désactivée du prototype (0,45), appliquée aussi aux boutons désactivés, que le prototype ne montre pas (proposition).",
+    "pressedOpacity": 0.7,
+    "disabledOpacity": 0.45
   },
   "budget": {
     "warnThreshold": 0.8,

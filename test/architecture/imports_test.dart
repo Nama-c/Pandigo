@@ -79,6 +79,8 @@ void main() {
       ('core/widgets/button.dart', 'core/theme/pandigo_theme.dart', true),
       ('features/budgets/domain/budget.dart', 'core/database/db.dart', false),
       ('app/app.dart', 'features/budgets/presentation/page.dart', true),
+      ('app/app.dart', 'dev/catalog_main.dart', false),
+      ('dev/catalog_main.dart', 'core/widgets/pdg_widgets.dart', true),
     ];
     for (final (source, target, allowed) in cases) {
       test('$source → $target : ${allowed ? 'autorisé' : 'interdit'}', () {

@@ -73,6 +73,16 @@ abstract final class PdgMotion {
   static const Duration splashArcDraw = Duration(milliseconds: 1100);
   static const Duration splashMinVisible = Duration(milliseconds: 1800);
   static const Duration skeletonShimmer = Duration(milliseconds: 1300);
+  static const Duration spinner = Duration(milliseconds: 800);
+  static const Curve spinnerCurve = Curves.linear;
+  static const Duration toggle = Duration(milliseconds: 200);
+  static const Curve toggleCurve = Curves.ease;
+}
+
+/// Opacités d’état (appui, désactivé).
+abstract final class PdgState {
+  static const double pressedOpacity = 0.7;
+  static const double disabledOpacity = 0.45;
 }
 
 /// Seuils d’affichage des budgets (limites souples, jamais bloquantes).
@@ -505,6 +515,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
     fontSize: 56,
     fontWeight: FontWeight.w600,
     height: 1,
+    leadingDistribution: TextLeadingDistribution.even,
     letterSpacing: -1.68,
     color: c.text,
     fontFeatures: _tabular,
@@ -516,6 +527,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
     fontSize: 40,
     fontWeight: FontWeight.w600,
     height: 1.05,
+    leadingDistribution: TextLeadingDistribution.even,
     letterSpacing: -0.8,
     color: c.text,
     fontFeatures: _tabular,
@@ -527,6 +539,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
     fontSize: 44,
     fontWeight: FontWeight.w600,
     height: 1,
+    leadingDistribution: TextLeadingDistribution.even,
     letterSpacing: -1.54,
     color: c.text,
   );
@@ -537,6 +550,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
     fontSize: 32,
     fontWeight: FontWeight.w700,
     height: 1.25,
+    leadingDistribution: TextLeadingDistribution.even,
     letterSpacing: -0.64,
     color: c.text,
   );
@@ -547,6 +561,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
     fontSize: 28,
     fontWeight: FontWeight.w700,
     height: 1.15,
+    leadingDistribution: TextLeadingDistribution.even,
     letterSpacing: -0.56,
     color: c.text,
   );
@@ -557,6 +572,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
     fontSize: 26,
     fontWeight: FontWeight.w700,
     height: 1.2308,
+    leadingDistribution: TextLeadingDistribution.even,
     letterSpacing: -0.52,
     color: c.text,
   );
@@ -610,6 +626,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
     fontSize: 15,
     fontWeight: FontWeight.w400,
     height: 1.5,
+    leadingDistribution: TextLeadingDistribution.even,
     color: c.text3,
   );
 
@@ -683,6 +700,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
       fontSize: size.value,
       fontWeight: FontWeight.values[weight ~/ 100 - 1],
       height: height,
+      leadingDistribution: TextLeadingDistribution.even,
       letterSpacing: letterSpacingEm == 0 ? null : letterSpacingEm * size.value,
       color: color ?? c.text,
       fontFeatures: tabular ? _tabular : null,
@@ -710,6 +728,7 @@ class PdgTextStyles extends ThemeExtension<PdgTextStyles> {
       fontSize: size.value,
       fontWeight: FontWeight.values[weight ~/ 100 - 1],
       height: height,
+      leadingDistribution: TextLeadingDistribution.even,
       letterSpacing: letterSpacingEm == 0 ? null : letterSpacingEm * size.value,
       color: color ?? c.text,
       fontFeatures: tabular ? _tabular : null,

@@ -23,6 +23,8 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-09 | 16/11/2026 | Tailles de texte | Les 22 tailles de texte du prototype sont conservées, sans regroupement. | I-5 tranchée ; `design-tokens.json` (`typography.scale`) |
 | D-10 | 16/11/2026 | Périmètre des composants de l'étape 2 | Les éléments de la saisie vocale et la carte de suggestion Android sont réalisés avec leur fonctionnalité (étapes 13 et 14), pas à l'étape 2. | `IMPLEMENTATION_PLAN.md`, étapes 2, 13 et 14 |
 | D-11 | 16/11/2026 | Écran de lancement natif | Fond toujours sombre (`#0A0A0F`, fond du thème sombre par défaut) avec le logo centré, quel que soit le thème du téléphone. Le splash animé E01 suit. | `feature/design-assets` |
+| D-12 | 16/11/2026 | Catalogue des composants | Point d'entrée séparé, `lib/dev/catalog_main.dart` (`flutter run -t lib/dev/catalog_main.dart`), jamais inclus dans l'application réelle ; aucun menu caché. | `feature/design-components` |
+| D-13 | 16/11/2026 | Validation du lot 2c | Validation sur Galaxy S25 après chacun des cinq groupes de composants (C1 à C5), avant de passer au suivant ; vérification sur iPhone avant la fusion. | `feature/design-components` |
 
 ## 2. Décisions issues du document « Décisions produit » v1.2, dont le texte manque
 

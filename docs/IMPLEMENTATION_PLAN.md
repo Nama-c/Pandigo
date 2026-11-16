@@ -4,7 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0, 1, 2a et 2b faites |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0, 1 et 2 faites |
 | Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
 
 Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
@@ -66,6 +66,7 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 **2c — `feature/design-components`**
 - **Contenu** : composants Pdg* de l'inventaire §8.6, avec les noms et les états décrits par le handoff (§5) ; catalogue interne des composants en clair et en sombre. Les éléments vocaux (handoff §15.4) et la carte de suggestion Android sont reportés aux étapes 13 et 14 (D-10).
 - **Sortie** : chaque composant a un test de widget dans les deux thèmes ; images de référence pour les composants complexes ; comparaison visuelle avec le prototype sur appareil.
+- **État** : fait le 16 novembre 2026, en cinq groupes validés un à un sur Galaxy S25 (D-13), puis sur iPhone 11 : base (C1), structure (C2), saisie (C3), catégories et transactions (C4), budgets et graphiques (C5). Catalogue : `flutter run -t lib/dev/catalog_main.dart`. Images de référence des graphiques (macOS). Restent à vérifier sur l'écran réel : le fond des tuiles du sélecteur de catégorie (E11).
 
 - **Dépend de** : rien d'extérieur.
 
