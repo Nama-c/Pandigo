@@ -35,3 +35,6 @@ ios/Flutter/Flutter.podspec
 # Exports du canevas Design, régénérables, conservés hors dépôt
 design/Pandigo.html
 design/Pandigo.pdf
+
+# Localisation générée par flutter gen-l10n (pubspec : generate: true)
+lib/core/l10n/generated/
