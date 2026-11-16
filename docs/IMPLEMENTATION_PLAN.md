@@ -4,7 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étape 0 en cours |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0 et 1 faites |
 | Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
 
 Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
@@ -48,6 +48,7 @@ Ils lèvent les incertitudes techniques avant d'engager les étapes concernées.
 - **Contenu** : création du projet Flutter, identifiant `com.pandigo.app` (D-06), versions minimales iOS 15 et API 26 (D-05), exclusion des sauvegardes du système (D-04), arborescence de `ARCHITECTURE.md` §3, règles d'analyse, localisation française, polices embarquées, script de vérification, test d'architecture sur les imports.
 - **Sortie** : l'application vide se lance sur iOS et Android ; le script de vérification passe.
 - **Dépend de** : outils de développement iOS et Android complets sur le poste (Xcode, CocoaPods, outils Android).
+- **État** : fait le 16 novembre 2026. `tool/check.sh` passe ; builds de debug Android et iOS réussis ; application lancée sur Android 17 (Galaxy S25) et iOS 27 (iPhone 11). Icône et écran de lancement : ceux de Flutter par défaut, à remplacer à l'étape 2.
 
 ### Étape 2 — `feature/design-system`
 - **Contenu** : correction de `design-tokens.json` d'après le prototype (écarts I-3 à I-5 et I-11 de `OPEN_PRODUCT_DECISIONS.md` §5) ; générateur de tokens ; alignement du thème (palette de 11 couleurs) ; extraction des icônes du canevas vers `assets/icons/` (23 icônes de catégorie depuis `CatIcon.dc.html`, icônes d'interface depuis `Prototype.dc.html`) ; composants Pdg* de l'inventaire §8.6, avec les noms et les états décrits par le handoff (§5 et §15.4) ; catalogue interne des composants en clair et en sombre.
