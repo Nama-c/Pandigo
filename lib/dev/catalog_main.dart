@@ -73,6 +73,41 @@ class _CatalogPageState extends State<CatalogPage> {
   String _pin = '';
   String? _pinError;
   int _pinErrors = 0;
+  String _formCat = 'food';
+  final Set<String> _preferred = {'food', 'transport'};
+  String _budgetCat = 'leisure';
+
+  // Quatre catégories de démonstration (DATA_MODEL.md §6).
+  static const _demoCats = [
+    (
+      'food',
+      'Alimentation',
+      'Alim.',
+      PdgCategoryIcon.food,
+      PdgCategoryColor.orange,
+    ),
+    (
+      'transport',
+      'Transport',
+      'Transport',
+      PdgCategoryIcon.car,
+      PdgCategoryColor.blue,
+    ),
+    (
+      'leisure',
+      'Loisirs',
+      'Loisirs',
+      PdgCategoryIcon.ticket,
+      PdgCategoryColor.pink,
+    ),
+    (
+      'housing',
+      'Logement',
+      'Logement',
+      PdgCategoryIcon.home,
+      PdgCategoryColor.brown,
+    ),
+  ];
 
   // Démonstration seulement : la vraie règle de saisie et le formatage des
   // montants arrivent aux étapes 3 et 5.
@@ -494,6 +529,177 @@ class _CatalogPageState extends State<CatalogPage> {
               label: 'Déverrouiller avec l’empreinte',
               onPressed: () {},
             ),
+          ),
+        ),
+
+        _section(t, 'Tuiles de catégorie (formulaire)'),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            children: [
+              for (final (id, _, short, icon, color) in _demoCats) ...[
+                PdgCategoryTile(
+                  width: PdgSize.categoryTile.width,
+                  icon: icon,
+                  color: c.category(color),
+                  label: short,
+                  selected: _formCat == id,
+                  onPressed: () => setState(() => _formCat = id),
+                ),
+                const SizedBox(width: 8),
+              ],
+              PdgDashedTile(
+                width: PdgSize.categoryTile.width,
+                label: 'Toutes',
+                categoryIcon: PdgCategoryIcon.grid,
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
+
+        _section(t, 'Tuiles de catégorie (budget, sélecteur)'),
+        GridView.count(
+          crossAxisCount: 4,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 8,
+          crossAxisSpacing: 8,
+          childAspectRatio: 74 / 76,
+          children: [
+            for (final (id, _, short, icon, color) in _demoCats)
+              PdgCategoryTile(
+                variant: PdgCategoryTileVariant.budget,
+                icon: icon,
+                color: c.category(color),
+                label: short,
+                selected: _formCat == id,
+                unavailable: id == 'housing',
+                note: id == 'housing' ? 'déjà suivi' : null,
+                onPressed: () => setState(() => _formCat = id),
+              ),
+            for (final (id, _, short, icon, color) in _demoCats.take(3))
+              PdgCategoryTile(
+                variant: PdgCategoryTileVariant.picker,
+                icon: icon,
+                color: c.category(color),
+                label: short,
+                selected: _formCat == id,
+                background: c.surface2,
+                onPressed: () => setState(() => _formCat = id),
+              ),
+            PdgDashedTile(
+              height: 78,
+              label: 'Nouvelle',
+              uiIcon: PdgUiIcon.plus,
+              emphasized: true,
+              onPressed: () {},
+            ),
+          ],
+        ),
+
+        _section(t, 'Tuiles favorites (configuration)'),
+        GridView.count(
+          crossAxisCount: 3,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 110 / 86,
+          children: [
+            for (final (id, label, _, icon, color) in _demoCats.take(3))
+              PdgCategoryTile(
+                variant: PdgCategoryTileVariant.preference,
+                icon: icon,
+                color: c.category(color),
+                label: label,
+                selected: _preferred.contains(id),
+                onPressed: () => setState(
+                  () => _preferred.contains(id)
+                      ? _preferred.remove(id)
+                      : _preferred.add(id),
+                ),
+              ),
+          ],
+        ),
+
+        _section(t, 'Puces de catégorie'),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (id, label, _, icon, color) in _demoCats)
+              PdgCategoryChip(
+                icon: icon,
+                color: c.category(color),
+                label: label,
+                selected: _budgetCat == id,
+                onPressed: () => setState(() => _budgetCat = id),
+              ),
+          ],
+        ),
+
+        _section(t, 'Historique'),
+        const PdgDayHeader(
+          label: 'Aujourd’hui · sam. 14 nov.',
+          net: '−12 500',
+          netPositive: false,
+        ),
+        PdgCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Column(
+            children: [
+              PdgTransactionRow(
+                divider: false,
+                icon: PdgCategoryIcon.food,
+                color: c.category(PdgCategoryColor.orange),
+                title: 'Marché Dantokpa',
+                subtitle: 'Alimentation · 09:40',
+                amount: '−8 500',
+                isIncome: false,
+                onPressed: () {},
+              ),
+              PdgTransactionRow(
+                icon: PdgCategoryIcon.car,
+                color: c.category(PdgCategoryColor.blue),
+                title: 'Taxi-moto',
+                subtitle: 'Transport · 08:20',
+                amount: '−4 000',
+                isIncome: false,
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
+        const PdgDayHeader(
+          label: 'Hier · ven. 13 nov.',
+          net: '+30 000',
+          netPositive: true,
+        ),
+        PdgCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Column(
+            children: [
+              PdgTransactionRow(
+                divider: false,
+                icon: PdgCategoryIcon.briefcase,
+                color: c.category(PdgCategoryColor.green),
+                title: 'Salaire de novembre',
+                subtitle: 'Salaire · 18:05',
+                amount: '+30 000',
+                isIncome: true,
+                onPressed: () {},
+              ),
+              PdgTransactionRow(
+                icon: PdgCategoryIcon.other,
+                color: c.text4,
+                title: 'Ancienne catégorie',
+                subtitle: 'Tontine (archivée) · 12:00',
+                amount: '−2 000',
+                isIncome: false,
+                onPressed: () {},
+              ),
+            ],
           ),
         ),
 
