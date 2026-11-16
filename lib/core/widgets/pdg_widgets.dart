@@ -3,9 +3,11 @@ library;
 
 export 'pdg_amount_display.dart';
 export 'pdg_amount_keypad.dart';
+export 'pdg_budget.dart';
 export 'pdg_button.dart';
 export 'pdg_card.dart';
 export 'pdg_category.dart';
+export 'pdg_charts.dart';
 export 'pdg_chip.dart';
 export 'pdg_icon.dart';
 export 'pdg_icon_button.dart';

@@ -703,6 +703,334 @@ class _CatalogPageState extends State<CatalogPage> {
           ),
         ),
 
+        _section(t, 'Budgets'),
+        PdgCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Reste à dépenser',
+                style: t.text(PdgTextSize.s13, color: c.text3),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '64 500 FCFA',
+                style: t.display(PdgDisplaySize.s30, weight: 600),
+              ),
+              const SizedBox(height: 14),
+              const PdgBudgetBar(
+                ratio: 0.62,
+                status: PdgBudgetStatus.ok,
+                todayFraction: 0.467,
+                summary: true,
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 14,
+                runSpacing: 6,
+                children: [
+                  PdgLegendItem(
+                    color: c.statusOk,
+                    label: 'Dans la limite',
+                    size: PdgTextSize.s12,
+                    labelColor: c.text3,
+                  ),
+                  PdgLegendItem(
+                    color: c.statusWarn,
+                    label: '≥ 80 %',
+                    size: PdgTextSize.s12,
+                    labelColor: c.text3,
+                  ),
+                  PdgLegendItem(
+                    color: c.statusOver,
+                    label: 'Dépassé',
+                    size: PdgTextSize.s12,
+                    labelColor: c.text3,
+                  ),
+                  PdgLegendItem(
+                    color: c.text,
+                    label: 'Aujourd’hui',
+                    size: PdgTextSize.s12,
+                    labelColor: c.text3,
+                    marker: const Size(2, 10),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        PdgBudgetCard(
+          icon: PdgCategoryIcon.car,
+          color: c.category(PdgCategoryColor.blue),
+          label: 'Transport',
+          amounts: '12 000 / 30 000 FCFA',
+          percent: '40 %',
+          status: PdgBudgetStatus.ok,
+          ratio: 0.4,
+          todayFraction: 0.467,
+          statusLine: '18 000 FCFA restants',
+          onPressed: () {},
+        ),
+        PdgBudgetCard(
+          icon: PdgCategoryIcon.food,
+          color: c.category(PdgCategoryColor.orange),
+          label: 'Alimentation',
+          amounts: '41 000 / 50 000 FCFA',
+          percent: '82 %',
+          status: PdgBudgetStatus.warn,
+          ratio: 0.82,
+          todayFraction: 0.467,
+          statusLine: 'Bientôt atteint · 9 000 FCFA restants',
+          onPressed: () {},
+        ),
+        PdgBudgetCard(
+          icon: PdgCategoryIcon.ticket,
+          color: c.category(PdgCategoryColor.pink),
+          label: 'Loisirs',
+          amounts: '26 500 / 20 000 FCFA',
+          percent: '133 %',
+          status: PdgBudgetStatus.over,
+          ratio: 1.325,
+          statusLine: 'Dépassé de 6 500 FCFA · la saisie reste possible',
+          onPressed: () {},
+        ),
+        PdgCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Aperçu d’impact', style: t.subtle),
+              const SizedBox(height: 10),
+              const PdgBudgetBar(
+                ratio: 0.7,
+                priorRatio: 0.55,
+                status: PdgBudgetStatus.ok,
+                height: 6,
+              ),
+            ],
+          ),
+        ),
+
+        _section(t, 'Tableau de bord'),
+        PdgCard(
+          child: Row(
+            children: [
+              const PdgRingGauge(
+                ratio: 0.62,
+                status: PdgBudgetStatus.ok,
+                label: '62%',
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text('Anneau de consommation (46)', style: t.subtle),
+              ),
+              const PdgRingGauge(
+                ratio: 0.86,
+                status: PdgBudgetStatus.warn,
+                label: '86%',
+              ),
+              const SizedBox(width: 8),
+              const PdgRingGauge(
+                ratio: 1.2,
+                status: PdgBudgetStatus.over,
+                label: '120%',
+              ),
+            ],
+          ),
+        ),
+        PdgCard(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          child: Column(
+            children: [
+              PdgAlertRow(
+                divider: false,
+                status: PdgBudgetStatus.over,
+                title: 'Loisirs',
+                subtitle: 'Dépassé de 6 500 FCFA',
+                onPressed: () {},
+              ),
+              PdgAlertRow(
+                status: PdgBudgetStatus.warn,
+                title: 'Alimentation',
+                subtitle: '82 % du budget mensuel',
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
+        PdgCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Où va votre argent', style: t.titleMedium),
+              const SizedBox(height: 14),
+              PdgStackedBar(
+                segments: [
+                  (41000, c.category(PdgCategoryColor.orange)),
+                  (26500, c.category(PdgCategoryColor.pink)),
+                  (12000, c.category(PdgCategoryColor.blue)),
+                  (9000, c.category(PdgCategoryColor.teal)),
+                  (6000, c.categoryRest),
+                ],
+              ),
+              const SizedBox(height: 14),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 16,
+                childAspectRatio: 6,
+                children: [
+                  PdgLegendItem(
+                    color: c.category(PdgCategoryColor.orange),
+                    label: 'Alimentation',
+                    value: '43 %',
+                  ),
+                  PdgLegendItem(
+                    color: c.category(PdgCategoryColor.pink),
+                    label: 'Loisirs',
+                    value: '28 %',
+                  ),
+                  PdgLegendItem(
+                    color: c.category(PdgCategoryColor.blue),
+                    label: 'Transport',
+                    value: '13 %',
+                  ),
+                  PdgLegendItem(
+                    color: c.categoryRest,
+                    label: 'Autres (2)',
+                    value: '16 %',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              const PdgStackedBar(segments: []),
+            ],
+          ),
+        ),
+
+        _section(t, 'Statistiques'),
+        PdgCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Revenus vs dépenses', style: t.titleMedium),
+              const SizedBox(height: 14),
+              const PdgBarPairChart(
+                semanticLabel: 'Revenus et dépenses des six derniers mois',
+                pairs: [
+                  PdgBarPair(label: 'juin', income: 240000, expense: 198000),
+                  PdgBarPair(label: 'juil.', income: 240000, expense: 221000),
+                  PdgBarPair(label: 'août', income: 255000, expense: 176000),
+                  PdgBarPair(label: 'sept.', income: 240000, expense: 205000),
+                  PdgBarPair(label: 'oct.', income: 265000, expense: 189000),
+                  PdgBarPair(
+                    label: 'nov.',
+                    income: 250000,
+                    expense: 94500,
+                    current: true,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  PdgLegendItem(
+                    color: c.income,
+                    label: 'Revenus',
+                    size: PdgTextSize.s12,
+                    labelColor: c.text3,
+                  ),
+                  const SizedBox(width: 16),
+                  PdgLegendItem(
+                    color: c.expenseBar,
+                    label: 'Dépenses',
+                    size: PdgTextSize.s12,
+                    labelColor: c.text3,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        PdgCard(
+          child: Column(
+            children: [
+              PdgDonut(
+                title: 'Total',
+                value: '94 500',
+                unit: 'FCFA',
+                segments: [
+                  (41000, c.category(PdgCategoryColor.orange)),
+                  (26500, c.category(PdgCategoryColor.pink)),
+                  (12000, c.category(PdgCategoryColor.blue)),
+                  (9000, c.category(PdgCategoryColor.teal)),
+                  (6000, c.category(PdgCategoryColor.slate)),
+                ],
+              ),
+            ],
+          ),
+        ),
+        PdgCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Évolution des dépenses', style: t.titleMedium),
+              const SizedBox(height: 14),
+              const PdgTrendChart(
+                semanticLabel: 'Cumul des dépenses du mois',
+                days: 30,
+                maxValue: 200000,
+                current: [
+                  3000,
+                  9500,
+                  12000,
+                  20500,
+                  26000,
+                  31000,
+                  38500,
+                  44000,
+                  52000,
+                  58500,
+                  66000,
+                  74500,
+                  86000,
+                  94500,
+                ],
+                previous: [
+                  (1, 8000),
+                  (5, 50000),
+                  (10, 88000),
+                  (15, 112000),
+                  (20, 140000),
+                  (25, 165000),
+                  (30, 189000),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  PdgLegendItem(
+                    color: c.statusOk,
+                    label: 'Novembre',
+                    size: PdgTextSize.s12,
+                    labelColor: c.text3,
+                    marker: const Size(14, 3),
+                  ),
+                  const SizedBox(width: 16),
+                  PdgLegendItem(
+                    color: c.text4,
+                    label: 'Octobre',
+                    size: PdgTextSize.s12,
+                    labelColor: c.text3,
+                    marker: const Size(14, 3),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+
         _section(t, 'Squelette de chargement'),
         Semantics(
           label: 'Chargement',
