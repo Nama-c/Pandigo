@@ -7,5 +7,21 @@
   "loading": "Chargement",
   "@loading": {
     "description": "Libellé d'accessibilité d'un indicateur de chargement."
+  },
+  "stepProgress": "Étape {current} sur {total}",
+  "@stepProgress": {
+    "description": "Valeur d'accessibilité d'une barre de progression à étapes.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetClose": "Fermer",
+  "@sheetClose": {
+    "description": "Libellé d'accessibilité du voile qui ferme une feuille du bas."
   }
 }

@@ -64,6 +64,8 @@ class _CatalogPageState extends State<CatalogPage> {
   bool _alerts = true;
   final bool _bio = false;
   String _currency = 'XOF';
+  int _tab = 0;
+  int _step = 1;
   bool _loading = false;
   final _name = TextEditingController();
   String? _nameError;
@@ -79,6 +81,20 @@ class _CatalogPageState extends State<CatalogPage> {
     final c = context.pdg;
     final t = context.pdgText;
     return PdgScaffold(
+      withTabBar: true,
+      overlay: PdgTabBar(
+        semanticLabel: 'Navigation principale',
+        addLabel: 'Ajouter une transaction',
+        currentIndex: _tab,
+        onSelected: (i) => setState(() => _tab = i),
+        onAdd: () => _openSheet(context),
+        tabs: const [
+          PdgTab(icon: PdgUiIcon.home, label: 'Accueil'),
+          PdgTab(icon: PdgUiIcon.list, label: 'Historique'),
+          PdgTab(icon: PdgUiIcon.pieChart, label: 'Budgets'),
+          PdgTab(icon: PdgUiIcon.barChart, label: 'Statistiques'),
+        ],
+      ),
       children: [
         PdgLargeTitle(
           eyebrow: 'Design system',
@@ -302,7 +318,133 @@ class _CatalogPageState extends State<CatalogPage> {
 
         _section(t, 'Indicateur de chargement'),
         const Row(children: [PdgSpinner(), SizedBox(width: 16)]),
+
+        _section(t, 'Feuille du bas et toasts'),
+        PdgButton(
+          label: 'Ouvrir une feuille',
+          variant: PdgButtonVariant.secondary,
+          onPressed: () => _openSheet(context),
+        ),
+        Wrap(
+          spacing: 8,
+          children: [
+            PdgChip(
+              label: 'Toast ok',
+              onPressed: () =>
+                  PdgToast.show(context, 'Transaction enregistrée'),
+            ),
+            PdgChip(
+              label: 'Toast alerte',
+              onPressed: () => PdgToast.show(
+                context,
+                'Alimentation : 82 % du budget',
+                tone: PdgToastTone.warn,
+              ),
+            ),
+            PdgChip(
+              label: 'Toast dépassement',
+              onPressed: () => PdgToast.show(
+                context,
+                'Loisirs : budget dépassé',
+                tone: PdgToastTone.over,
+              ),
+            ),
+          ],
+        ),
+        const PdgToastCard(message: 'Toast statique (aperçu)'),
+
+        _section(t, 'Progression à étapes'),
+        PdgStepProgress(current: _step, semanticLabel: 'Configuration'),
+        PdgButton(
+          label: 'Étape suivante',
+          variant: PdgButtonVariant.text,
+          onPressed: () => setState(() => _step = _step % 3 + 1),
+        ),
+
+        _section(t, 'États vide et erreur'),
+        PdgEmptyState(
+          icon: PdgUiIcon.list,
+          title: 'Votre historique est vide',
+          body:
+              'Chaque dépense et chaque revenu que vous ajoutez est conservé ici, sans limite de durée.',
+          actionLabel: 'Ajouter une transaction',
+          onAction: () {},
+        ),
+        PdgEmptyState(
+          compact: true,
+          icon: PdgUiIcon.plus,
+          title: 'Aucune catégorie personnalisée',
+          body: 'Créez vos propres catégories : Tontine, Abonnement, Location…',
+          actionLabel: 'Créer une catégorie',
+          onAction: () {},
+        ),
+        PdgErrorState(
+          title: 'Impossible de charger vos données',
+          body:
+              'Vos transactions sont intactes sur l’appareil. Réessayez dans un instant.',
+          retryLabel: 'Réessayer',
+          onRetry: () {},
+        ),
+
+        _section(t, 'Squelette de chargement'),
+        Semantics(
+          label: 'Chargement',
+          child: const PdgCard(
+            padding: EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                PdgSkeleton(width: 110, height: 10, radius: 5),
+                SizedBox(height: 10),
+                PdgSkeleton(width: 190, height: 34),
+                SizedBox(height: 10),
+                PdgSkeleton(width: 150, height: 10, radius: 5),
+                SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(child: PdgSkeleton(height: 64)),
+                    SizedBox(width: 10),
+                    Expanded(child: PdgSkeleton(height: 64)),
+                  ],
+                ),
+                SizedBox(height: 14),
+                Row(
+                  children: [
+                    PdgSkeleton(width: 38, height: 38, radius: 11),
+                    SizedBox(width: 12),
+                    Expanded(child: PdgSkeleton(height: 12, radius: 6)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
+    );
+  }
+
+  void _openSheet(BuildContext context) {
+    showPdgSheet<void>(
+      context,
+      builder: (context) => PdgSheet(
+        title: 'Nouvelle transaction',
+        children: [
+          Text(
+            'Choisissez comment saisir la transaction.',
+            style: context.pdgText.subtle,
+          ),
+          PdgButton(
+            label: 'Saisie manuelle',
+            icon: PdgUiIcon.keyboard,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          PdgButton(
+            label: 'Annuler',
+            variant: PdgButtonVariant.text,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
     );
   }
 
