@@ -196,7 +196,7 @@ Le handoff est le document de passation rédigé pendant la conception (itérati
 | I-2 | Catégories prédéfinies | `pandigo_theme.dart` : 9 clés, sans Logement, Éducation, Commerce, Investissements | Prototype : 14 catégories | Suivre le prototype |
 | I-3 | Anneau du tableau de bord | Tokens : `ringGauge` 78 | Prototype et spécification §8.3 : 46 | **Levé par le canevas** : 46. La valeur des tokens vient de la planche statique V1 (anneau de 76) |
 | I-4 | Montant du solde | Tokens : `amountXL` 38 | Prototype et spécification §8.2 : 40 | **Levé par le canevas** : 40. La valeur 38 vient de la planche statique V1 |
-| I-5 | Styles typographiques | Tokens : 12 styles | Prototype : 22 tailles de texte distinctes, de 9 à 56 | Compléter les tokens à partir du prototype, en regroupant les tailles voisines avec l'accord du design |
+| I-5 | Styles typographiques | Tokens : 12 styles | Prototype : 22 tailles de texte distinctes, de 9 à 56 | **Tranchée** (D-09) : les 22 tailles sont conservées, sans regroupement |
 | I-6 | Nombre d'icônes | Spécification §5.2 : 22 icônes | Spécification §8.5 : 23 dessins | 22 au choix + 1 icône « grille » d'interface |
 | I-7 | Tokens Dart « générés » | En-tête du fichier | Aucun générateur dans le dépôt | Créer le générateur |
 | I-8 | Titre de l'historique | Onglet « Historique » | Titre d'écran « Transactions » | À trancher (annexe A5 de la spécification) |

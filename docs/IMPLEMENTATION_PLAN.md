@@ -50,10 +50,22 @@ Ils lèvent les incertitudes techniques avant d'engager les étapes concernées.
 - **Dépend de** : outils de développement iOS et Android complets sur le poste (Xcode, CocoaPods, outils Android).
 - **État** : fait le 16 novembre 2026. `tool/check.sh` passe ; builds de debug Android et iOS réussis ; application lancée sur Android 17 (Galaxy S25) et iOS 27 (iPhone 11). Icône et écran de lancement : ceux de Flutter par défaut, à remplacer à l'étape 2.
 
-### Étape 2 — `feature/design-system`
-- **Contenu** : correction de `design-tokens.json` d'après le prototype (écarts I-3 à I-5 et I-11 de `OPEN_PRODUCT_DECISIONS.md` §5) ; générateur de tokens ; alignement du thème (palette de 11 couleurs) ; extraction des icônes du canevas vers `assets/icons/` (23 icônes de catégorie depuis `CatIcon.dc.html`, icônes d'interface depuis `Prototype.dc.html`) ; composants Pdg* de l'inventaire §8.6, avec les noms et les états décrits par le handoff (§5 et §15.4) ; catalogue interne des composants en clair et en sombre.
+### Étape 2 — design system, en trois branches (D-08)
+Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée sur appareil puis fusionnée dans `develop` avant la suivante.
+
+**2a — `feature/design-tokens`**
+- **Contenu** : correction de `design-tokens.json` d'après le prototype (écarts I-3, I-4 et I-11 de `OPEN_PRODUCT_DECISIONS.md` §5 ; 22 tailles de texte conservées, D-09) ; générateur de tokens et test de fraîcheur ; alignement du thème (palette de 11 couleurs, 14 catégories, transition identique sur les deux plateformes, règle de statut des budgets retirée du thème) ; graisse 500 de Space Grotesk.
+- **Sortie** : tokens et thème générés ; tests des tokens et du thème dans les deux thèmes.
+
+**2b — `feature/design-assets`**
+- **Contenu** : extraction des icônes du canevas vers `assets/icons/` (23 icônes de catégorie depuis `CatIcon.dc.html`, icônes d'interface depuis `Prototype.dc.html`), affichage par `flutter_svg` ; icône de l'application et écran de lancement natif à partir du logo.
+- **Sortie** : chaque icône rendue dans un test ; icône et écran de lancement vérifiés sur appareil.
+
+**2c — `feature/design-components`**
+- **Contenu** : composants Pdg* de l'inventaire §8.6, avec les noms et les états décrits par le handoff (§5) ; catalogue interne des composants en clair et en sombre. Les éléments vocaux (handoff §15.4) et la carte de suggestion Android sont reportés aux étapes 13 et 14 (D-10).
 - **Sortie** : chaque composant a un test de widget dans les deux thèmes ; images de référence pour les composants complexes ; comparaison visuelle avec le prototype sur appareil.
-- **Dépend de** : rien d'extérieur. Les icônes et les valeurs sont dans le canevas (ADR-0016).
+
+- **Dépend de** : rien d'extérieur.
 
 ### Étape 3 — `feature/local-database`
 - **Contenu** : schéma version 1 de `DATA_MODEL.md`, déclencheurs, DAO, prédicats, repositories, catégories de référence ; `Money` et registre des devises ; horloge et périodes ; formatage des montants et des dates ; purge de la corbeille ; journal de diagnostic.
@@ -106,13 +118,13 @@ Ils lèvent les incertitudes techniques avant d'engager les étapes concernées.
 - ⛔ Tous les écrans de sauvegarde et de restauration : non dessinés.
 
 ### Étape 13 — `feature/voice-entry`
-- **Contenu** : parseur et son corpus, machine d'états, adaptateur de reconnaissance locale, E10, permissions.
+- **Contenu** : parseur et son corpus, machine d'états, adaptateur de reconnaissance locale, éléments vocaux du design system (handoff §15.4, D-10), E10, permissions.
 - **Sortie** : parcours C.
 - **Dépend de** : essai E-1 ; N-09 ; Q-22, Q-23, Q-25.
 - **Ordre interne** : parseur et tests, puis machine d'états, puis interface.
 
 ### Étape 14 — `feature/payment-detection`
-- **Contenu** : service Android, file de suggestions, E24, carte de suggestion.
+- **Contenu** : service Android, file de suggestions, E24, carte de suggestion (composant reporté de l'étape 2, D-10).
 - **Dépend de** : Q-07, Q-24.
 
 ### Étape 15 — `release/1.0.0`
