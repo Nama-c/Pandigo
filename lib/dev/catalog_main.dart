@@ -66,6 +66,45 @@ class _CatalogPageState extends State<CatalogPage> {
   String _currency = 'XOF';
   int _tab = 0;
   int _step = 1;
+  String _digits = '';
+  String? _amountError;
+  int _amountErrors = 0;
+  int _pinLength = 4;
+  String _pin = '';
+  String? _pinError;
+  int _pinErrors = 0;
+
+  // Démonstration seulement : la vraie règle de saisie et le formatage des
+  // montants arrivent aux étapes 3 et 5.
+  static String _group(String digits) {
+    final b = StringBuffer();
+    for (var i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) b.write('\u202F');
+      b.write(digits[i]);
+    }
+    return b.toString();
+  }
+
+  void _onDigits(String d) => setState(() {
+    _amountError = null;
+    if (_digits.isEmpty && d.startsWith('0')) return;
+    _digits = (_digits + d);
+    if (_digits.length > 9) _digits = _digits.substring(0, 9);
+  });
+
+  void _onPinDigit(String d) => setState(() {
+    if (_pin.length >= _pinLength) return;
+    _pinError = null;
+    _pin += d;
+    if (_pin.length == _pinLength) {
+      final ok = _pin == '1234' || _pin == '123456';
+      _pin = '';
+      if (!ok) {
+        _pinError = 'Code incorrect · 4 essais restants';
+        _pinErrors++;
+      }
+    }
+  });
   bool _loading = false;
   final _name = TextEditingController();
   String? _nameError;
@@ -384,6 +423,78 @@ class _CatalogPageState extends State<CatalogPage> {
               'Vos transactions sont intactes sur l’appareil. Réessayez dans un instant.',
           retryLabel: 'Réessayer',
           onRetry: () {},
+        ),
+
+        _section(t, 'Saisie du montant'),
+        PdgAmountDisplay(
+          amount: _digits.isEmpty ? '0' : _group(_digits),
+          currency: 'FCFA',
+          empty: _digits.isEmpty,
+          hint: _amountError,
+          error: _amountError != null,
+          errorCount: _amountErrors,
+        ),
+        PdgAmountKeypad(
+          onDigits: _onDigits,
+          onBackspace: () => setState(() {
+            if (_digits.isNotEmpty) {
+              _digits = _digits.substring(0, _digits.length - 1);
+            }
+          }),
+        ),
+        PdgButton(
+          label: 'Enregistrer la dépense',
+          onPressed: () => setState(() {
+            if (_digits.isEmpty) {
+              _amountError = 'Saisissez un montant.';
+              _amountErrors++;
+            }
+          }),
+        ),
+
+        _section(t, 'Code d’accès (1234 ou 123456)'),
+        PdgSegmented<int>(
+          semanticLabel: 'Longueur du code',
+          segments: const [
+            PdgSegment(value: 4, label: '4 chiffres'),
+            PdgSegment(value: 6, label: '6 chiffres'),
+          ],
+          selected: _pinLength,
+          onChanged: (v) => setState(() {
+            _pinLength = v;
+            _pin = '';
+            _pinError = null;
+          }),
+        ),
+        Center(
+          child: PdgPinDots(
+            length: _pinLength,
+            filled: _pin.length,
+            error: _pinError != null,
+            errorCount: _pinErrors,
+            semanticLabel: 'Code d’accès',
+          ),
+        ),
+        SizedBox(
+          height: 18,
+          child: Text(
+            _pinError ?? '',
+            textAlign: TextAlign.center,
+            style: t.text(PdgTextSize.s13, color: c.statusOverText),
+          ),
+        ),
+        Center(
+          child: PdgPinPad(
+            onDigit: _onPinDigit,
+            onBackspace: () => setState(() {
+              if (_pin.isNotEmpty) _pin = _pin.substring(0, _pin.length - 1);
+            }),
+            biometric: PdgPinBiometric(
+              icon: PdgUiIcon.fingerprint,
+              label: 'Déverrouiller avec l’empreinte',
+              onPressed: () {},
+            ),
+          ),
         ),
 
         _section(t, 'Squelette de chargement'),
