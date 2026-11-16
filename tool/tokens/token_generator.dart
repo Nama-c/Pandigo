@@ -402,7 +402,12 @@ void _textStyles(
       )
       ..writeln('    fontSize: $size,')
       ..writeln('    fontWeight: FontWeight.w$weight,');
-    if (height != null) b.writeln('    height: ${_num(height)},');
+    if (height != null) {
+      b
+        ..writeln('    height: ${_num(height)},')
+        // Interligne réparti comme en CSS (moitié au-dessus, moitié dessous).
+        ..writeln('    leadingDistribution: TextLeadingDistribution.even,');
+    }
     if (em != 0) b.writeln('    letterSpacing: ${_num(_round(em * size))},');
     b.writeln('    color: c.$colorKey,');
     if (s['tabular'] == true) b.writeln('    fontFeatures: _tabular,');
@@ -444,6 +449,7 @@ void _textStyles(
       ..writeln('      fontSize: size.value,')
       ..writeln('      fontWeight: FontWeight.values[weight ~/ 100 - 1],')
       ..writeln('      height: height,')
+      ..writeln('      leadingDistribution: TextLeadingDistribution.even,')
       ..writeln(
         '      letterSpacing: letterSpacingEm == 0 ? null : letterSpacingEm * size.value,',
       )
