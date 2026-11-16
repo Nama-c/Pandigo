@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo Pandigo (pandigo_mark.svg) : carré indigo arrondi et glyphe, 112 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="112dp" android:height="112dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#5E55F2"
+        android:pathData="M24,0 L76,0 A24,24 0 0 1 100,24 L100,76 A24,24 0 0 1 76,100 L24,100 A24,24 0 0 1 0,76 L0,24 A24,24 0 0 1 24,0 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M33,25 A6,6 0 0 1 39,31 L39,70 A6,6 0 0 1 27,70 L27,31 A6,6 0 0 1 33,25 Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="11" android:strokeLineCap="round"
+        android:pathData="M39,43 A17,17 0 1 1 47.5,57.7" />
+    <path android:fillColor="#D4F25C"
+        android:pathData="M42,57.7 A5.5,5.5 0 1 0 53,57.7 A5.5,5.5 0 1 0 42,57.7 Z" />
+</vector>

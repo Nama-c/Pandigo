@@ -4,7 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0 et 1 faites |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0, 1, 2a et 2b faites |
 | Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
 
 Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
@@ -56,10 +56,12 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 **2a — `feature/design-tokens`**
 - **Contenu** : correction de `design-tokens.json` d'après le prototype (écarts I-3, I-4 et I-11 de `OPEN_PRODUCT_DECISIONS.md` §5 ; 22 tailles de texte conservées, D-09) ; générateur de tokens et test de fraîcheur ; alignement du thème (palette de 11 couleurs, 14 catégories, transition identique sur les deux plateformes, règle de statut des budgets retirée du thème) ; graisse 500 de Space Grotesk.
 - **Sortie** : tokens et thème générés ; tests des tokens et du thème dans les deux thèmes.
+- **État** : fait le 16 novembre 2026 (fusion `bea9936`), validé sur Galaxy S25.
 
 **2b — `feature/design-assets`**
 - **Contenu** : extraction des icônes du canevas vers `assets/icons/` (23 icônes de catégorie depuis `CatIcon.dc.html`, icônes d'interface depuis `Prototype.dc.html`), affichage par `flutter_svg` ; icône de l'application et écran de lancement natif à partir du logo.
 - **Sortie** : chaque icône rendue dans un test ; icône et écran de lancement vérifiés sur appareil.
+- **État** : fait le 16 novembre 2026 : 23 icônes de catégorie et 33 icônes d'interface, `PdgIcon`, icône de l'application (adaptative et à thème sur Android), écran de lancement sombre (D-11) ; validé sur Galaxy S25 et iPhone 11.
 
 **2c — `feature/design-components`**
 - **Contenu** : composants Pdg* de l'inventaire §8.6, avec les noms et les états décrits par le handoff (§5) ; catalogue interne des composants en clair et en sombre. Les éléments vocaux (handoff §15.4) et la carte de suggestion Android sont reportés aux étapes 13 et 14 (D-10).
