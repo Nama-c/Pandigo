@@ -22,6 +22,7 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-08 | 16/11/2026 | Découpage de l'étape 2 | L'étape « design system » est réalisée en trois branches successives : `feature/design-tokens` (tokens, générateur, thème), `feature/design-assets` (icônes, icône de l'application, écran de lancement natif) et `feature/design-components` (composants `Pdg*`). Chacune est validée sur appareil puis fusionnée dans `develop`. | `IMPLEMENTATION_PLAN.md`, étape 2 |
 | D-09 | 16/11/2026 | Tailles de texte | Les 22 tailles de texte du prototype sont conservées, sans regroupement. | I-5 tranchée ; `design-tokens.json` (`typography.scale`) |
 | D-10 | 16/11/2026 | Périmètre des composants de l'étape 2 | Les éléments de la saisie vocale et la carte de suggestion Android sont réalisés avec leur fonctionnalité (étapes 13 et 14), pas à l'étape 2. | `IMPLEMENTATION_PLAN.md`, étapes 2, 13 et 14 |
+| D-11 | 16/11/2026 | Écran de lancement natif | Fond toujours sombre (`#0A0A0F`, fond du thème sombre par défaut) avec le logo centré, quel que soit le thème du téléphone. Le splash animé E01 suit. | `feature/design-assets` |
 
 ## 2. Décisions issues du document « Décisions produit » v1.2, dont le texte manque
 
