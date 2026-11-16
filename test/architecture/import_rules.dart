@@ -34,6 +34,11 @@ String? checkImport(String source, String target) {
   final from = _locate(source);
   final to = _locate(target);
 
+  // Outils de développement (catalogue, D-12) : jamais importés par l'app.
+  if (target.startsWith('dev/') && !source.startsWith('dev/')) {
+    return 'lib/dev/ n\'est importé que par lib/dev/';
+  }
+
   if (from.isCore && to.feature != null) {
     return 'core/ n\'importe aucune fonctionnalité';
   }

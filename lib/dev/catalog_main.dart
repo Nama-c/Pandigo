@@ -1,0 +1,313 @@
+// Catalogue des composants Pdg* (DECISIONS_LOG D-12).
+//
+// Point d'entrée de développement, jamais inclus dans l'application :
+//   flutter run -t lib/dev/catalog_main.dart
+//
+// Les textes de démonstration sont écrits en dur : ce fichier n'est pas livré.
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
+import '../core/l10n/generated/app_localizations.dart';
+import '../core/theme/pandigo_theme.dart';
+import '../core/widgets/pdg_widgets.dart';
+
+void main() => runApp(const CatalogApp());
+
+class CatalogApp extends StatefulWidget {
+  const CatalogApp({super.key});
+
+  @override
+  State<CatalogApp> createState() => _CatalogAppState();
+}
+
+class _CatalogAppState extends State<CatalogApp> {
+  ThemeMode _mode = ThemeMode.dark;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: PandigoTheme.light(),
+      darkTheme: PandigoTheme.dark(),
+      themeMode: _mode,
+      locale: const Locale('fr'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      builder: (context, child) => DefaultTextStyle(
+        style: context.pdgText.body,
+        child: child ?? const SizedBox.shrink(),
+      ),
+      home: CatalogPage(mode: _mode, onMode: (m) => setState(() => _mode = m)),
+    );
+  }
+}
+
+class CatalogPage extends StatefulWidget {
+  const CatalogPage({super.key, required this.mode, required this.onMode});
+
+  final ThemeMode mode;
+  final ValueChanged<ThemeMode> onMode;
+
+  @override
+  State<CatalogPage> createState() => _CatalogPageState();
+}
+
+class _CatalogPageState extends State<CatalogPage> {
+  String _period = 'mois';
+  String _type = 'depense';
+  String _chip = 'tout';
+  bool _alerts = true;
+  final bool _bio = false;
+  String _currency = 'XOF';
+  bool _loading = false;
+  final _name = TextEditingController();
+  String? _nameError;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pdg;
+    final t = context.pdgText;
+    return PdgScaffold(
+      children: [
+        PdgLargeTitle(
+          eyebrow: 'Design system',
+          title: 'Catalogue',
+          trailing: PdgIconButton(
+            icon: PdgUiIcon.settings,
+            semanticLabel: 'Paramètres',
+            iconColor: c.text2,
+            onPressed: () {},
+          ),
+        ),
+        PdgSegmented<ThemeMode>(
+          semanticLabel: 'Thème',
+          segments: const [
+            PdgSegment(value: ThemeMode.dark, label: 'Sombre'),
+            PdgSegment(value: ThemeMode.light, label: 'Clair'),
+          ],
+          selected: widget.mode,
+          onChanged: widget.onMode,
+        ),
+
+        _section(t, 'Boutons'),
+        PdgButton(label: 'Enregistrer', onPressed: () {}),
+        PdgButton(label: 'Modifier', icon: PdgUiIcon.pencil, onPressed: () {}),
+        PdgButton(
+          label: 'Annuler',
+          variant: PdgButtonVariant.secondary,
+          onPressed: () {},
+        ),
+        PdgButton(
+          label: 'Passer',
+          variant: PdgButtonVariant.text,
+          onPressed: () {},
+        ),
+        PdgButton(label: 'Réessayer', height: 48, onPressed: () {}),
+        const PdgButton(label: 'Désactivé', onPressed: null),
+        PdgButton(
+          label: 'Chargement',
+          loading: _loading,
+          onPressed: () async {
+            setState(() => _loading = true);
+            await Future<void>.delayed(const Duration(seconds: 2));
+            if (mounted) setState(() => _loading = false);
+          },
+        ),
+
+        _section(t, 'Boutons icône'),
+        Row(
+          children: [
+            PdgIconButton(
+              icon: PdgUiIcon.chevronLeft,
+              semanticLabel: 'Retour',
+              onPressed: () {},
+            ),
+            const SizedBox(width: 12),
+            PdgIconButton(
+              icon: PdgUiIcon.search,
+              semanticLabel: 'Rechercher',
+              iconColor: c.text2,
+              onPressed: () {},
+            ),
+            const SizedBox(width: 12),
+            PdgIconButton(
+              icon: PdgUiIcon.plus,
+              semanticLabel: 'Nouveau budget',
+              primary: true,
+              onPressed: () {},
+            ),
+            const SizedBox(width: 12),
+            const PdgIconButton(
+              icon: PdgUiIcon.close,
+              semanticLabel: 'Fermer',
+              iconSize: 18,
+              onPressed: null,
+            ),
+          ],
+        ),
+
+        _section(t, 'Sélecteurs segmentés'),
+        PdgSegmented<String>(
+          semanticLabel: 'Période',
+          segments: const [
+            PdgSegment(value: 'semaine', label: 'Semaine'),
+            PdgSegment(value: 'mois', label: 'Mois'),
+          ],
+          selected: _period,
+          onChanged: (v) => setState(() => _period = v),
+        ),
+        PdgSegmented<String>(
+          semanticLabel: 'Type',
+          segments: const [
+            PdgSegment(value: 'depense', label: 'Dépense'),
+            PdgSegment(value: 'revenu', label: 'Revenu'),
+          ],
+          selected: _type,
+          onChanged: (v) => setState(() => _type = v),
+        ),
+
+        _section(t, 'Puces'),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (id, label) in [
+              ('tout', 'Tout'),
+              ('depenses', 'Dépenses'),
+              ('revenus', 'Revenus'),
+            ])
+              PdgChip(
+                label: label,
+                selected: _chip == id,
+                onPressed: () => setState(() => _chip = id),
+              ),
+            PdgChip(
+              label: 'Toutes',
+              leading: PdgIcon.category(
+                PdgCategoryIcon.grid,
+                size: 16,
+                color: c.accent,
+              ),
+              onPressed: () {},
+            ),
+          ],
+        ),
+
+        _section(t, 'Cartes'),
+        PdgCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Carte', style: t.titleMedium),
+              const SizedBox(height: 4),
+              Text('Surface, rayon 16, ombre en clair.', style: t.subtle),
+            ],
+          ),
+        ),
+
+        _section(t, 'Champs texte'),
+        const PdgTextField(
+          hint: 'Description (facultatif)',
+          semanticLabel: 'Description',
+        ),
+        PdgTextField(
+          label: 'Nom',
+          hint: 'Ex. Tontine, Abonnement, Location',
+          large: true,
+          maxLength: 24,
+          controller: _name,
+          errorText: _nameError,
+          onChanged: (v) => setState(
+            () => _nameError = v.trim().isEmpty && v.isNotEmpty
+                ? 'Le nom ne peut pas être vide.'
+                : (v.length >= 24 ? '24 caractères au maximum.' : null),
+          ),
+        ),
+        const PdgTextField(
+          hint: 'Champ en erreur',
+          semanticLabel: 'Montant',
+          errorText: 'Saisissez un montant.',
+        ),
+        const PdgTextField(hint: 'Variante remplie', filled: true, height: 46),
+
+        _section(t, 'Interrupteurs et réglages'),
+        Row(
+          children: [
+            PdgSwitch(
+              value: _alerts,
+              semanticLabel: 'Alertes',
+              onChanged: (v) => setState(() => _alerts = v),
+            ),
+            const SizedBox(width: 16),
+            const PdgSwitch(value: true, onChanged: null),
+          ],
+        ),
+        PdgCard(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [
+              PdgSettingsRow.toggle(
+                label: 'Alertes de budget',
+                subtitle: 'À 80 % et au dépassement',
+                value: _alerts,
+                onChanged: (v) => setState(() => _alerts = v),
+              ),
+              PdgSettingsRow(label: 'Modifier le code', onPressed: () {}),
+              PdgSettingsRow.toggle(
+                label: 'Empreinte digitale',
+                subtitle: 'Code d’accès requis',
+                value: _bio,
+                onChanged: null,
+              ),
+              PdgSettingsRow(
+                label: 'Verrouillage automatique',
+                subtitle: 'Quand vous quittez Pandigo',
+                value: 'Immédiat',
+                divider: false,
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
+
+        _section(t, 'Liste radio'),
+        PdgRadioList<String>(
+          semanticLabel: 'Devise',
+          selected: _currency,
+          onChanged: (v) => setState(() => _currency = v),
+          options: const [
+            PdgRadioOption(
+              value: 'XOF',
+              label: 'Franc CFA (FCFA)',
+              subtitle: 'XOF · Afrique de l’Ouest',
+            ),
+            PdgRadioOption(value: 'EUR', label: 'Euro', subtitle: 'EUR'),
+            PdgRadioOption(
+              value: 'USD',
+              label: 'Dollar américain',
+              subtitle: 'USD',
+            ),
+          ],
+        ),
+
+        _section(t, 'Indicateur de chargement'),
+        const Row(children: [PdgSpinner(), SizedBox(width: 16)]),
+      ],
+    );
+  }
+
+  Widget _section(PdgTextStyles t, String title) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Text(title.toUpperCase(), style: t.overline),
+  );
+}
