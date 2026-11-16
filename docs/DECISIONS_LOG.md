@@ -3,7 +3,7 @@
 | Élément | Valeur |
 |---|---|
 | Objet | Consigner les décisions explicites du Product Owner prises après l'addendum v1.1 du cahier des charges |
-| Mise à jour | 15 novembre 2026 |
+| Mise à jour | 16 novembre 2026 |
 | Règle | Ce registre ne contient que des décisions énoncées explicitement par le Product Owner. Il ne reconstitue aucun document absent et n'invente aucune règle |
 
 Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécification v1.0 ; les ADR acceptés (`docs/ADR/`) en sont la traduction technique.
@@ -19,6 +19,9 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-05 | 15/11/2026 | Versions minimales | iOS 15 ; Android 8.0 (API 26). | N-12 tranchée ; ADR-0017 |
 | D-06 | 15/11/2026 | Identifiant de l'application | `com.pandigo.app` : `applicationId` et `namespace` Android, Bundle Identifier iOS. | Appliqué dans `feature/project-scaffold` |
 | D-07 | 15/11/2026 | Statut des documents d'architecture | `ARCHITECTURE.md`, `DATA_MODEL.md`, `TECH_STACK.md` et `IMPLEMENTATION_PLAN.md` sont acceptés : ils détaillent les ADR acceptés. Les points marqués **[O]** restent ouverts. | Statuts harmonisés |
+| D-08 | 16/11/2026 | Découpage de l'étape 2 | L'étape « design system » est réalisée en trois branches successives : `feature/design-tokens` (tokens, générateur, thème), `feature/design-assets` (icônes, icône de l'application, écran de lancement natif) et `feature/design-components` (composants `Pdg*`). Chacune est validée sur appareil puis fusionnée dans `develop`. | `IMPLEMENTATION_PLAN.md`, étape 2 |
+| D-09 | 16/11/2026 | Tailles de texte | Les 22 tailles de texte du prototype sont conservées, sans regroupement. | I-5 tranchée ; `design-tokens.json` (`typography.scale`) |
+| D-10 | 16/11/2026 | Périmètre des composants de l'étape 2 | Les éléments de la saisie vocale et la carte de suggestion Android sont réalisés avec leur fonctionnalité (étapes 13 et 14), pas à l'étape 2. | `IMPLEMENTATION_PLAN.md`, étapes 2, 13 et 14 |
 
 ## 2. Décisions issues du document « Décisions produit » v1.2, dont le texte manque
 

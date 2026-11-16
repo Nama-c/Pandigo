@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandigo/app/app.dart';
 import 'package:pandigo/core/theme/pandigo_theme.dart';
-import 'package:pandigo/core/theme/pandigo_tokens.dart';
 
 void main() {
   testWidgets('l\'application démarre en français, en thème sombre', (

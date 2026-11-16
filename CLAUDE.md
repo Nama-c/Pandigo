@@ -16,6 +16,7 @@ flutter analyze                          # static analysis (design/ is excluded)
 flutter test                             # all tests
 flutter test test/theme/theme_test.dart  # a single file
 flutter test --name "thème sombre"       # tests whose name matches
+dart run tool/generate_tokens.dart       # regenerate lib/core/theme/pandigo_tokens.dart from design/design-tokens.json
 flutter build apk --debug                # Android build
 flutter build ios --debug --no-codesign  # iOS build without signing
 flutter run -d <device>                  # run on a device (flutter devices)
@@ -24,7 +25,7 @@ flutter run -d <device>                  # run on a device (flutter devices)
 Code layout follows `docs/ARCHITECTURE.md` §3: `lib/app/` (bootstrap, `PandigoApp`), `lib/core/` (theme, l10n, later database, money, time…), `lib/features/<feature>/{domain,data,presentation}`. `test/` mirrors `lib/`. `test/architecture/` enforces the dependency rules of `ARCHITECTURE.md` §2 on imports (domain is pure Dart, `core/` never imports a feature, a feature only imports another feature's domain); a new rule goes into `test/architecture/import_rules.dart`.
 
 - Strings live in `lib/core/l10n/app_fr.arb` (French only); the generated `AppLocalizations` is not tracked.
-- `lib/core/theme/` is a copy of `design/pandigo_tokens.dart` and `design/pandigo_theme.dart`, still uncorrected; aligning it with the prototype and generating it from `design-tokens.json` is step 2.
+- `lib/core/theme/pandigo_tokens.dart` is **generated** from `design/design-tokens.json` by `dart run tool/generate_tokens.dart` (never edit it by hand; `test/theme/tokens_generation_test.dart` fails when it is stale). `lib/core/theme/pandigo_theme.dart` is hand-written (ThemeData, page transition, `context.pdg` / `context.pdgText`).
 - Fonts are bundled in `assets/fonts/` (provenance in `assets/fonts/README.md`); no Material icon font (`uses-material-design: false`).
 - Platform settings live in `android/app/build.gradle.kts` (`minSdk = 26`, `com.pandigo.app`), `android/app/src/main/AndroidManifest.xml` and `res/xml/data_extraction_rules.xml` (system backup exclusion), `ios/Runner.xcodeproj` (iOS 15, `com.pandigo.app`) and `ios/Runner/AppDelegate.swift` (Application Support and Documents excluded from iCloud backup at launch). iOS uses Swift Package Manager, so there is no Podfile.
 
@@ -45,8 +46,7 @@ All specification documents are written in French, and every user-facing string 
 | `design/PANDIGO_SPECIFICATION.md` | The v1.0 spec on its own (identical to the copy embedded in the cahier des charges). Screen-by-screen audit of the prototype. |
 | `design/canvas/` | Sources of the Claude Design canvas (17 `*.dc.html` boards + `canvas.json`), copied from https://claude.ai/code/artifact/74a1c999-fd1a-42a4-a83e-957e0bcbbc7a. **`design/canvas/Prototype.dc.html` is the source of truth for behaviour and exact visual values**; `CatIcon.dc.html` holds the 23 category icon paths. If the canvas changes online, copy its sources again. |
 | `design/Pandigo.html`, `design/Pandigo.pdf` | Bundled and static exports of the canvas (14 MB, 11 MB). Kept locally, **not tracked** (ignored since `feature/repository-setup`; still present in commit `721597a`). |
-| `design/design-tokens.json` | Source of truth for design tokens. |
-| `design/pandigo_tokens.dart`, `design/pandigo_theme.dart` | Dart tokens and theme generated from the JSON, destined for `lib/core/theme/`. |
+| `design/design-tokens.json` | Source of truth for design tokens, aligned with the prototype on 16 Nov 2026; generates `lib/core/theme/pandigo_tokens.dart`. |
 | `design/assets/brand/*.svg` | Logo mark and glyph. |
 
 Precedence rules:
@@ -90,10 +90,9 @@ Section numbers refer to `design/PANDIGO_SPECIFICATION.md`: §2 screen inventory
 ## UI and theming
 
 - One visual identity on both platforms: **no default Material or Cupertino look**. `MaterialApp` is only a container for navigation and localisation; ripple and splash are neutralised in the theme, page transitions are identical on iOS and Android, and visible widgets are custom `Pdg*` components. The only permitted platform differences are biometric labels, the Android detection feature and system dialogs.
-- Components read colours through `context.pdg` (`PdgColors`) and text styles through `context.pdgText` (`PdgTextStyles`), both `ThemeExtension`s defined in `pandigo_theme.dart`. Spacing, radii, sizes, motion and budget thresholds are constants in `pandigo_tokens.dart` (`PdgSpace`, `PdgRadius`, `PdgSize`, `PdgMotion`, `PdgBudgetRules`).
-- `design-tokens.json` is the source of truth; the Dart token file must not be edited by hand without updating the JSON.
-- **Known gap**: `pandigo_theme.dart` still maps one fixed colour to each of 9 `PdgCategoryKey` values. It predates the 14 predefined categories and the 11-colour palette for custom categories, and has to be aligned before the category work (spec §8.8, Annexe A6).
-- Fonts are Space Grotesk (display, amounts; 600, 700) and Inter (text; 400, 500, 600), declared in `pubspec.yaml` under the family names `SpaceGrotesk` and `Inter`.
+- Components read colours through `context.pdg` (`PdgColors`) and text styles through `context.pdgText` (`PdgTextStyles`), both generated `ThemeExtension`s re-exported by `pandigo_theme.dart`. Text: named styles (`titleLarge`, `amountXL`, `body`…) for recurring roles, or `pdgText.text(PdgTextSize.s13, weight: …)` / `pdgText.display(PdgDisplaySize.s26, …)` for the 22 prototype sizes (D-09; a size outside the prototype does not exist). Category colours: `pdg.category(PdgCategoryColor.orange)` from the 11-colour palette; the database stores the key. Spacing, radii, sizes, motion and budget display thresholds are constants in `pandigo_tokens.dart` (`PdgSpace`, `PdgRadius`, `PdgSize`, `PdgMotion`, `PdgBudgetRules`).
+- To change a token: edit `design-tokens.json`, run `dart run tool/generate_tokens.dart`, commit both. The JSON follows `Prototype.dc.html`.
+- Fonts are Space Grotesk (display, amounts; 500, 600, 700) and Inter (text; 400, 500, 600), declared in `pubspec.yaml` under the family names `SpaceGrotesk` and `Inter`.
 - Dark is the primary theme; Light and System are also supported and switch live.
 - Display formats: thousands separator U+202F, typographic minus U+2212 for expenses, "+" for income, no decimals, smaller grey "FCFA" suffix. Income is green; expenses use the normal text colour, deliberately not red.
 - Accessibility is a design requirement: touch targets of at least 44 dp, contrast of at least 4.5:1, `Semantics` labels, and status never conveyed by colour alone (budget states pair colour with text and hatching).

@@ -102,6 +102,6 @@ Le handoff (`docs/HANDOFF.md` §3) propose une liste de paquets. Elle concorde a
 ## 5. Outillage
 
 - **Icônes** : un script de `tool/` extrait les tracés SVG du canevas (`CatIcon.dc.html`, `Prototype.dc.html`) vers `assets/icons/`. Aucun jeu d'icônes tiers.
-- **Tokens** : un script de `tool/` génère `pandigo_tokens.dart` et les couleurs du thème depuis `design-tokens.json`, qui reste la source de vérité. Le fichier actuel se dit « généré » alors qu'aucun générateur n'existe.
+- **Tokens** : `tool/generate_tokens.dart` génère `lib/core/theme/pandigo_tokens.dart` (constantes, `PdgColors`, `PdgTextStyles`) depuis `design-tokens.json`, qui reste la source de vérité ; un test échoue si le fichier généré n'est plus à jour.
 - **Vérification locale** : un script unique enchaîne formatage, analyse et tests. Il sert de condition de fusion tant qu'aucune intégration continue n'existe.
 - **Code généré** : les fichiers produits par Drift sont versionnés **[R]**, pour que le projet se compile sans étape préalable.

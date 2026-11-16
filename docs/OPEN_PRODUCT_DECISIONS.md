@@ -192,17 +192,17 @@ Le handoff est le document de passation rédigé pendant la conception (itérati
 
 | # | Sujet | Ressource A | Ressource B | Proposition |
 |---|---|---|---|---|
-| I-1 | Couleurs de catégorie | `pandigo_theme.dart` : 9 couleurs fixes par catégorie | Tokens et prototype : palette de 11 couleurs au choix | Suivre les tokens (la spécification le demande au §8.8) |
-| I-2 | Catégories prédéfinies | `pandigo_theme.dart` : 9 clés, sans Logement, Éducation, Commerce, Investissements | Prototype : 14 catégories | Suivre le prototype |
+| I-1 | Couleurs de catégorie | `pandigo_theme.dart` : 9 couleurs fixes par catégorie | Tokens et prototype : palette de 11 couleurs au choix | **Corrigé** (`feature/design-tokens`) : `PdgColors.palette`, clés `PdgCategoryColor` |
+| I-2 | Catégories prédéfinies | `pandigo_theme.dart` : 9 clés, sans Logement, Éducation, Commerce, Investissements | Prototype : 14 catégories | Suivre le prototype. Thème **corrigé** (`feature/design-tokens`) : il ne connaît plus les catégories, seulement la palette ; les 14 catégories relèvent des données de référence (`DATA_MODEL.md` §6, étape 3) |
 | I-3 | Anneau du tableau de bord | Tokens : `ringGauge` 78 | Prototype et spécification §8.3 : 46 | **Levé par le canevas** : 46. La valeur des tokens vient de la planche statique V1 (anneau de 76) |
 | I-4 | Montant du solde | Tokens : `amountXL` 38 | Prototype et spécification §8.2 : 40 | **Levé par le canevas** : 40. La valeur 38 vient de la planche statique V1 |
-| I-5 | Styles typographiques | Tokens : 12 styles | Prototype : 22 tailles de texte distinctes, de 9 à 56 | Compléter les tokens à partir du prototype, en regroupant les tailles voisines avec l'accord du design |
+| I-5 | Styles typographiques | Tokens : 12 styles | Prototype : 22 tailles de texte distinctes, de 9 à 56 | **Tranchée** (D-09) : les 22 tailles sont conservées, sans regroupement |
 | I-6 | Nombre d'icônes | Spécification §5.2 : 22 icônes | Spécification §8.5 : 23 dessins | 22 au choix + 1 icône « grille » d'interface |
-| I-7 | Tokens Dart « générés » | En-tête du fichier | Aucun générateur dans le dépôt | Créer le générateur |
+| I-7 | Tokens Dart « générés » | En-tête du fichier | Aucun générateur dans le dépôt | **Corrigé** (`feature/design-tokens`) : `tool/generate_tokens.dart`, test de fraîcheur |
 | I-8 | Titre de l'historique | Onglet « Historique » | Titre d'écran « Transactions » | À trancher (annexe A5 de la spécification) |
 | I-9 | Suffixe monétaire | « FCFA » codé partout dans le prototype | Devises EUR et USD proposées | Le suffixe dépend de la devise de chaque montant |
 | I-10 | `CLAUDE.md` | « the directory is not a git repository » | Le dépôt est initialisé | **Corrigé** (`feature/repository-setup`) |
-| I-11 | Tokens absents du JSON | `design-tokens.json` | Prototype : couleurs décoratives du splash (`deco1`, `deco2`), ombre de carte, ombre du segment actif | Ajouter au JSON |
+| I-11 | Tokens absents du JSON | `design-tokens.json` | Prototype : couleurs décoratives du splash (`deco1`, `deco2`), ombre de carte, ombre du segment actif | **Corrigé** (`feature/design-tokens`) : `deco1`, `deco2`, `categoryRest`, `scrim` ; ombres du toast, de la feuille et de l'interrupteur |
 | I-12 | Noms des tokens | JSON : `statusOk`, `statusWarn`, `statusOver`, `skeleton`, `expenseBar` | Prototype : `ok`, `warn`, `over`, `skel`, `expBar` | Sans effet : les valeurs sont identiques ; garder les noms du JSON |
 | I-13 | Identifiant d'écran | Spécification : `archiveSheet` (E18) | Prototype : pas d'écran de ce nom, la confirmation dépend de l'état `archiveId` | Sans effet sur le produit |
 | I-14 | Tuile de catégorie | Tokens : 74 × 72 | Prototype : 74 × 72 dans le formulaire, hauteur 78 dans le sélecteur E11 | Deux variantes du même composant |
