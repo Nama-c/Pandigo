@@ -73,6 +73,16 @@ abstract final class PdgMotion {
   static const Duration splashArcDraw = Duration(milliseconds: 1100);
   static const Duration splashMinVisible = Duration(milliseconds: 1800);
   static const Duration skeletonShimmer = Duration(milliseconds: 1300);
+  static const Duration spinner = Duration(milliseconds: 800);
+  static const Curve spinnerCurve = Curves.linear;
+  static const Duration toggle = Duration(milliseconds: 200);
+  static const Curve toggleCurve = Curves.ease;
+}
+
+/// Opacités d’état (appui, désactivé).
+abstract final class PdgState {
+  static const double pressedOpacity = 0.7;
+  static const double disabledOpacity = 0.45;
 }
 
 /// Seuils d’affichage des budgets (limites souples, jamais bloquantes).

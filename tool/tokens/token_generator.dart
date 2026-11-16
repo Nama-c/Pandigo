@@ -36,6 +36,12 @@ String generateTokens(Map<String, Object?> json) {
   _radius(b, _map(json['radius']));
   _sizes(b, _map(json['size']));
   _motion(b, _map(json['motion']));
+  _numbers(
+    b,
+    'PdgState',
+    'Opacités d’état (appui, désactivé).',
+    _map(json['state']),
+  );
   _budget(b, _map(json['budget']));
   _brand(b, _map(color['brand']));
   _fonts(b, typography);
