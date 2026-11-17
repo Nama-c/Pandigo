@@ -40,7 +40,7 @@ Ils lèvent les incertitudes techniques avant d'engager les étapes concernées.
 | E-1 Voix locale | Le français est-il reconnu hors ligne sur un iPhone sous iOS 15 et sur des téléphones Android 8, 11, 12 et 14 ? | 13 |
 | E-2 Dérivation de clé | Durée d'Argon2id en Dart sur un téléphone Android d'entrée de gamme | 12 |
 | E-3 Code de l'appareil | `local_auth` propose-t-il bien le code de l'appareil sur Android 8 à 10 ? | 11 |
-| E-4 SQLite embarqué | `sqlite3` 3.x se compile-t-il pour iOS 15 et l'API 26 ? | 3 |
+| E-4 SQLite embarqué | `sqlite3` 3.x se compile-t-il pour iOS 15 et l'API 26 ? | 3 — **fait le 17/11/2026** : voir `TECH_STACK.md` §3 |
 
 ## 3. Étapes
 
