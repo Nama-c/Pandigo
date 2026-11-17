@@ -1,19 +1,337 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/date_labels.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/money/amount_format.dart';
+import '../../../core/money/money.dart';
+import '../../../core/theme/pandigo_theme.dart';
+import '../../../core/time/time_providers.dart';
 import '../../../core/widgets/pdg_widgets.dart';
+import '../../categories/domain/category.dart';
+import '../domain/transaction.dart';
+import '../domain/transaction_providers.dart';
+import 'category_display.dart';
+import 'history_view.dart';
+import 'transaction_labels.dart';
 
-/// Onglet E06. Jusqu'à l'étape 5, il n'affiche que son grand titre
-/// (D-21).
-class TransactionsPage extends StatelessWidget {
-  const TransactionsPage({super.key});
+/// Historique actif des transactions réalisées : toutes les dates, par jour
+/// puis heure décroissants (ADR-0008 : les opérations planifiées n'y sont pas).
+final historyProvider = StreamProvider<List<Transaction>>((ref) {
+  final today = ref.watch(todayProvider).value;
+  if (today == null) return const Stream.empty();
+  return ref.watch(transactionRepositoryProvider).watchHistory(today: today);
+});
+
+/// Historique des transactions (E06) : recherche, filtres, totaux selon le
+/// filtre, groupes par jour. [onOpen] ouvre le détail (E07) ; [onAdd] ouvre
+/// la saisie (E08) depuis l'état vide.
+class TransactionsPage extends ConsumerStatefulWidget {
+  const TransactionsPage({
+    required this.onOpen,
+    required this.onAdd,
+    super.key,
+  });
+
+  final ValueChanged<String> onOpen;
+  final VoidCallback onAdd;
+
+  @override
+  ConsumerState<TransactionsPage> createState() => _TransactionsPageState();
+}
+
+class _TransactionsPageState extends ConsumerState<TransactionsPage> {
+  final _search = TextEditingController();
+  HistoryFilter _filter = HistoryFilter.all;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _reset() {
+    _search.clear();
+    setState(() => _filter = HistoryFilter.all);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final c = context.pdg;
+    final t = context.pdgText;
     final l10n = AppLocalizations.of(context);
-    return PdgScaffold(
-      withTabBar: true,
-      children: [PdgLargeTitle(title: l10n.transactionsTitle)],
+    final labels = DateLabels(l10n);
+    final insets = MediaQuery.paddingOf(context);
+    final today = ref.watch(todayProvider).value;
+    final history = ref.watch(historyProvider).value;
+    final categories = ref.watch(categoriesByIdProvider).value ?? const {};
+
+    final view = buildHistory(
+      history ?? const [],
+      filter: _filter,
+      query: _search.text,
+      categoryName: (id) => categories[id]?.label(l10n),
+    );
+
+    final header = <Widget>[
+      PdgLargeTitle(
+        title: l10n.transactionsTitle,
+        // Export CSV : étape ultérieure (proposition, comme D-25).
+        trailing: PdgIconButton(
+          icon: PdgUiIcon.download,
+          semanticLabel: l10n.historyExport,
+          iconColor: c.text2,
+          onPressed: null,
+        ),
+      ),
+      PdgSearchField(
+        controller: _search,
+        hint: l10n.historySearchHint,
+        semanticLabel: l10n.historySearch,
+        onChanged: (_) => setState(() {}),
+      ),
+      Semantics(
+        label: l10n.historyFilterGroup,
+        container: true,
+        explicitChildNodes: true,
+        child: Row(
+          children: [
+            for (final (filter, label) in [
+              (HistoryFilter.all, l10n.historyFilterAll),
+              (HistoryFilter.expense, l10n.historyFilterExpense),
+              (HistoryFilter.income, l10n.historyFilterIncome),
+            ]) ...[
+              if (filter != HistoryFilter.all) const SizedBox(width: 8),
+              PdgChip(
+                label: label,
+                selected: _filter == filter,
+                onPressed: () => setState(() => _filter = filter),
+              ),
+            ],
+          ],
+        ),
+      ),
+      if (history != null && !view.isEmpty) _summary(context, view),
+    ];
+
+    final body = <Widget>[
+      if (history != null && view.isEmpty)
+        PdgEmptyState(
+          icon: PdgUiIcon.list,
+          title: l10n.historyEmptyTitle,
+          body: l10n.historyEmptyBody,
+          actionLabel: l10n.historyEmptyAction,
+          onAction: widget.onAdd,
+        ),
+      if (view.hasNoResult) _NoResult(onReset: _reset),
+      if (today != null)
+        for (final day in view.days)
+          _DayGroup(
+            day: day,
+            label: labels.dayHeader(day.date, today: today),
+            categories: categories,
+            onOpen: widget.onOpen,
+          ),
+    ];
+
+    final items = [...header, ...body];
+    return ColoredBox(
+      color: c.bg,
+      child: Padding(
+        padding: EdgeInsets.only(top: insets.top),
+        child: MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: DefaultTextStyle(
+            style: t.body,
+            child: ListView.separated(
+              padding: EdgeInsets.fromLTRB(
+                PdgSpace.screenGutter,
+                10,
+                PdgSpace.screenGutter,
+                insets.bottom + PdgScaffold.bottomWithTabBar,
+              ),
+              itemCount: items.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 14),
+              itemBuilder: (_, i) => items[i],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// « N opérations » et les totaux du filtre : les deux pour « Tout », le
+  /// sortant pour « Dépenses », l'entrant pour « Revenus » **[V]**.
+  Widget _summary(BuildContext context, HistoryView view) {
+    final c = context.pdg;
+    final t = context.pdgText;
+    final l10n = AppLocalizations.of(context);
+    final style = t.display(PdgDisplaySize.s14, weight: 600, tabular: true);
+    final several = view.totals.length > 1;
+    final totals = view.totals.isEmpty
+        ? {Currency.defaultCurrency: FlowTotals.zero(Currency.defaultCurrency)}
+        : view.totals;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: Text(l10n.historyCount(view.count), style: t.subtle)),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (final entry in totals.values)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_filter != HistoryFilter.expense)
+                      Text(
+                        '+${unsignedTotal(entry.income, withSuffix: several)}',
+                        style: style.copyWith(color: c.income),
+                      ),
+                    if (_filter == HistoryFilter.all) const SizedBox(width: 12),
+                    if (_filter != HistoryFilter.income)
+                      Text(
+                        '$minusSign'
+                        '${unsignedTotal(entry.expense, withSuffix: several)}',
+                        style: style.copyWith(color: c.text),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Un jour : en-tête avec le solde net, puis la carte de ses lignes.
+class _DayGroup extends StatelessWidget {
+  const _DayGroup({
+    required this.day,
+    required this.label,
+    required this.categories,
+    required this.onOpen,
+  });
+
+  final HistoryDay day;
+  final String label;
+  final Map<String, Category> categories;
+  final ValueChanged<String> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pdg;
+    final l10n = AppLocalizations.of(context);
+    final net = day.net;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PdgDayHeader(
+          label: label,
+          net: net.values
+              .map((amount) => signedTotal(amount, withSuffix: net.length > 1))
+              .join(' · '),
+          netPositive: net.values.every((amount) => amount.isPositive),
+        ),
+        const SizedBox(height: 8),
+        PdgCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Column(
+            children: [
+              for (final (i, transaction) in day.transactions.indexed)
+                _row(context, c, l10n, transaction, divider: i > 0),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _row(
+    BuildContext context,
+    PdgColors c,
+    AppLocalizations l10n,
+    Transaction transaction, {
+    required bool divider,
+  }) {
+    final category = categories[transaction.categoryId];
+    return PdgTransactionRow(
+      icon: category?.icon ?? PdgCategoryIcon.other,
+      color: category?.color(c) ?? c.categoryRest,
+      title: transaction.title(l10n, category),
+      subtitle: l10n.rowSubtitle(
+        categoryLabelWithState(l10n, category),
+        transaction.occurredTime.toIso(),
+      ),
+      amount: transaction.signedNumber(),
+      semanticAmount: transaction.spokenAmount(l10n),
+      isIncome: transaction.type == FlowType.income,
+      divider: divider,
+      onPressed: () => onOpen(transaction.id),
+    );
+  }
+}
+
+/// Aucun résultat pour la recherche ou le filtre : carte 32 / 20, loupe de
+/// 28, titre 15/600, bouton « Réinitialiser » de 40 en `surface2`.
+class _NoResult extends StatelessWidget {
+  const _NoResult({required this.onReset});
+
+  final VoidCallback onReset;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pdg;
+    final t = context.pdgText;
+    final l10n = AppLocalizations.of(context);
+    return PdgCard(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 32),
+      child: Column(
+        children: [
+          PdgIcon(PdgUiIcon.search, size: 28, color: c.text3),
+          const SizedBox(height: 10),
+          Semantics(
+            liveRegion: true,
+            header: true,
+            child: Text(
+              l10n.historyNoResultTitle,
+              textAlign: TextAlign.center,
+              style: t.text(PdgTextSize.s15, weight: 600),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            l10n.historyNoResultBody,
+            textAlign: TextAlign.center,
+            style: t.subtle,
+          ),
+          const SizedBox(height: 14),
+          PdgPressable(
+            onPressed: onReset,
+            semanticLabel: l10n.historyReset,
+            child: Container(
+              height: 44,
+              alignment: Alignment.center,
+              child: Container(
+                height: 40,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: c.surface2,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  l10n.historyReset,
+                  style: t.text(PdgTextSize.s14, weight: 600, color: c.text),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

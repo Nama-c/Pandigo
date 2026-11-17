@@ -719,5 +719,194 @@
         "type": "String"
       }
     }
+  },
+  "historyExport": "Exporter en CSV",
+  "@historyExport": {
+    "description": "E06 : libellé d'accessibilité du bouton d'export (désactivé jusqu'à l'étape de l'export, proposition)."
+  },
+  "historySearch": "Rechercher",
+  "@historySearch": {
+    "description": "E06 : libellé d'accessibilité de la recherche."
+  },
+  "historySearchHint": "Rechercher (ex. taxi, loisirs)",
+  "@historySearchHint": {
+    "description": "E06 : indication de la recherche."
+  },
+  "historyFilterGroup": "Filtre",
+  "@historyFilterGroup": {
+    "description": "E06 : libellé d'accessibilité des puces de filtre."
+  },
+  "historyFilterAll": "Tout",
+  "@historyFilterAll": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyFilterExpense": "Dépenses",
+  "@historyFilterExpense": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyFilterIncome": "Revenus",
+  "@historyFilterIncome": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyCount": "{count, plural, =1{1 opération} other{{count} opérations}}",
+  "@historyCount": {
+    "description": "E06 : nombre d'opérations affichées (proposition : sans le mois, l'historique couvre toutes les dates, Q-12).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyEmptyTitle": "Votre historique est vide",
+  "@historyEmptyTitle": {
+    "description": "E06 : état vide."
+  },
+  "historyEmptyBody": "Chaque dépense et chaque revenu que vous ajoutez est conservé ici, sans limite de durée.",
+  "@historyEmptyBody": {
+    "description": "E06 : état vide."
+  },
+  "historyEmptyAction": "Ajouter une transaction",
+  "@historyEmptyAction": {
+    "description": "E06 : bouton de l'état vide."
+  },
+  "historyNoResultTitle": "Aucune transaction trouvée",
+  "@historyNoResultTitle": {
+    "description": "E06 : aucun résultat."
+  },
+  "historyNoResultBody": "Essayez un autre mot-clé ou retirez le filtre.",
+  "@historyNoResultBody": {
+    "description": "E06 : aucun résultat."
+  },
+  "historyReset": "Réinitialiser",
+  "@historyReset": {
+    "description": "E06 : vide la recherche et remet le filtre « Tout »."
+  },
+  "categoryArchivedSuffix": "{name} (archivée)",
+  "@categoryArchivedSuffix": {
+    "description": "Nom d'une catégorie archivée (E06, E07).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rowSubtitle": "{category} · {time}",
+  "@rowSubtitle": {
+    "description": "E06 : sous-titre d'une ligne : « Transport · 08:20 ».",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBack": "Retour",
+  "@detailBack": {
+    "description": "E07 : libellé d'accessibilité du bouton retour."
+  },
+  "detailTitle": "Détail",
+  "@detailTitle": {
+    "description": "E07 : titre."
+  },
+  "detailType": "Type",
+  "@detailType": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCategory": "Catégorie",
+  "@detailCategory": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailDate": "Date",
+  "@detailDate": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCurrency": "Devise",
+  "@detailCurrency": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCurrencyValue": "{suffix} ({code})",
+  "@detailCurrencyValue": {
+    "description": "E07 : devise : « FCFA (XOF) ».",
+    "placeholders": {
+      "suffix": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBudget": "Budget {category}",
+  "@detailBudget": {
+    "description": "E07 : carte budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBudgetShare": "Cette dépense compte pour {percent} % du budget mensuel ({limit}).",
+  "@detailBudgetShare": {
+    "description": "E07 : part de la dépense dans le budget mensuel : « 4,5 % … (60 000 FCFA) ».",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "detailEdit": "Modifier",
+  "@detailEdit": {
+    "description": "E07 : bouton."
+  },
+  "detailDelete": "Supprimer",
+  "@detailDelete": {
+    "description": "E07 : bouton de suppression (D-23, proposition)."
+  },
+  "deleteTitle": "Supprimer cette transaction ?",
+  "@deleteTitle": {
+    "description": "Confirmation de suppression (D-23, proposition)."
+  },
+  "deleteBody": "Elle disparaît de l’historique, du solde et des budgets. Elle reste restaurable pendant 30 jours, puis elle est effacée définitivement.",
+  "@deleteBody": {
+    "description": "Confirmation de suppression (D-23, proposition)."
+  },
+  "deleteConfirm": "Supprimer",
+  "@deleteConfirm": {
+    "description": "Confirmation de suppression : bouton."
+  },
+  "deleteCancel": "Annuler",
+  "@deleteCancel": {
+    "description": "Confirmation de suppression : lien."
+  },
+  "toastTransactionDeleted": "Transaction supprimée",
+  "@toastTransactionDeleted": {
+    "description": "Toast après une suppression (D-23)."
+  },
+  "toastDeleteFailed": "Suppression impossible. Réessayez dans un instant.",
+  "@toastDeleteFailed": {
+    "description": "Toast d'échec d'une suppression (proposition)."
+  },
+  "amountSpokenExpense": "moins {amount}",
+  "@amountSpokenExpense": {
+    "description": "Montant lu par les lecteurs d'écran pour une dépense.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountSpokenIncome": "plus {amount}",
+  "@amountSpokenIncome": {
+    "description": "Montant lu par les lecteurs d'écran pour un revenu.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }
