@@ -52,7 +52,7 @@ Comment lire ces fichiers sur l'appareil, garder l'origine des transactions impo
 
 ## Conséquences
 
-- Nouveaux paquets : `file_picker`, `csv`, `share_plus` (modèle CSV), `archive`, `xml` ; `pdfrx` au lot 2 ; `sqlite3` en développement pour les tests de fichiers de base.
+- Nouveaux paquets : `file_picker` (choix du fichier et enregistrement du modèle CSV par le dialogue du système), `csv`, `archive`, `xml` ; `pdfrx` au lot 2 ; `sqlite3` en développement pour les tests de fichiers de base.
 - La sauvegarde chiffrée (étape 12) inclura `import_batches`, et le format de sauvegarde notera la version 2 du schéma.
 - Le parseur de mots-clés des catégories pourra être partagé avec la saisie vocale (étape 13), qui reste un contrat distinct (ADR-0011).
 - L'écran d'échec d'ouverture de la base au démarrage reste à dessiner : en cas d'échec de migration, la base d'origine est rétablie et l'échec est journalisé.

@@ -406,6 +406,13 @@ class _CatalogPageState extends State<CatalogPage> {
                 onChanged: (v) => setState(() => _alerts = v),
               ),
               PdgSettingsRow(label: 'Modifier le code', onPressed: () {}),
+              PdgSettingsRow(
+                label: 'Importer des transactions',
+                subtitle: 'CSV ou Excel',
+                trailingIcon: PdgUiIcon.upload,
+                onPressed: () {},
+              ),
+              const PdgSettingsRow.info(label: 'Devise', value: 'FCFA (XOF)'),
               PdgSettingsRow.toggle(
                 label: 'Empreinte digitale',
                 subtitle: 'Code d’accès requis',
@@ -501,6 +508,8 @@ class _CatalogPageState extends State<CatalogPage> {
               'Chaque dépense et chaque revenu que vous ajoutez est conservé ici, sans limite de durée.',
           actionLabel: 'Ajouter une transaction',
           onAction: () {},
+          secondaryLabel: 'ou importer un fichier',
+          onSecondary: () {},
         ),
         PdgEmptyState(
           compact: true,

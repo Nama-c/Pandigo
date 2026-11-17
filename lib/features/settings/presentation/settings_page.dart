@@ -28,18 +28,23 @@ final _trashProvider = StreamProvider.autoDispose<List<Transaction>>(
 );
 
 /// Paramètres (E15), version minimale de l'étape 6 : Général (devise,
-/// catégories, début de semaine), Apparence, Données (corbeille, stockage).
+/// catégories, début de semaine), Apparence, Données (import, corbeille,
+/// stockage).
 /// Confidentialité, préférences et export arrivent à leurs étapes (10, 11,
 /// 14).
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({
     required this.onOpenCategories,
     required this.onOpenTrash,
+    required this.onOpenImport,
     super.key,
   });
 
   final VoidCallback onOpenCategories;
   final VoidCallback onOpenTrash;
+
+  /// Import de transactions depuis un fichier (ADR-0020).
+  final VoidCallback onOpenImport;
 
   static String currencyLabel(AppLocalizations l10n, Currency currency) =>
       switch (currency.code) {
@@ -133,6 +138,12 @@ class SettingsPage extends ConsumerWidget {
       ),
       overline(l10n.settingsData),
       card([
+        PdgSettingsRow(
+          label: l10n.settingsImport,
+          subtitle: l10n.settingsImportSub,
+          trailingIcon: PdgUiIcon.upload,
+          onPressed: onOpenImport,
+        ),
         PdgSettingsRow(
           label: l10n.settingsTrash,
           subtitle: l10n.settingsTrashSub(trash.length),

@@ -1658,5 +1658,501 @@
   "currencyUsdShort": "Dollar (USD)",
   "@currencyUsdShort": {
     "description": "E15 : devise principale, en lecture seule."
+  },
+  "settingsImport": "Importer des transactions",
+  "@settingsImport": {
+    "description": "E15 : ligne vers l'import (ADR-0020)."
+  },
+  "settingsImportSub": "CSV ou Excel",
+  "@settingsImportSub": {
+    "description": "E15 : formats de l'import, lot 1 (« CSV, Excel ou PDF » au lot 2)."
+  },
+  "historyImport": "ou importer un fichier",
+  "@historyImport": {
+    "description": "E06 : lien sous l'état vide."
+  },
+  "detailSource": "Source",
+  "@detailSource": {
+    "description": "E07 : ligne de la source d'une transaction importée."
+  },
+  "detailSourceImported": "Importée · {file}",
+  "@detailSourceImported": {
+    "description": "E07 : source d'une transaction importée.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importClose": "Fermer l’import",
+  "@importClose": {
+    "description": "Import : libellé d'accessibilité du bouton X."
+  },
+  "importTitle": "Importer",
+  "@importTitle": {
+    "description": "Import : titre de l'en-tête."
+  },
+  "importSteps": "Étapes de l’import",
+  "@importSteps": {
+    "description": "Import : libellé d'accessibilité de la progression."
+  },
+  "importStepFile": "Étape 1 sur 3 · Fichier",
+  "@importStepFile": {
+    "description": "Import : étape."
+  },
+  "importStepColumns": "Étape 2 sur 3 · Colonnes",
+  "@importStepColumns": {
+    "description": "Import : étape."
+  },
+  "importStepReview": "Étape 3 sur 3 · Vérification",
+  "@importStepReview": {
+    "description": "Import : étape."
+  },
+  "importChooseTitle": "Importer des transactions",
+  "@importChooseTitle": {
+    "description": "Import : titre de l'écran de choix."
+  },
+  "importChooseBody": "Ajoutez des opérations depuis un relevé ou un tableau. Vous vérifiez chaque ligne avant qu’elle soit enregistrée.",
+  "@importChooseBody": {
+    "description": "Import : texte de l'écran de choix."
+  },
+  "importFormatCsv": "CSV",
+  "@importFormatCsv": {
+    "description": "Import : format."
+  },
+  "importFormatCsvSub": "Fichier .csv, séparateur « ; » ou « , »",
+  "@importFormatCsvSub": {
+    "description": "Import : format."
+  },
+  "importFormatExcel": "Excel",
+  "@importFormatExcel": {
+    "description": "Import : format."
+  },
+  "importFormatExcelSub": "Classeur .xlsx",
+  "@importFormatExcelSub": {
+    "description": "Import : format (.xls refusé, D-31)."
+  },
+  "importFormatPdf": "PDF",
+  "@importFormatPdf": {
+    "description": "Import : format (lot 2)."
+  },
+  "importFormatPdfSub": "Relevé contenant du texte (pas une photo ni un scan)",
+  "@importFormatPdfSub": {
+    "description": "Import : format (lot 2)."
+  },
+  "importLocalNote": "Le fichier est lu sur ce téléphone. Rien n’est enregistré tant que vous n’avez pas confirmé l’import.",
+  "@importLocalNote": {
+    "description": "Import : mention de confidentialité."
+  },
+  "importChooseFile": "Choisir un fichier",
+  "@importChooseFile": {
+    "description": "Import : bouton."
+  },
+  "importTemplate": "Télécharger un modèle CSV",
+  "@importTemplate": {
+    "description": "Import : lien."
+  },
+  "importTemplateSaved": "Modèle enregistré : {file}",
+  "@importTemplateSaved": {
+    "description": "Toast après l'enregistrement du modèle.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importReading": "Lecture du fichier…",
+  "@importReading": {
+    "description": "Import : lecture."
+  },
+  "importReadingPdf": "Extraction du texte…",
+  "@importReadingPdf": {
+    "description": "Import : lecture d'un PDF (lot 2)."
+  },
+  "importCancel": "Annuler",
+  "@importCancel": {
+    "description": "Import : lien pendant la lecture."
+  },
+  "importErrorFormatTitle": "Format non pris en charge",
+  "@importErrorFormatTitle": {
+    "description": "Import : erreur."
+  },
+  "importErrorFormatBody": "Pandigo importe les fichiers CSV et Excel (.xlsx). Les photos de tickets ne sont pas prises en charge.",
+  "@importErrorFormatBody": {
+    "description": "Import : erreur (lot 1 ; le PDF texte s'ajoute au lot 2)."
+  },
+  "importErrorXlsTitle": "Ancien format Excel",
+  "@importErrorXlsTitle": {
+    "description": "Import : erreur d'un .xls (D-31, proposition)."
+  },
+  "importErrorXlsBody": "Enregistrez ce classeur au format .xlsx ou CSV depuis Excel, puis importez-le.",
+  "@importErrorXlsBody": {
+    "description": "Import : erreur d'un .xls (D-31, proposition)."
+  },
+  "importErrorUnreadableTitle": "Impossible de lire ce fichier",
+  "@importErrorUnreadableTitle": {
+    "description": "Import : erreur (proposition)."
+  },
+  "importErrorUnreadableBody": "Il est vide ou endommagé. Vérifiez qu’il contient une ligne d’en-tête et au moins une opération.",
+  "@importErrorUnreadableBody": {
+    "description": "Import : erreur (proposition)."
+  },
+  "importErrorScanTitle": "Impossible de lire ce PDF",
+  "@importErrorScanTitle": {
+    "description": "Import : erreur (lot 2)."
+  },
+  "importErrorScanBody": "Ce document semble être un scan : son texte n’est pas lisible. Exportez plutôt un relevé en CSV, en Excel ou en PDF texte depuis votre banque ou votre application de paiement.",
+  "@importErrorScanBody": {
+    "description": "Import : erreur (lot 2)."
+  },
+  "importOtherFile": "Choisir un autre fichier",
+  "@importOtherFile": {
+    "description": "Import : bouton après une erreur."
+  },
+  "importCloseAction": "Fermer",
+  "@importCloseAction": {
+    "description": "Import : lien après une erreur."
+  },
+  "importColumnsTitle": "Vérifiez les colonnes",
+  "@importColumnsTitle": {
+    "description": "Import : titre de l'étape 2."
+  },
+  "importColumnsBody": "Pandigo a associé les colonnes de « {file} ». Touchez une ligne pour choisir une autre colonne.",
+  "@importColumnsBody": {
+    "description": "Import : texte de l'étape 2.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importDetailSeparator": "Séparateur « {separator} »",
+  "@importDetailSeparator": {
+    "description": "Import : information de lecture.",
+    "placeholders": {
+      "separator": {
+        "type": "String"
+      }
+    }
+  },
+  "importDetailRows": "{count, plural, =1{1 ligne} other{{count} lignes}}",
+  "@importDetailRows": {
+    "description": "Import : information de lecture.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDetailHeader": "Ligne d’en-tête",
+  "@importDetailHeader": {
+    "description": "Import : information de lecture."
+  },
+  "importDetailSheet": "Feuille « {name} »",
+  "@importDetailSheet": {
+    "description": "Import : information de lecture.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importFieldDate": "Date",
+  "@importFieldDate": {
+    "description": "Import : champ."
+  },
+  "importFieldDateReq": "Obligatoire · format JJ/MM/AAAA",
+  "@importFieldDateReq": {
+    "description": "Import : champ."
+  },
+  "importFieldAmount": "Montant",
+  "@importFieldAmount": {
+    "description": "Import : champ."
+  },
+  "importFieldRequired": "Obligatoire",
+  "@importFieldRequired": {
+    "description": "Import : champ."
+  },
+  "importFieldDirection": "Dépense ou revenu",
+  "@importFieldDirection": {
+    "description": "Import : champ."
+  },
+  "importFieldOptional": "Facultatif",
+  "@importFieldOptional": {
+    "description": "Import : champ."
+  },
+  "importFieldDescription": "Description",
+  "@importFieldDescription": {
+    "description": "Import : champ."
+  },
+  "importFieldCategory": "Catégorie",
+  "@importFieldCategory": {
+    "description": "Import : champ."
+  },
+  "importColumnValue": "« {column} »",
+  "@importColumnValue": {
+    "description": "Import : colonne choisie.",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "importColumnNone": "— Aucune",
+  "@importColumnNone": {
+    "description": "Import : champ obligatoire sans colonne."
+  },
+  "importDirectionNone": "Toutes des dépenses",
+  "@importDirectionNone": {
+    "description": "Import : sens sans colonne."
+  },
+  "importDirectionSign": "Selon le signe du montant",
+  "@importDirectionSign": {
+    "description": "Import : sens sans colonne, montants signés (proposition)."
+  },
+  "importDescriptionNone": "Nom de la catégorie",
+  "@importDescriptionNone": {
+    "description": "Import : description sans colonne."
+  },
+  "importCategoryNone": "Déduite de la description",
+  "@importCategoryNone": {
+    "description": "Import : catégorie sans colonne."
+  },
+  "importMappingError": "Associez au moins une colonne à la date et au montant.",
+  "@importMappingError": {
+    "description": "Import : erreur de l'étape 2."
+  },
+  "importPreview": "Aperçu du fichier",
+  "@importPreview": {
+    "description": "Import : surtitre."
+  },
+  "importContinue": "Continuer",
+  "@importContinue": {
+    "description": "Import : bouton de l'étape 2."
+  },
+  "importReviewTitle": "Vérifiez avant d’importer",
+  "@importReviewTitle": {
+    "description": "Import : titre de l'étape 3."
+  },
+  "importReadCount": "{count, plural, =1{1 ligne lue dans « {file} »} other{{count} lignes lues dans « {file} »}}",
+  "@importReadCount": {
+    "description": "Import : sous-titre de l'étape 3.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importCountReady": "{count, plural, =1{1 prête} other{{count} prêtes}}",
+  "@importCountReady": {
+    "description": "Import : décompte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCountToClassify": "{count} à classer",
+  "@importCountToClassify": {
+    "description": "Import : décompte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCountDuplicates": "{count, plural, =1{1 doublon probable} other{{count} doublons probables}}",
+  "@importCountDuplicates": {
+    "description": "Import : décompte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCountErrors": "{count, plural, =1{1 erreur} other{{count} erreurs}}",
+  "@importCountErrors": {
+    "description": "Import : décompte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importPdfWarning": "Lignes extraites automatiquement d’un PDF : vérifiez les montants, les dates et le sens de chaque opération.",
+  "@importPdfWarning": {
+    "description": "Import : avertissement PDF (lot 2)."
+  },
+  "importLineSubtitle": "{date} · {type}",
+  "@importLineSubtitle": {
+    "description": "Import : sous-titre d'une ligne (« Jeu. 12 nov. · Dépense »).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "importLineSubtitleTime": "{date} · {time} · {type}",
+  "@importLineSubtitleTime": {
+    "description": "Import : sous-titre d'une ligne avec l'heure.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "importLineNoDescription": "Sans description",
+  "@importLineNoDescription": {
+    "description": "Import : titre d'une ligne sans description (proposition)."
+  },
+  "importNoteAmount": "Montant illisible (« {raw} ») : ligne ignorée.",
+  "@importNoteAmount": {
+    "description": "Import : erreur d'une ligne.",
+    "placeholders": {
+      "raw": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoteDate": "Date illisible (« {raw} ») : ligne ignorée.",
+  "@importNoteDate": {
+    "description": "Import : erreur d'une ligne.",
+    "placeholders": {
+      "raw": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoteDuplicate": "Doublon probable de « {title} » du {date} : non coché par défaut.",
+  "@importNoteDuplicate": {
+    "description": "Import : doublon (D-34).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoteClassify": "Catégorie non reconnue : choisissez-en une.",
+  "@importNoteClassify": {
+    "description": "Import : ligne à classer."
+  },
+  "importToClassify": "À classer",
+  "@importToClassify": {
+    "description": "Import : catégorie absente."
+  },
+  "importChangeCategory": "Changer la catégorie ({name})",
+  "@importChangeCategory": {
+    "description": "Import : libellé d'accessibilité.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importChooseCategory": "Choisir une catégorie",
+  "@importChooseCategory": {
+    "description": "Import : libellé d'accessibilité."
+  },
+  "importInclude": "Inclure {title}",
+  "@importInclude": {
+    "description": "Import : libellé d'accessibilité de la case.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "importExclude": "Exclure {title}",
+  "@importExclude": {
+    "description": "Import : libellé d'accessibilité de la case.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "importCtaClassify": "{count, plural, =1{Classez 1 ligne pour continuer} other{Classez {count} lignes pour continuer}}",
+  "@importCtaClassify": {
+    "description": "Import : bouton désactivé.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCtaImport": "{count, plural, =1{Importer 1 transaction} other{Importer {count} transactions}}",
+  "@importCtaImport": {
+    "description": "Import : bouton.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCtaSelect": "Sélectionnez au moins une ligne",
+  "@importCtaSelect": {
+    "description": "Import : bouton désactivé."
+  },
+  "importBackToColumns": "Retour aux colonnes",
+  "@importBackToColumns": {
+    "description": "Import : lien."
+  },
+  "importFailed": "Import impossible. Réessayez dans un instant.",
+  "@importFailed": {
+    "description": "Import : échec inattendu (proposition)."
+  },
+  "importDoneTitle": "{count, plural, =1{1 transaction importée} other{{count} transactions importées}}",
+  "@importDoneTitle": {
+    "description": "Import : fin.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDoneFrom": "depuis {file}",
+  "@importDoneFrom": {
+    "description": "Import : fin.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importDoneBody": "Elles apparaissent dans l’historique, le solde, les budgets et les statistiques. Les lignes non cochées n’ont pas été importées.",
+  "@importDoneBody": {
+    "description": "Import : fin."
+  },
+  "importSeeHistory": "Voir l’historique",
+  "@importSeeHistory": {
+    "description": "Import : bouton de fin."
+  },
+  "importUndo": "Annuler cet import",
+  "@importUndo": {
+    "description": "Import : lien de fin."
+  },
+  "toastImportUndone": "{count, plural, =1{Import annulé · 1 transaction placée dans la corbeille} other{Import annulé · {count} transactions placées dans la corbeille}}",
+  "@toastImportUndone": {
+    "description": "Toast après « Annuler cet import ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

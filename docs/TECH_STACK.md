@@ -40,7 +40,7 @@ Versions relevées sur pub.dev le 15 novembre 2026. Elles seront figées dans `p
 | Biométrie et code de l'appareil | `local_auth` | 3.0.2 | Paquet officiel ; accepte aussi le code de l'appareil, nécessaire à la récupération du PIN | — |
 | Reconnaissance vocale | `speech_to_text` | 7.5.0 | Résultats partiels, niveau sonore, mode strictement local | Canal natif maison (coût élevé) |
 | Cryptographie | `cryptography` + `cryptography_flutter` | 2.9.0 / 2.3.4 | AES-GCM et PBKDF2 délégués au système ; Argon2id disponible en Dart | `pointycastle` ; libsodium |
-| Fichiers | `path_provider`, `file_picker`, `share_plus` | 2.1.6 / 13.4.0 / 13.3.1 | Emplacements, choix du fichier à importer ou à restaurer, partage du CSV, du modèle d'import, de la sauvegarde et du diagnostic | `file_selector` |
+| Fichiers | `path_provider`, `file_picker`, `share_plus` | 2.1.6 / 13.4.0 / 13.3.1 | Emplacements, choix du fichier à importer ou à restaurer, enregistrement du modèle d'import, partage du CSV, de la sauvegarde et du diagnostic | `file_selector` |
 | Compression | `archive` | 4.7.1 | gzip de la charge utile de sauvegarde | — |
 | CSV | `csv` | 8.0.0 | Échappement correct, à l'export comme à l'import | Écriture manuelle |
 | Excel (import) | `archive` + `xml` | 4.7.1 / 7.0.1 | Lecteur .xlsx maison : archive ZIP de fichiers XML, valeurs des cellules seulement (ADR-0020) | `excel` 4.0.6 (impose `archive` 3.6, en conflit avec la sauvegarde) |
