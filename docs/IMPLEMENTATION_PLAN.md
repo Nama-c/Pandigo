@@ -4,7 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0 à 3 faites, étape 4a faite |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0 à 4 faites |
 | Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
 
 Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
@@ -93,6 +93,7 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 **4b — `feature/onboarding`**
 - **Contenu** : splash (E01), présentation en 3 pages (E02), configuration en 3 étapes passables (E03 : devise et apparence, catégories favorites, premier budget) ; redirection de démarrage selon la première utilisation.
 - **Sortie** : parcours A, jusqu'à l'accueil vide et au toast de bienvenue.
+- **État** : fait le 17 novembre 2026, validé sur Galaxy S25 et iPhone 11. Propositions retenues : splash de 2,2 s (prototype, jeton `splash.autoAdvanceMs`) ; limite du premier budget saisie en unités principales de la devise choisie, suffixe de cette devise (N-02 reste ouverte). Non reproduit : squelette de 750 ms de l'accueil (étape 8). Un détail visuel reste à revoir avec le Product Owner.
 - ⛔ Saisie du solde initial pendant la configuration : écran non dessiné.
 - ⛔ Écran d'échec d'ouverture de la base au démarrage (reporté de l'étape 3b) : non dessiné.
 

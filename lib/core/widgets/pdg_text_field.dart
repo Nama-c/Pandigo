@@ -30,6 +30,8 @@ class PdgTextField extends StatefulWidget {
     this.filled = false,
     this.height,
     this.semanticLabel,
+    this.amount = false,
+    this.suffix,
   });
 
   final TextEditingController? controller;
@@ -58,6 +60,13 @@ class PdgTextField extends StatefulWidget {
   /// Variante `surface2` sans bordure (écran de vérification).
   final bool filled;
   final double? height;
+
+  /// Champ de montant (`.field num` de E03 et E13) : Space Grotesk 26/600 à
+  /// chiffres tabulaires, hauteur 60.
+  final bool amount;
+
+  /// Suffixe fixe à droite, 15 `text3` (« FCFA »), à 16 dp du bord.
+  final String? suffix;
 
   /// Libellé d'accessibilité quand [label] est absent.
   final String? semanticLabel;
@@ -106,17 +115,30 @@ class _PdgTextFieldState extends State<PdgTextField> {
         : (widget.filled ? c.surface2.withValues(alpha: 0) : c.line2);
     // letterSpacing explicite : sinon TextField hérite des 0,5 du thème
     // Material (bodyLarge).
-    final textStyle = t
-        .text(
-          widget.large ? PdgTextSize.s16 : PdgTextSize.s15,
-          color: widget.enabled ? c.text : c.text2,
-        )
-        .copyWith(letterSpacing: 0);
+    final color = widget.enabled ? c.text : c.text2;
+    final textStyle =
+        (widget.amount
+                ? t.display(
+                    PdgDisplaySize.s26,
+                    weight: 600,
+                    tabular: true,
+                    color: color,
+                  )
+                : t.text(
+                    widget.large ? PdgTextSize.s16 : PdgTextSize.s15,
+                    color: color,
+                  ))
+            .copyWith(letterSpacing: 0);
 
     final field = AnimatedContainer(
       duration: PdgMotion.toggle,
-      height: widget.height ?? (widget.large ? 52 : PdgSize.fieldHeight),
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      height:
+          widget.height ??
+          (widget.amount ? 60 : (widget.large ? 52 : PdgSize.fieldHeight)),
+      padding: EdgeInsets.only(
+        left: 14,
+        right: widget.suffix == null ? 14 : 16,
+      ),
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
         color: widget.filled ? c.surface2 : c.surface,
@@ -149,6 +171,24 @@ class _PdgTextFieldState extends State<PdgTextField> {
         ),
       ),
     );
+    final suffix = widget.suffix;
+    final fieldWithSuffix = suffix == null
+        ? field
+        : Stack(
+            alignment: Alignment.centerRight,
+            children: [
+              field,
+              Positioned(
+                right: 16,
+                child: ExcludeSemantics(
+                  child: Text(
+                    suffix,
+                    style: t.text(PdgTextSize.s15, color: c.text3),
+                  ),
+                ),
+              ),
+            ],
+          );
 
     return Semantics(
       label: widget.label ?? widget.semanticLabel,
@@ -163,7 +203,7 @@ class _PdgTextFieldState extends State<PdgTextField> {
             ),
             const SizedBox(height: 8),
           ],
-          field,
+          fieldWithSuffix,
           if (hasError) ...[
             const SizedBox(height: 8),
             Semantics(

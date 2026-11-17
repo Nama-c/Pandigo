@@ -16,7 +16,7 @@ import 'router/app_router.dart';
 /// thème suit le réglage de l'utilisateur, en direct ; sombre tant qu'il n'a
 /// rien choisi (D-19).
 class PandigoApp extends ConsumerStatefulWidget {
-  const PandigoApp({super.key, this.initialLocation = AppRoutes.home});
+  const PandigoApp({super.key, this.initialLocation = AppRoutes.splash});
 
   /// Première route affichée (les tests partent d'un onglet précis).
   final String initialLocation;

@@ -1,14 +1,27 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../core/widgets/pdg_widgets.dart';
 
 import '../../features/budgets/presentation/budgets_page.dart';
 import '../../features/dashboard/presentation/dashboard_page.dart';
+import '../../features/onboarding/presentation/intro_page.dart';
+import '../../features/onboarding/presentation/setup_page.dart';
+import '../../features/onboarding/presentation/splash_page.dart';
+import '../../features/settings/domain/settings_providers.dart';
 import '../../features/statistics/presentation/statistics_page.dart';
 import '../../features/transactions/presentation/transactions_page.dart';
 import '../shell/app_shell.dart';
+import 'sheet_page.dart';
 
 /// Chemins de l'application (ADR-0003, d'après le handoff §6).
 abstract final class AppRoutes {
+  static const splash = '/splash';
+  static const onboarding = '/onboarding';
+  static const setup = '/setup';
   static const home = '/home';
   static const transactions = '/transactions';
   static const budgets = '/budgets';
@@ -19,20 +32,45 @@ abstract final class AppRoutes {
 /// sa pile (ARCHITECTURE.md §6). Les pages poussées et les feuilles plein
 /// écran s'ajouteront au-dessus de la coquille, avec les transitions du thème,
 /// identiques sur iOS et Android.
-GoRouter buildRouter({String initialLocation = AppRoutes.home}) => GoRouter(
-  initialLocation: initialLocation,
-  routes: [
-    StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => AppShell(navigationShell: shell),
-      branches: [
-        _branch(AppRoutes.home, const DashboardPage()),
-        _branch(AppRoutes.transactions, const TransactionsPage()),
-        _branch(AppRoutes.budgets, const BudgetsPage()),
-        _branch(AppRoutes.stats, const StatisticsPage()),
-      ],
-    ),
-  ],
-);
+GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
+  final rootNavigator = GlobalKey<NavigatorState>(debugLabel: 'racine');
+  return GoRouter(
+    navigatorKey: rootNavigator,
+    initialLocation: initialLocation,
+    routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (context, state) => const _SplashGate(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) =>
+            IntroPage(onFinished: () => context.push(AppRoutes.setup)),
+      ),
+      GoRoute(
+        path: AppRoutes.setup,
+        pageBuilder: (context, state) => PdgSheetPage<void>(
+          key: state.pageKey,
+          child: SetupPage(
+            // Retour à l'étape 1 : la présentation, à sa page 3.
+            onBack: () => context.pop(),
+            onFinished: (message) =>
+                _enterHome(context, rootNavigator, message),
+          ),
+        ),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(navigationShell: shell),
+        branches: [
+          _branch(AppRoutes.home, const DashboardPage()),
+          _branch(AppRoutes.transactions, const TransactionsPage()),
+          _branch(AppRoutes.budgets, const BudgetsPage()),
+          _branch(AppRoutes.stats, const StatisticsPage()),
+        ],
+      ),
+    ],
+  );
+}
 
 /// Un onglet : on passe de l'un à l'autre sans animation, comme le prototype.
 StatefulShellBranch _branch(String path, Widget page) => StatefulShellBranch(
@@ -43,3 +81,38 @@ StatefulShellBranch _branch(String path, Widget page) => StatefulShellBranch(
     ),
   ],
 );
+
+/// Délai du toast de bienvenue après l'arrivée sur l'accueil (prototype :
+/// 800 ms, après le squelette de 750 ms).
+const welcomeToastDelay = Duration(milliseconds: 800);
+
+/// Fin de la première utilisation : l'accueil remplace la pile, puis le toast
+/// de bienvenue s'affiche sur la surcouche racine, qui survit à la navigation.
+void _enterHome(
+  BuildContext context,
+  GlobalKey<NavigatorState> rootNavigator,
+  String message,
+) {
+  final overlay = rootNavigator.currentState?.overlay;
+  context.go(AppRoutes.home);
+  if (overlay == null) return;
+  Timer(welcomeToastDelay, () => PdgToast.showOn(overlay, message));
+}
+
+/// Splash (E01), puis : première utilisation → présentation ; sinon accueil.
+/// Le déverrouillage (E04) s'insérera ici à l'étape 11.
+class _SplashGate extends ConsumerWidget {
+  const _SplashGate();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => SplashPage(
+    onDone: () async {
+      final completed = await ref
+          .read(settingsRepositoryProvider)
+          .watchOnboardingCompleted()
+          .first;
+      if (!context.mounted) return;
+      context.go(completed ? AppRoutes.home : AppRoutes.onboarding);
+    },
+  );
+}

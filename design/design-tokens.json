@@ -427,6 +427,7 @@
     },
     "splash": {
       "arcDrawMs": 1100,
+      "autoAdvanceMs": 2200,
       "minVisibleMs": 1800
     },
     "skeletonShimmerMs": 1300,
