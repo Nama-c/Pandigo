@@ -93,7 +93,7 @@ Le choix de SQLite est validé **[V]**. La forme des tables ci-dessous est une r
 | `currency_code` | TEXT | Non nul | Devise du budget |
 | `suspended_at` | INTEGER | Nullable | Suspension **[V]** |
 | `created_at`, `updated_at` | INTEGER | Non nuls | |
-| `deleted_at` | INTEGER | Nullable | Suppression **[V]** ; conservation **[O]** (N-07) |
+| `deleted_at` | INTEGER | Nullable | Suppression **[V]** ; corbeille de 30 jours puis purge **[V]** (D-16) |
 
 - Unicité **(category_id, period)** parmi les budgets non supprimés **[V]**.
 - Un déclencheur refuse un budget sur une catégorie de revenu **[R]**.
@@ -108,7 +108,7 @@ Le choix de SQLite est validé **[V]**. La forme des tables ci-dessous est une r
 | `limit_minor` | INTEGER | Limite en vigueur après l'événement |
 | `occurred_at` | INTEGER | Date de l'événement |
 
-Journal en ajout seul, écrit par le repository, **lu par aucun écran en V1** **[R]**. Il conserve ce qu'aucune migration ne pourrait reconstituer si l'historique des périodes devient une exigence **[O]** (N-06). Cette table peut être retirée de la V1 sans autre conséquence si le Product Owner la juge superflue.
+Journal en ajout seul, écrit par le repository, **lu par aucun écran en V1** **[R]**. Il conserve ce qu'aucune migration ne pourrait reconstituer si l'historique des périodes devient une exigence **[O]** (N-06). Elle est conservée dans le schéma version 1 (D-17).
 
 ### 2.6 `settings`
 
@@ -191,7 +191,7 @@ En code, pas en base **[R]** : code, nombre de décimales, libellé.
 | EUR | 2 | Euro |
 | USD | 2 | Dollar américain |
 
-La liste définitive est ouverte **[O]** (N-03). Ajouter une devise n'exige aucune migration.
+Liste de la V1 : XOF, XAF, EUR, USD **[V]** (D-15). Ajouter une devise n'exige aucune migration.
 
 ## 6. Données de référence
 
@@ -255,8 +255,8 @@ Absent en V1, volontairement : identifiant d'appareil, numéro de version par li
 |---|---|---|
 | Décimales à la saisie (EUR, USD) | N-02 | Aucun : le stockage en unités mineures les accepte déjà |
 | Budgets après changement de devise | N-03 | Aucun ou une règle de requête |
-| Historique des périodes de budget | N-06 | Aucun si `budget_revisions` est conservée ; sinon une migration |
-| Corbeille des budgets | N-07 | Aucun : `deleted_at` existe |
+| Historique des périodes de budget | N-06 | Aucun : `budget_revisions` est conservée (D-17) |
+| Corbeille des budgets | N-07 | Tranchée (D-16) : `deleted_at` existe, purge à 30 jours |
 | Date d'effet du solde initial | N-08 | Une colonne à ajouter si une date d'effet est retenue |
 | Heure modifiable | Q-06 | Aucun |
 | Détection des doublons | Q-07 | Éventuellement un index ou une empreinte |

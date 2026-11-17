@@ -18,15 +18,15 @@ const layers = {'domain', 'data', 'presentation'};
 /// chemin déjà résolu relativement à `lib/` pour les fichiers de Pandigo.
 String? checkImport(String source, String target) {
   if (target.startsWith('dart:')) {
-    if (_isDomain(source) && target == 'dart:ui') {
-      return 'le domaine n\'importe pas dart:ui';
+    if (_isPure(source) && target == 'dart:ui') {
+      return '${_pureName(source)} n\'importe pas dart:ui';
     }
     return null;
   }
   if (target.startsWith('package:')) {
     final package = target.substring('package:'.length).split('/').first;
-    if (_isDomain(source) && !allowedDomainPackages.contains(package)) {
-      return 'le domaine n\'importe pas package:$package';
+    if (_isPure(source) && !allowedDomainPackages.contains(package)) {
+      return '${_pureName(source)} n\'importe pas package:$package';
     }
     return null;
   }
@@ -59,10 +59,24 @@ String? checkImport(String source, String target) {
       !pureCoreModules.contains(to.coreModule)) {
     return 'le domaine n\'importe que les modules purs de core/';
   }
+  if (from.isCore &&
+      pureCoreModules.contains(from.coreModule) &&
+      to.isCore &&
+      !pureCoreModules.contains(to.coreModule)) {
+    return 'un module pur de core/ n\'importe que les modules purs de core/';
+  }
   return null;
 }
 
-bool _isDomain(String path) => _locate(path).layer == 'domain';
+/// Le domaine et les modules purs de `core/` sont du Dart pur.
+bool _isPure(String path) {
+  final location = _locate(path);
+  return location.layer == 'domain' ||
+      (location.isCore && pureCoreModules.contains(location.coreModule));
+}
+
+String _pureName(String path) =>
+    _locate(path).isCore ? 'core/${_locate(path).coreModule}' : 'le domaine';
 
 ({String? feature, String? layer, bool isCore, String? coreModule}) _locate(
   String path,

@@ -39,5 +39,61 @@
         "type": "int"
       }
     }
+  },
+  "dateToday": "Aujourd’hui",
+  "@dateToday": {
+    "description": "Jour relatif : la date du jour (en-têtes de l'historique, sous-titres des lignes)."
+  },
+  "dateYesterday": "Hier",
+  "@dateYesterday": {
+    "description": "Jour relatif : la veille."
+  },
+  "dateWithRelative": "{relative} · {date}",
+  "@dateWithRelative": {
+    "description": "En-tête de jour de l'historique : « Aujourd’hui · sam. 14 nov. ».",
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dateWithTime": "{date} · {time}",
+  "@dateWithTime": {
+    "description": "Date et heure d'une transaction : « Sam. 14 nov. 2026 · 12:40 ».",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weekRangeShort": "{start}–{end}",
+  "@weekRangeShort": {
+    "description": "Semaine courte : « 9–15 nov. ».",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "weekRangeLong": "Semaine du {start} au {end}",
+  "@weekRangeLong": {
+    "description": "Semaine en toutes lettres : « Semaine du 9 au 15 nov. ».",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -222,7 +222,7 @@ Conséquences **[R]** (ADR-0006) :
 | Export CSV | Exclut la corbeille |
 | Synchronisation future | Une suppression physique efface l'information de suppression. La durée de conservation devra être revue le jour où la synchronisation sera conçue |
 
-Restent ouverts **[O]** (N-07) : l'écran de corbeille, et l'application de cette politique aux budgets.
+La même politique s'applique aux budgets supprimés **[V]** (D-16). Reste ouvert **[O]** (N-07) : l'écran de corbeille.
 
 ### 10.3 Cycle de vie des budgets
 

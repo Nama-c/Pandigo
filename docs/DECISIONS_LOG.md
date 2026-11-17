@@ -3,7 +3,7 @@
 | Élément | Valeur |
 |---|---|
 | Objet | Consigner les décisions explicites du Product Owner prises après l'addendum v1.1 du cahier des charges |
-| Mise à jour | 16 novembre 2026 |
+| Mise à jour | 17 novembre 2026 |
 | Règle | Ce registre ne contient que des décisions énoncées explicitement par le Product Owner. Il ne reconstitue aucun document absent et n'invente aucune règle |
 
 Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécification v1.0 ; les ADR acceptés (`docs/ADR/`) en sont la traduction technique.
@@ -25,6 +25,12 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-11 | 16/11/2026 | Écran de lancement natif | Fond toujours sombre (`#0A0A0F`, fond du thème sombre par défaut) avec le logo centré, quel que soit le thème du téléphone. Le splash animé E01 suit. | `feature/design-assets` |
 | D-12 | 16/11/2026 | Catalogue des composants | Point d'entrée séparé, `lib/dev/catalog_main.dart` (`flutter run -t lib/dev/catalog_main.dart`), jamais inclus dans l'application réelle ; aucun menu caché. | `feature/design-components` |
 | D-13 | 16/11/2026 | Validation du lot 2c | Validation sur Galaxy S25 après chacun des cinq groupes de composants (C1 à C5), avant de passer au suivant ; vérification sur iPhone avant la fusion. | `feature/design-components` |
+| D-14 | 16/11/2026 | Découpage de l'étape 3 | L'étape « base locale » est réalisée en deux branches successives : `feature/money-time` (Dart pur : `core/money`, `core/time`, `core/error` avec `Failure`, `Result` et journal de diagnostic), puis `feature/local-database` (essai E-4 sur Galaxy S25 et iPhone d'abord, schéma Drift version 1, déclencheurs, prédicats, 14 catégories prédéfinies, repositories, fournisseurs Riverpod, démarrage avec purge). | `IMPLEMENTATION_PLAN.md`, étape 3 |
+| D-15 | 16/11/2026 | Devises de la V1 | XOF et XAF (0 décimale), EUR et USD (2 décimales). | N-03 tranchée pour la liste ; le devenir des budgets après un changement de devise reste ouvert |
+| D-16 | 16/11/2026 | Suppression d'un budget | Un budget supprimé va dans une corbeille pendant 30 jours, puis il est purgé, comme les transactions (D-02). | N-07 tranchée pour les budgets ; l'écran de corbeille reste ouvert |
+| D-17 | 16/11/2026 | Journal des révisions de budget | La table `budget_revisions` est conservée dans le schéma version 1. | N-06 : la recommandation devient une décision ; les règles de rétroactivité et de reprise restent ouvertes |
+
+Hypothèses annoncées le 16/11/2026 et non contestées, appliquées comme propositions (pas comme décisions) : un solde initial par devise, sans date d'effet (recommandation de N-08) ; montants en EUR et en USD affichés avec 2 décimales, la règle de saisie des centimes restant à trancher à l'étape 5 (N-02).
 
 ## 2. Décisions issues du document « Décisions produit » v1.2, dont le texte manque
 
