@@ -81,6 +81,14 @@ void main() {
       ('app/app.dart', 'features/budgets/presentation/page.dart', true),
       ('app/app.dart', 'dev/catalog_main.dart', false),
       ('dev/catalog_main.dart', 'core/widgets/pdg_widgets.dart', true),
+      ('core/money/money.dart', 'package:flutter/foundation.dart', false),
+      ('core/time/period.dart', 'dart:ui', false),
+      ('core/error/result.dart', 'package:meta/meta.dart', true),
+      ('core/money/money.dart', 'core/time/civil_date.dart', true),
+      ('core/money/money.dart', 'core/theme/pandigo_theme.dart', false),
+      ('core/error/file_diagnostics_log.dart', 'dart:io', true),
+      ('core/l10n/date_labels.dart', 'package:intl/intl.dart', true),
+      ('core/l10n/date_labels.dart', 'core/time/civil_date.dart', true),
     ];
     for (final (source, target, allowed) in cases) {
       test('$source → $target : ${allowed ? 'autorisé' : 'interdit'}', () {
