@@ -70,10 +70,16 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 
 - **Dépend de** : rien d'extérieur.
 
-### Étape 3 — `feature/local-database`
-- **Contenu** : schéma version 1 de `DATA_MODEL.md`, déclencheurs, DAO, prédicats, repositories, catégories de référence ; `Money` et registre des devises ; horloge et périodes ; formatage des montants et des dates ; purge de la corbeille ; journal de diagnostic.
+### Étape 3 — base locale, en deux branches (D-14)
+
+**3a — `feature/money-time`**
+- **Contenu** : Dart pur, sans Flutter ni persistance. `core/money` : type `Money`, registre des devises XOF, XAF, EUR, USD (D-15), formatage des montants. `core/time` : jour civil, horloge injectable, périodes hebdomadaires (lundi-dimanche) et mensuelles. `core/error` : `Failure`, `Result`, journal de diagnostic tournant avec sa règle de contenu. Formatage des dates en français (`core/l10n`).
+- **Sortie** : tests unitaires (mélange de devises refusé, formats U+202F et U+2212, périodes en fin de mois et d'année, passage de minuit, journal sans champ interdit) ; test d'architecture : les modules purs de `core/` n'importent ni Flutter ni plugin.
+
+**3b — `feature/local-database`**
+- **Contenu** : essai E-4 sur Galaxy S25 et iPhone d'abord ; schéma version 1 de `DATA_MODEL.md` (avec `budget_revisions`, D-17, et corbeille des budgets, D-16), déclencheurs, DAO, prédicats, repositories, 14 catégories de référence ; fournisseurs Riverpod (dont le jour courant) ; démarrage avec purge de la corbeille.
 - **Sortie** : tests unitaires des règles (§7.8 de la spécification) ; tests de données en mémoire ; instantané du schéma version 1.
-- **Dépend de** : essai E-4 (`DATA_MODEL.md` et ADR-0004 à 0010 acceptés).
+- **Dépend de** : 3a et essai E-4 (`DATA_MODEL.md` et ADR-0004 à 0010 acceptés).
 
 ### Étape 4 — `feature/app-shell-onboarding`
 - **Contenu** : routeur, coquille à onglets, FAB, feuilles, toast ; splash, présentation, configuration (devise, apparence, favorites, premier budget).
