@@ -107,6 +107,7 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 ### Étape 6 — `feature/categories`
 - **Contenu** : E16, E17, E18 ; archivage, restauration, anti-doublon, création depuis une saisie.
 - **Sortie** : parcours E.
+- **État** : fait le 17 novembre 2026, validé sur Galaxy S25 et iPhone 11. Accès par un écran Paramètres (E15) réduit aux lignes prêtes, depuis l'engrenage du tableau de bord (D-30). Proposition retenue : un même nom permis dans les deux types (Q-26, inféré). Non dessiné : modification des favorites après la configuration (Q-15).
 
 ### Étape 7 — `feature/budgets`
 - **Contenu** : E12, E13 ; statuts, repère du jour, aperçu d'impact dans le formulaire, toast de statut.

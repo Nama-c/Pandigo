@@ -22,6 +22,7 @@ class PdgSegmented<T> extends StatelessWidget {
     required this.selected,
     required this.onChanged,
     this.semanticLabel,
+    this.trackColor,
   });
 
   final List<PdgSegment<T>> segments;
@@ -30,6 +31,9 @@ class PdgSegmented<T> extends StatelessWidget {
 
   /// Libellé du groupe (par exemple « Période »).
   final String? semanticLabel;
+
+  /// Piste ; `segTrack` par défaut, `surface2` dans une carte (E15).
+  final Color? trackColor;
 
   static const double _segmentHeight = 36;
 
@@ -44,7 +48,7 @@ class PdgSegmented<T> extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: c.segTrack,
+          color: trackColor ?? c.segTrack,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(

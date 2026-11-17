@@ -1118,5 +1118,545 @@
   "toastActionFailed": "Action impossible. Réessayez dans un instant.",
   "@toastActionFailed": {
     "description": "Toast d'échec d'une action de la corbeille (proposition)."
+  },
+  "dashboardSettings": "Paramètres",
+  "@dashboardSettings": {
+    "description": "E05 : libellé d'accessibilité de l'engrenage."
+  },
+  "settingsTitle": "Paramètres",
+  "@settingsTitle": {
+    "description": "E15 : titre."
+  },
+  "settingsGeneral": "Général",
+  "@settingsGeneral": {
+    "description": "E15 : section."
+  },
+  "settingsCurrency": "Devise",
+  "@settingsCurrency": {
+    "description": "E15 : ligne (lecture seule)."
+  },
+  "settingsCategories": "Catégories",
+  "@settingsCategories": {
+    "description": "E15 : ligne vers E16."
+  },
+  "settingsCategoriesSub": "{active, plural, =1{1 active} other{{active} actives}} · {custom, plural, =0{aucune personnalisée} =1{1 personnalisée} other{{custom} personnalisées}}",
+  "@settingsCategoriesSub": {
+    "description": "E15 : sous-titre de la ligne Catégories (« 14 actives · 2 personnalisées »).",
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "custom": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsWeekStart": "Début de semaine",
+  "@settingsWeekStart": {
+    "description": "E15 : ligne (lecture seule, Q-14)."
+  },
+  "settingsWeekStartMonday": "Lundi",
+  "@settingsWeekStartMonday": {
+    "description": "E15 : valeur du début de semaine."
+  },
+  "settingsAppearance": "Apparence",
+  "@settingsAppearance": {
+    "description": "E15 : section."
+  },
+  "settingsData": "Données",
+  "@settingsData": {
+    "description": "E15 : section."
+  },
+  "settingsTrash": "Corbeille",
+  "@settingsTrash": {
+    "description": "E15 : ligne vers la corbeille (D-27)."
+  },
+  "settingsTrashSub": "{count, plural, =0{Vide} =1{1 transaction à restaurer ou supprimer} other{{count} transactions à restaurer ou supprimer}}",
+  "@settingsTrashSub": {
+    "description": "E15 : sous-titre de la ligne Corbeille.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsStorage": "Stockage",
+  "@settingsStorage": {
+    "description": "E15 : ligne d'information."
+  },
+  "settingsStorageSub": "Sur cet appareil · historique conservé",
+  "@settingsStorageSub": {
+    "description": "E15 : sous-titre du stockage."
+  },
+  "settingsStorageValue": "Local",
+  "@settingsStorageValue": {
+    "description": "E15 : valeur du stockage."
+  },
+  "categoriesTitle": "Catégories",
+  "@categoriesTitle": {
+    "description": "E16 : titre."
+  },
+  "categoriesNew": "Nouvelle catégorie",
+  "@categoriesNew": {
+    "description": "E16 : libellé d'accessibilité du bouton +."
+  },
+  "categoriesTabExpense": "Dépenses · {count}",
+  "@categoriesTabExpense": {
+    "description": "E16 : segment avec le nombre de catégories actives.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesTabIncome": "Revenus · {count}",
+  "@categoriesTabIncome": {
+    "description": "E16 : segment avec le nombre de catégories actives.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesHintExpense": "Proposées uniquement lors de la saisie d’une dépense.",
+  "@categoriesHintExpense": {
+    "description": "E16 : aide de l'onglet Dépenses."
+  },
+  "categoriesHintIncome": "Proposées uniquement lors de la saisie d’un revenu.",
+  "@categoriesHintIncome": {
+    "description": "E16 : aide de l'onglet Revenus."
+  },
+  "categoriesMine": "Mes catégories",
+  "@categoriesMine": {
+    "description": "E16 : section."
+  },
+  "categoriesPandigo": "Catégories Pandigo",
+  "@categoriesPandigo": {
+    "description": "E16 : section."
+  },
+  "categoriesNoCustom": "Aucune catégorie personnalisée",
+  "@categoriesNoCustom": {
+    "description": "E16 : état vide de Mes catégories."
+  },
+  "categoriesNoCustomExpense": "Créez-en une pour suivre une dépense qui vous est propre, comme une tontine ou un abonnement.",
+  "@categoriesNoCustomExpense": {
+    "description": "E16 : état vide, dépenses."
+  },
+  "categoriesNoCustomIncome": "Créez-en une pour un revenu régulier qui n’entre pas dans les catégories proposées, comme une location.",
+  "@categoriesNoCustomIncome": {
+    "description": "E16 : état vide, revenus."
+  },
+  "categoriesCreate": "Créer une catégorie",
+  "@categoriesCreate": {
+    "description": "E16 : bouton de l'état vide."
+  },
+  "categoriesCount": "{count, plural, =0{Aucune opération} =1{1 opération} other{{count} opérations}}",
+  "@categoriesCount": {
+    "description": "E16 : nombre d'opérations d'une catégorie.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesCustomCount": "Personnalisée · {count, plural, =0{aucune opération} =1{1 opération} other{{count} opérations}}",
+  "@categoriesCustomCount": {
+    "description": "E16 : sous-titre d'une catégorie personnalisée.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesArchivedCount": "{count, plural, =0{Aucune opération} =1{1 opération conservée} other{{count} opérations conservées}}",
+  "@categoriesArchivedCount": {
+    "description": "E16 : sous-titre d'une catégorie archivée.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesArchived": "Archivées · {count}",
+  "@categoriesArchived": {
+    "description": "E16 : section repliable.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesShow": "Afficher",
+  "@categoriesShow": {
+    "description": "E16 : déplie les archivées."
+  },
+  "categoriesHide": "Masquer",
+  "@categoriesHide": {
+    "description": "E16 : replie les archivées."
+  },
+  "categoriesRestore": "Restaurer",
+  "@categoriesRestore": {
+    "description": "E16 : bouton d'une catégorie archivée."
+  },
+  "categoriesRestoreItem": "Restaurer {name}",
+  "@categoriesRestoreItem": {
+    "description": "E16 : libellé d'accessibilité du bouton Restaurer.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCategoryRestored": "« {name} » restaurée",
+  "@toastCategoryRestored": {
+    "description": "Toast après la restauration d'une catégorie.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNewTitle": "Nouvelle catégorie",
+  "@categoryNewTitle": {
+    "description": "E17 : titre en création."
+  },
+  "categoryEditTitle": "Modifier la catégorie",
+  "@categoryEditTitle": {
+    "description": "E17 : titre en modification."
+  },
+  "categoryNamePlaceholder": "Nom de la catégorie",
+  "@categoryNamePlaceholder": {
+    "description": "E17 : nom de l'aperçu tant que le champ est vide."
+  },
+  "categoryType": "Type",
+  "@categoryType": {
+    "description": "E17 : surtitre du type."
+  },
+  "categoryTypeLocked": "Type : {type}. {reason}",
+  "@categoryTypeLocked": {
+    "description": "E17 : mention du type imposé.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryTypeLockedEdit": "Le type d’une catégorie existante ne change pas : vos opérations restent cohérentes.",
+  "@categoryTypeLockedEdit": {
+    "description": "E17 : raison du type imposé en modification."
+  },
+  "categoryTypeLockedEntry": "Défini par la transaction en cours de saisie.",
+  "@categoryTypeLockedEntry": {
+    "description": "E17 : raison du type imposé depuis une saisie."
+  },
+  "categoryName": "Nom",
+  "@categoryName": {
+    "description": "E17 : surtitre du nom."
+  },
+  "categoryNameHint": "Ex. Tontine, Abonnement, Location",
+  "@categoryNameHint": {
+    "description": "E17 : indication du nom."
+  },
+  "categoryNameCount": "{count}/24",
+  "@categoryNameCount": {
+    "description": "E17 : compteur du nom.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryNameLocked": "Le nom des catégories Pandigo n’est pas modifiable. L’icône et la couleur, si.",
+  "@categoryNameLocked": {
+    "description": "E17 : mention du nom d'une catégorie prédéfinie."
+  },
+  "categoryNameEmpty": "Donnez un nom à la catégorie.",
+  "@categoryNameEmpty": {
+    "description": "E17 : erreur du nom vide."
+  },
+  "categoryNameTakenExpense": "« {name} » existe déjà dans vos dépenses.",
+  "@categoryNameTakenExpense": {
+    "description": "E17 : doublon actif.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameTakenIncome": "« {name} » existe déjà dans vos revenus.",
+  "@categoryNameTakenIncome": {
+    "description": "E17 : doublon actif.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameTakenArchivedExpense": "« {name} » existe déjà dans vos dépenses, parmi les archivées.",
+  "@categoryNameTakenArchivedExpense": {
+    "description": "E17 : doublon archivé.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameTakenArchivedIncome": "« {name} » existe déjà dans vos revenus, parmi les archivées.",
+  "@categoryNameTakenArchivedIncome": {
+    "description": "E17 : doublon archivé.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryRestoreDuplicate": "Restaurer « {name} » plutôt",
+  "@categoryRestoreDuplicate": {
+    "description": "E17 : restaurer le doublon archivé.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryUseDuplicate": "Utiliser « {name} »",
+  "@categoryUseDuplicate": {
+    "description": "E17 : utiliser le doublon actif depuis une saisie.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryIcon": "Icône",
+  "@categoryIcon": {
+    "description": "E17 : surtitre et groupe des icônes."
+  },
+  "categoryColor": "Couleur",
+  "@categoryColor": {
+    "description": "E17 : surtitre et groupe des couleurs."
+  },
+  "categoryCreateAction": "Créer la catégorie",
+  "@categoryCreateAction": {
+    "description": "E17 : bouton en création."
+  },
+  "categorySaveAction": "Enregistrer",
+  "@categorySaveAction": {
+    "description": "E17 : bouton en modification."
+  },
+  "categoryArchiveAction": "Archiver la catégorie",
+  "@categoryArchiveAction": {
+    "description": "E17 : lien vers E18."
+  },
+  "categorySaveFailed": "Enregistrement impossible. Réessayez dans un instant.",
+  "@categorySaveFailed": {
+    "description": "E17 : erreur inattendue (proposition)."
+  },
+  "toastCategoryCreated": "Catégorie « {name} » créée",
+  "@toastCategoryCreated": {
+    "description": "Toast après une création.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCategoryUpdated": "Catégorie modifiée",
+  "@toastCategoryUpdated": {
+    "description": "Toast après une modification."
+  },
+  "categoryIcon_food": "Courses",
+  "@categoryIcon_food": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_car": "Véhicule",
+  "@categoryIcon_car": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_home": "Maison",
+  "@categoryIcon_home": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_health": "Santé",
+  "@categoryIcon_health": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_ticket": "Billet",
+  "@categoryIcon_ticket": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_bag": "Sac",
+  "@categoryIcon_bag": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_book": "Livre",
+  "@categoryIcon_book": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_bolt": "Énergie",
+  "@categoryIcon_bolt": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_phone": "Téléphone",
+  "@categoryIcon_phone": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_users": "Groupe",
+  "@categoryIcon_users": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_dumbbell": "Sport",
+  "@categoryIcon_dumbbell": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_plane": "Voyage",
+  "@categoryIcon_plane": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_gift": "Cadeau",
+  "@categoryIcon_gift": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_coffee": "Café",
+  "@categoryIcon_coffee": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_paw": "Animal",
+  "@categoryIcon_paw": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_wrench": "Outil",
+  "@categoryIcon_wrench": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_music": "Musique",
+  "@categoryIcon_music": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_briefcase": "Travail",
+  "@categoryIcon_briefcase": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_laptop": "Ordinateur",
+  "@categoryIcon_laptop": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_store": "Boutique",
+  "@categoryIcon_store": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_trend": "Croissance",
+  "@categoryIcon_trend": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_other": "Autre",
+  "@categoryIcon_other": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryColor_orange": "Orange",
+  "@categoryColor_orange": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_blue": "Bleu",
+  "@categoryColor_blue": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_pink": "Rose",
+  "@categoryColor_pink": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_teal": "Turquoise",
+  "@categoryColor_teal": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_violet": "Violet",
+  "@categoryColor_violet": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_yellow": "Jaune",
+  "@categoryColor_yellow": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_green": "Vert",
+  "@categoryColor_green": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_cyan": "Cyan",
+  "@categoryColor_cyan": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_indigo": "Indigo",
+  "@categoryColor_indigo": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_brown": "Brun",
+  "@categoryColor_brown": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_slate": "Ardoise",
+  "@categoryColor_slate": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "archiveTitle": "Archiver « {name} » ?",
+  "@archiveTitle": {
+    "description": "E18 : titre.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveBodyStart": "Elle ne sera plus proposée lors de la saisie.",
+  "@archiveBodyStart": {
+    "description": "E18 : début du texte."
+  },
+  "archiveBodyOperations": "{count, plural, =1{Son opération passée reste visible dans l’historique, avec cette catégorie.} other{Ses {count} opérations passées restent visibles dans l’historique, avec cette catégorie.}}",
+  "@archiveBodyOperations": {
+    "description": "E18 : s'il y a des opérations.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "archiveBodyBudget": "Son budget est conservé.",
+  "@archiveBodyBudget": {
+    "description": "E18 : si un budget existe."
+  },
+  "archiveBodyEnd": "Vous pourrez la restaurer à tout moment.",
+  "@archiveBodyEnd": {
+    "description": "E18 : fin du texte."
+  },
+  "archiveConfirm": "Archiver",
+  "@archiveConfirm": {
+    "description": "E18 : bouton."
+  },
+  "toastCategoryArchived": "« {name} » archivée · ses opérations restent visibles",
+  "@toastCategoryArchived": {
+    "description": "Toast après un archivage.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyXofShort": "FCFA (XOF)",
+  "@currencyXofShort": {
+    "description": "E15 : devise principale, en lecture seule."
+  },
+  "currencyXafShort": "FCFA (XAF)",
+  "@currencyXafShort": {
+    "description": "E15 : devise principale, en lecture seule."
+  },
+  "currencyEurShort": "Euro (EUR)",
+  "@currencyEurShort": {
+    "description": "E15 : devise principale, en lecture seule."
+  },
+  "currencyUsdShort": "Dollar (USD)",
+  "@currencyUsdShort": {
+    "description": "E15 : devise principale, en lecture seule."
   }
 }

@@ -221,6 +221,18 @@ void main() {
       );
     });
 
+    test('nombre de transactions actives par catégorie', () async {
+      await create(draft());
+      await create(draft(on: CivilDate(2026, 11, 20))); // Planifiée.
+      await create(draft(category: 'transport'));
+      final trashed = await create(draft(category: 'transport'));
+      await repo.delete(trashed.id);
+      expect(await repo.watchCountsByCategory().first, {
+        presetId('food'): 2,
+        presetId('transport'): 1,
+      });
+    });
+
     test('« Tout restaurer » et « Vider » (D-27)', () async {
       final kept = await create(draft(description: 'Active'));
       final a = await create(draft(description: 'A'));

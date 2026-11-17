@@ -1,0 +1,168 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/money/money.dart';
+import '../../../core/theme/pandigo_theme.dart';
+import '../../../core/time/time_providers.dart';
+import '../../../core/widgets/pdg_widgets.dart';
+import '../../categories/domain/category.dart';
+import '../../categories/domain/category_providers.dart';
+import '../../transactions/domain/transaction.dart';
+import '../../transactions/domain/transaction_providers.dart';
+import '../domain/settings_providers.dart';
+import '../domain/settings_repository.dart';
+
+final _currencyProvider = StreamProvider.autoDispose<Currency>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchMainCurrency(),
+);
+
+final _categoriesProvider = StreamProvider.autoDispose<List<Category>>(
+  (ref) => ref.watch(categoryRepositoryProvider).watchAll(),
+);
+
+final _trashProvider = StreamProvider.autoDispose<List<Transaction>>(
+  (ref) => ref
+      .watch(transactionRepositoryProvider)
+      .watchTrash(now: ref.watch(clockProvider).now()),
+);
+
+/// Paramètres (E15), version minimale de l'étape 6 : Général (devise,
+/// catégories, début de semaine), Apparence, Données (corbeille, stockage).
+/// Confidentialité, préférences et export arrivent à leurs étapes (10, 11,
+/// 14).
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({
+    required this.onOpenCategories,
+    required this.onOpenTrash,
+    super.key,
+  });
+
+  final VoidCallback onOpenCategories;
+  final VoidCallback onOpenTrash;
+
+  static String currencyLabel(AppLocalizations l10n, Currency currency) =>
+      switch (currency.code) {
+        'XOF' => l10n.currencyXofShort,
+        'XAF' => l10n.currencyXafShort,
+        'EUR' => l10n.currencyEurShort,
+        _ => l10n.currencyUsdShort,
+      };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.pdg;
+    final t = context.pdgText;
+    final l10n = AppLocalizations.of(context);
+    final insets = MediaQuery.paddingOf(context);
+    final currency = ref.watch(_currencyProvider).value;
+    final categories = ref.watch(_categoriesProvider).value ?? const [];
+    final trash = ref.watch(_trashProvider).value ?? const [];
+    final theme = ref.watch(themePreferenceProvider).value;
+    final active = categories.where((cat) => !cat.isArchived);
+
+    Widget overline(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(2, 6, 2, 0),
+      child: Text(text.toUpperCase(), style: t.overline),
+    );
+    Widget card(List<Widget> rows) => PdgCard(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(children: rows),
+    );
+
+    final items = <Widget>[
+      SizedBox(
+        height: 44,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: PdgIconButton(
+            icon: PdgUiIcon.chevronLeft,
+            semanticLabel: l10n.detailBack,
+            strokeWidth: 2.2,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ),
+      ),
+      Semantics(
+        header: true,
+        child: Text(l10n.settingsTitle, style: t.titleLarge),
+      ),
+      overline(l10n.settingsGeneral),
+      card([
+        PdgSettingsRow.info(
+          label: l10n.settingsCurrency,
+          value: currency == null ? null : currencyLabel(l10n, currency),
+        ),
+        PdgSettingsRow(
+          label: l10n.settingsCategories,
+          subtitle: l10n.settingsCategoriesSub(
+            active.length,
+            active.where((cat) => cat.isCustom).length,
+          ),
+          onPressed: onOpenCategories,
+        ),
+        PdgSettingsRow.info(
+          label: l10n.settingsWeekStart,
+          value: l10n.settingsWeekStartMonday,
+          divider: false,
+        ),
+      ]),
+      overline(l10n.settingsAppearance),
+      PdgCard(
+        padding: const EdgeInsets.all(12),
+        child: PdgSegmented<ThemePreference>(
+          semanticLabel: l10n.settingsAppearance,
+          trackColor: c.surface2,
+          // Sombre tant que rien n'est choisi (D-19).
+          selected: theme ?? ThemePreference.dark,
+          onChanged: (preference) => ref
+              .read(settingsRepositoryProvider)
+              .setThemePreference(preference),
+          segments: [
+            PdgSegment(value: ThemePreference.dark, label: l10n.appearanceDark),
+            PdgSegment(
+              value: ThemePreference.light,
+              label: l10n.appearanceLight,
+            ),
+            PdgSegment(
+              value: ThemePreference.system,
+              label: l10n.appearanceSystem,
+            ),
+          ],
+        ),
+      ),
+      overline(l10n.settingsData),
+      card([
+        PdgSettingsRow(
+          label: l10n.settingsTrash,
+          subtitle: l10n.settingsTrashSub(trash.length),
+          onPressed: onOpenTrash,
+        ),
+        PdgSettingsRow.info(
+          label: l10n.settingsStorage,
+          subtitle: l10n.settingsStorageSub,
+          value: l10n.settingsStorageValue,
+          divider: false,
+        ),
+      ]),
+    ];
+
+    return ColoredBox(
+      color: c.bg,
+      child: DefaultTextStyle(
+        style: t.body,
+        child: ListView.separated(
+          padding: EdgeInsets.fromLTRB(
+            PdgSpace.screenGutter,
+            insets.top + 10,
+            PdgSpace.screenGutter,
+            insets.bottom + 40,
+          ),
+          itemCount: items.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 14),
+          itemBuilder: (_, i) => items[i],
+        ),
+      ),
+    );
+  }
+}

@@ -85,6 +85,11 @@ abstract interface class TransactionRepository {
     FlowType? type,
   });
 
+  /// Nombre de transactions actives (réalisées et planifiées) par
+  /// identifiant de catégorie : « N opérations » de la gestion des
+  /// catégories (E16) et de la confirmation d'archivage (E18).
+  Stream<Map<String, int>> watchCountsByCategory();
+
   /// Opérations planifiées : datées après [today], par date croissante.
   Stream<List<Transaction>> watchPlanned({required CivilDate today});
 
