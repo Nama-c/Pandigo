@@ -44,7 +44,7 @@ Versions relevées sur pub.dev le 15 novembre 2026. Elles seront figées dans `p
 | Compression | `archive` | 4.7.1 | gzip de la charge utile de sauvegarde | — |
 | CSV | `csv` | 8.0.0 | Échappement correct, à l'export comme à l'import | Écriture manuelle |
 | Excel (import) | `archive` + `xml` | 4.7.1 / 7.0.1 | Lecteur .xlsx maison : archive ZIP de fichiers XML, valeurs des cellules seulement (ADR-0020) | `excel` 4.0.6 (impose `archive` 3.6, en conflit avec la sauvegarde) |
-| PDF (import, lot 2) | `pdfrx` | à relever | Texte des relevés PDF, sur l'appareil (D-32) | Syncfusion (licence commerciale) |
+| PDF (import, lot 2) | `pdfrx` | 2.4.8 | Texte des relevés PDF, sur l'appareil (D-32) ; dernière version compatible avec Dart 3.12 (Flutter 3.44.6), les versions 2.6 et suivantes exigeant Dart 3.13 | Syncfusion (licence commerciale) |
 | Localisation et formats | `flutter_localizations`, `intl` | SDK / 0.20.3 | Fichiers ARB, dates en français | — |
 | Images vectorielles | `flutter_svg` | 2.4.0 | Logo et icônes de catégorie | Police d'icônes |
 | Utilitaires | `uuid`, `clock`, `logging` | 4.6.0 / 1.1.3 / — | Identifiants, horloge injectable, journal local | — |

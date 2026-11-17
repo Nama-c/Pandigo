@@ -6,6 +6,7 @@ import 'package:meta/meta.dart';
 
 import '../../../core/error/result.dart';
 import '../../../core/money/money.dart';
+import '../../../core/time/time_providers.dart';
 import '../../categories/domain/category.dart';
 import '../../categories/domain/category_providers.dart';
 import '../../settings/domain/settings_providers.dart';
@@ -13,6 +14,7 @@ import '../../transactions/domain/import_batch.dart';
 import '../../transactions/domain/transaction.dart';
 import '../../transactions/domain/transaction_providers.dart';
 import '../data/file_readers.dart';
+import '../data/pdf_text_reader.dart';
 import '../domain/category_guess.dart';
 import '../domain/column_mapping.dart';
 import '../domain/import_review.dart';
@@ -65,6 +67,11 @@ final class SystemImportFilePicker implements ImportFilePicker {
 
 final importFilePickerProvider = Provider<ImportFilePicker>(
   (ref) => const SystemImportFilePicker(),
+);
+
+/// Extraction du texte des PDF (PDFium) ; remplacée dans les tests.
+final pdfGlyphExtractorProvider = Provider<PdfGlyphExtractor>(
+  (ref) => extractPdfGlyphs,
 );
 
 /// Phase de l'import (design `ImportGallery`).
@@ -173,8 +180,13 @@ class ImportController extends Notifier<ImportPhase> {
     state = ImportReading(file);
     // Laisse l'écran de lecture s'afficher avant le travail.
     await Future<void>.delayed(Duration.zero);
-    final result = readImportFile(file.bytes, file.name);
-    if (!ref.mounted) return;
+    final result = await readImportFile(
+      file.bytes,
+      file.name,
+      fallbackYear: ref.read(clockProvider).now().year,
+      extractPdf: ref.read(pdfGlyphExtractorProvider),
+    );
+    if (!ref.mounted || state is! ImportReading) return;
     switch (result) {
       case Err(:final failure):
         state = ImportFailed(file, failure);
@@ -185,6 +197,8 @@ class ImportController extends Notifier<ImportPhase> {
           format: value.format,
           mapping: autoMapColumns(value.table.headers),
         );
+        // Un PDF n'a pas de colonnes à vérifier : directement l'étape 3.
+        if (value.format == ImportFormat.pdf) await review();
     }
   }
 

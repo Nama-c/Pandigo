@@ -87,6 +87,21 @@ final class SheetDetail extends ImportDetail {
   final String name;
 }
 
+/// « PDF texte » (lot 2).
+final class PdfTextDetail extends ImportDetail {
+  const PdfTextDetail();
+}
+
+final class PageCountDetail extends ImportDetail {
+  const PageCountDetail(this.count);
+  final int count;
+}
+
+final class OperationCountDetail extends ImportDetail {
+  const OperationCountDetail(this.count);
+  final int count;
+}
+
 /// Échec de lecture d'un fichier.
 sealed class ImportReadFailure extends Failure {
   const ImportReadFailure();
@@ -113,9 +128,16 @@ final class UnreadableFile extends ImportReadFailure {
   String get code => 'import.unreadable';
 }
 
-/// PDF sans texte (scan ou photo) : lot 2.
+/// PDF sans texte (scan ou photo).
 final class ScannedPdf extends ImportReadFailure {
   const ScannedPdf();
   @override
   String get code => 'import.scanned_pdf';
+}
+
+/// PDF avec du texte, mais sans ligne d'opération reconnue (proposition).
+final class NoOperationsFound extends ImportReadFailure {
+  const NoOperationsFound();
+  @override
+  String get code => 'import.no_operations';
 }

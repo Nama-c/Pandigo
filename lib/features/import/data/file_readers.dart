@@ -8,14 +8,44 @@ import 'package:xml/xml.dart';
 import '../../../core/error/result.dart';
 import '../../transactions/domain/import_batch.dart';
 import '../domain/import_table.dart';
+import '../domain/pdf_statement.dart';
+import 'pdf_text_reader.dart';
+
+/// Extraction du texte d'un PDF ; remplacée dans les tests (PDFium n'y est
+/// pas disponible).
+typedef PdfGlyphExtractor =
+    Future<({List<PdfGlyph> glyphs, int pages})?> Function(Uint8List bytes);
 
 /// Lit un fichier importé, d'après son extension puis son contenu
-/// (ADR-0020). Le PDF arrive au lot 2.
-Result<({ImportTable table, ImportFormat format}), ImportReadFailure>
-readImportFile(Uint8List bytes, String fileName) {
+/// (ADR-0020) : CSV, Excel .xlsx, PDF texte (lot 2).
+Future<Result<({ImportTable table, ImportFormat format}), ImportReadFailure>>
+readImportFile(
+  Uint8List bytes,
+  String fileName, {
+  int? fallbackYear,
+  PdfGlyphExtractor extractPdf = extractPdfGlyphs,
+}) async {
   final name = fileName.toLowerCase();
   final isZip = bytes.length > 4 && bytes[0] == 0x50 && bytes[1] == 0x4B;
   final isOle = bytes.length > 8 && bytes[0] == 0xD0 && bytes[1] == 0xCF;
+  final isPdf =
+      bytes.length > 4 && String.fromCharCodes(bytes.sublist(0, 4)) == '%PDF';
+  if (name.endsWith('.pdf') || isPdf) {
+    if (!isPdf) return const Err(UnreadableFile());
+    final extracted = await extractPdf(bytes);
+    if (extracted == null) return const Err(UnreadableFile());
+    final lines = groupPdfLines(extracted.glyphs);
+    // Sans texte : un scan ou une photo enregistrée en PDF.
+    if (lines.isEmpty) return const Err(ScannedPdf());
+    final table = parsePdfStatement(
+      lines,
+      fallbackYear: fallbackYear ?? DateTime.now().year,
+      pageCount: extracted.pages,
+    );
+    return table == null
+        ? const Err(NoOperationsFound())
+        : Ok((table: table, format: ImportFormat.pdf));
+  }
   if (name.endsWith('.xls') || isOle) return const Err(LegacyExcelFormat());
   if (name.endsWith('.xlsx') || isZip) {
     final table = readXlsx(bytes);

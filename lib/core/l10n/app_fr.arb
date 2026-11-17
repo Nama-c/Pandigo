@@ -1663,9 +1663,9 @@
   "@settingsImport": {
     "description": "E15 : ligne vers l'import (ADR-0020)."
   },
-  "settingsImportSub": "CSV ou Excel",
+  "settingsImportSub": "CSV, Excel ou PDF",
   "@settingsImportSub": {
-    "description": "E15 : formats de l'import, lot 1 (« CSV, Excel ou PDF » au lot 2)."
+    "description": "E15 : formats de l'import."
   },
   "historyImport": "ou importer un fichier",
   "@historyImport": {
@@ -1777,9 +1777,9 @@
   "@importErrorFormatTitle": {
     "description": "Import : erreur."
   },
-  "importErrorFormatBody": "Pandigo importe les fichiers CSV et Excel (.xlsx). Les photos de tickets ne sont pas prises en charge.",
+  "importErrorFormatBody": "Pandigo importe les fichiers CSV, Excel (.xlsx) et les PDF contenant du texte. Les photos de tickets ne sont pas prises en charge.",
   "@importErrorFormatBody": {
-    "description": "Import : erreur (lot 1 ; le PDF texte s'ajoute au lot 2)."
+    "description": "Import : erreur (texte du prototype ; .xls retiré, D-31)."
   },
   "importErrorXlsTitle": "Ancien format Excel",
   "@importErrorXlsTitle": {
@@ -2149,6 +2149,36 @@
   "toastImportUndone": "{count, plural, =1{Import annulé · 1 transaction placée dans la corbeille} other{Import annulé · {count} transactions placées dans la corbeille}}",
   "@toastImportUndone": {
     "description": "Toast après « Annuler cet import ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importErrorNoOperationsTitle": "Aucune opération trouvée",
+  "@importErrorNoOperationsTitle": {
+    "description": "Import : PDF lisible sans ligne d'opération (proposition)."
+  },
+  "importErrorNoOperationsBody": "Pandigo n’a reconnu aucune ligne commençant par une date suivie d’un montant. Exportez plutôt un relevé en CSV ou en Excel depuis votre banque ou votre application de paiement.",
+  "@importErrorNoOperationsBody": {
+    "description": "Import : PDF lisible sans ligne d'opération (proposition)."
+  },
+  "importDetailPdf": "PDF texte",
+  "@importDetailPdf": {
+    "description": "Import : information de lecture d'un PDF."
+  },
+  "importDetailPages": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@importDetailPages": {
+    "description": "Import : information de lecture d'un PDF.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDetailOperations": "{count, plural, =1{1 opération trouvée} other{{count} opérations trouvées}}",
+  "@importDetailOperations": {
+    "description": "Import : information de lecture d'un PDF.",
     "placeholders": {
       "count": {
         "type": "int"

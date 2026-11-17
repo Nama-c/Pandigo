@@ -5,6 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandigo/features/import/data/file_readers.dart';
 import 'package:pandigo/features/import/domain/import_table.dart';
+import 'package:pandigo/features/import/domain/pdf_statement.dart';
 import 'package:pandigo/features/transactions/domain/import_batch.dart';
 
 Uint8List bytesOf(String text) => Uint8List.fromList(utf8.encode(text));
@@ -96,40 +97,107 @@ void main() {
   });
 
   group('choix du lecteur', () {
-    test('CSV et Excel', () {
-      final csv = readImportFile(
+    test('CSV et Excel', () async {
+      final csv = await readImportFile(
         bytesOf('Date;Montant\n01/11/2026;5\n'),
         'releve.csv',
       );
       expect(csv.valueOrNull!.format, ImportFormat.csv);
-      final excel = readImportFile(xlsx(), 'depenses.xlsx');
+      final excel = await readImportFile(xlsx(), 'depenses.xlsx');
       expect(excel.valueOrNull!.format, ImportFormat.xlsx);
     });
 
-    test('refus : ancien .xls, photo, fichier illisible', () {
+    test('refus : ancien .xls, photo, fichier illisible', () async {
       expect(
-        readImportFile(
+        (await readImportFile(
           Uint8List.fromList([0xD0, 0xCF, 0x11, 0xE0, 0, 0, 0, 0, 0]),
           'a.xls',
-        ).failureOrNull,
+        )).failureOrNull,
         isA<LegacyExcelFormat>(),
       );
       expect(
-        readImportFile(
+        (await readImportFile(
           Uint8List.fromList([0xFF, 0xD8, 0xFF, 0, 1, 2]),
           'ticket.jpg',
-        ).failureOrNull,
+        )).failureOrNull,
         isA<UnsupportedFormat>(),
       );
       expect(
-        readImportFile(bytesOf('Date'), 'vide.csv').failureOrNull,
+        (await readImportFile(bytesOf('Date'), 'vide.csv')).failureOrNull,
         isA<UnreadableFile>(),
       );
       expect(
-        readImportFile(
+        (await readImportFile(
           Uint8List.fromList([0x50, 0x4B, 3, 4, 0]),
           'casse.xlsx',
-        ).failureOrNull,
+        )).failureOrNull,
+        isA<UnreadableFile>(),
+      );
+    });
+  });
+
+  group('PDF (lot 2)', () {
+    final pdf = Uint8List.fromList(utf8.encode('%PDF-1.4 …'));
+    List<PdfGlyph> text(double y, String value, [double x = 40]) => [
+      for (final (i, c) in value.split('').indexed)
+        PdfGlyph(
+          c,
+          page: 1,
+          left: x + i * 5,
+          right: x + i * 5 + 4.5,
+          top: y + 10,
+          bottom: y,
+        ),
+    ];
+
+    test('texte : relevé lu, format PDF, aucune étape de colonnes', () async {
+      final result = await readImportFile(
+        pdf,
+        'releve_compte_novembre.pdf',
+        fallbackYear: 2026,
+        extractPdf: (_) async => (
+          glyphs: [
+            ...text(700, '01/11/2026'),
+            ...text(700, 'VIR SALAIRE NOVEMBRE', 110),
+            ...text(700, '+220 000', 300),
+          ],
+          pages: 2,
+        ),
+      );
+      final value = result.valueOrNull!;
+      expect(value.format, ImportFormat.pdf);
+      expect(value.table.rows, hasLength(1));
+      expect(value.table.details.whereType<PageCountDetail>().single.count, 2);
+    });
+
+    test('scan sans texte, aucune opération, faux PDF', () async {
+      expect(
+        (await readImportFile(
+          pdf,
+          'scan_releve.pdf',
+          extractPdf: (_) async => (glyphs: const <PdfGlyph>[], pages: 1),
+        )).failureOrNull,
+        isA<ScannedPdf>(),
+      );
+      expect(
+        (await readImportFile(
+          pdf,
+          'conditions.pdf',
+          extractPdf: (_) async =>
+              (glyphs: text(700, 'Conditions générales'), pages: 1),
+        )).failureOrNull,
+        isA<NoOperationsFound>(),
+      );
+      expect(
+        (await readImportFile(
+          pdf,
+          'casse.pdf',
+          extractPdf: (_) async => null,
+        )).failureOrNull,
+        isA<UnreadableFile>(),
+      );
+      expect(
+        (await readImportFile(bytesOf('pas un pdf'), 'faux.pdf')).failureOrNull,
         isA<UnreadableFile>(),
       );
     });

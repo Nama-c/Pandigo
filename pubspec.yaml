@@ -28,6 +28,7 @@ dependencies:
   csv: ^8.0.0
   archive: ^4.7.1
   xml: ^7.0.1
+  pdfrx: ^2.4.8
 
 dev_dependencies:
   flutter_test:

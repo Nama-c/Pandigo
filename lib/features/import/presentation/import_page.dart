@@ -263,7 +263,12 @@ class ImportPage extends ConsumerWidget {
                 l10n.importFormatExcelSub,
                 true,
               ),
-              // PDF : lot 2 (D-31).
+              format(
+                'PDF',
+                l10n.importFormatPdf,
+                l10n.importFormatPdfSub,
+                true,
+              ),
             ],
           ),
         ),
@@ -398,6 +403,10 @@ class ImportPage extends ConsumerWidget {
         l10n.importErrorUnreadableBody,
       ),
       ScannedPdf() => (l10n.importErrorScanTitle, l10n.importErrorScanBody),
+      NoOperationsFound() => (
+        l10n.importErrorNoOperationsTitle,
+        l10n.importErrorNoOperationsBody,
+      ),
     };
     return (
       [
@@ -498,6 +507,9 @@ class ImportPage extends ConsumerWidget {
       RowCountDetail(:final count) => l10n.importDetailRows(count),
       HeaderRowDetail() => l10n.importDetailHeader,
       SheetDetail(:final name) => l10n.importDetailSheet(name),
+      PdfTextDetail() => l10n.importDetailPdf,
+      PageCountDetail(:final count) => l10n.importDetailPages(count),
+      OperationCountDetail(:final count) => l10n.importDetailOperations(count),
     };
 
     final fields = [
