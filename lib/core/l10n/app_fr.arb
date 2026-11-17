@@ -95,5 +95,61 @@
         "type": "String"
       }
     }
+  },
+  "presetCategoryFood": "Alimentation",
+  "@presetCategoryFood": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryTransport": "Transport",
+  "@presetCategoryTransport": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryHousing": "Logement",
+  "@presetCategoryHousing": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryHealth": "Santé",
+  "@presetCategoryHealth": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryLeisure": "Loisirs",
+  "@presetCategoryLeisure": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryShopping": "Shopping",
+  "@presetCategoryShopping": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryEducation": "Éducation",
+  "@presetCategoryEducation": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryUtilities": "Factures",
+  "@presetCategoryUtilities": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryCommunication": "Communication",
+  "@presetCategoryCommunication": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategorySalary": "Salaire",
+  "@presetCategorySalary": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryFreelance": "Freelance",
+  "@presetCategoryFreelance": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryBusiness": "Commerce",
+  "@presetCategoryBusiness": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryInvestments": "Investissements",
+  "@presetCategoryInvestments": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryOtherIncome": "Autres revenus",
+  "@presetCategoryOtherIncome": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
   }
 }

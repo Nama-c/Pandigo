@@ -16,6 +16,8 @@ flutter analyze                          # static analysis (design/ is excluded)
 flutter test                             # all tests
 flutter test test/theme/theme_test.dart  # a single file
 flutter test --name "thème sombre"       # tests whose name matches
+dart run build_runner build              # regenerate lib/core/database/pandigo_database.g.dart from schema.drift (tracked)
+dart run drift_dev make-migrations       # after a schema change: snapshot in drift_schemas/ and migration test helpers
 dart run tool/generate_tokens.dart       # regenerate lib/core/theme/pandigo_tokens.dart from design/design-tokens.json
 dart run tool/extract_icons.dart         # regenerate assets/icons/ and lib/core/theme/pandigo_icons.dart from design/canvas/
 tool/generate_app_icons.sh               # regenerate iOS app icon and launch image PNGs (needs rsvg-convert)
