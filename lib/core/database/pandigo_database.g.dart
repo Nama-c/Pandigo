@@ -722,6 +722,320 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
   }
 }
 
+class ImportBatches extends Table
+    with TableInfo<ImportBatches, ImportBatchRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  ImportBatches(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL PRIMARY KEY',
+  );
+  static const VerificationMeta _fileNameMeta = const VerificationMeta(
+    'fileName',
+  );
+  late final GeneratedColumn<String> fileName = GeneratedColumn<String>(
+    'file_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL CHECK (length(file_name) >= 1)',
+  );
+  static const VerificationMeta _formatMeta = const VerificationMeta('format');
+  late final GeneratedColumn<String> format = GeneratedColumn<String>(
+    'format',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints:
+        'NOT NULL CHECK (format IN (\'csv\', \'xlsx\', \'pdf\'))',
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, fileName, format, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'import_batches';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImportBatchRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('file_name')) {
+      context.handle(
+        _fileNameMeta,
+        fileName.isAcceptableOrUnknown(data['file_name']!, _fileNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileNameMeta);
+    }
+    if (data.containsKey('format')) {
+      context.handle(
+        _formatMeta,
+        format.isAcceptableOrUnknown(data['format']!, _formatMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_formatMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportBatchRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportBatchRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      fileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_name'],
+      )!,
+      format: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}format'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  ImportBatches createAlias(String alias) {
+    return ImportBatches(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class ImportBatchRow extends DataClass implements Insertable<ImportBatchRow> {
+  final String id;
+  final String fileName;
+  final String format;
+  final int createdAt;
+  const ImportBatchRow({
+    required this.id,
+    required this.fileName,
+    required this.format,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['file_name'] = Variable<String>(fileName);
+    map['format'] = Variable<String>(format);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  ImportBatchesCompanion toCompanion(bool nullToAbsent) {
+    return ImportBatchesCompanion(
+      id: Value(id),
+      fileName: Value(fileName),
+      format: Value(format),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ImportBatchRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportBatchRow(
+      id: serializer.fromJson<String>(json['id']),
+      fileName: serializer.fromJson<String>(json['file_name']),
+      format: serializer.fromJson<String>(json['format']),
+      createdAt: serializer.fromJson<int>(json['created_at']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'file_name': serializer.toJson<String>(fileName),
+      'format': serializer.toJson<String>(format),
+      'created_at': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  ImportBatchRow copyWith({
+    String? id,
+    String? fileName,
+    String? format,
+    int? createdAt,
+  }) => ImportBatchRow(
+    id: id ?? this.id,
+    fileName: fileName ?? this.fileName,
+    format: format ?? this.format,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ImportBatchRow copyWithCompanion(ImportBatchesCompanion data) {
+    return ImportBatchRow(
+      id: data.id.present ? data.id.value : this.id,
+      fileName: data.fileName.present ? data.fileName.value : this.fileName,
+      format: data.format.present ? data.format.value : this.format,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportBatchRow(')
+          ..write('id: $id, ')
+          ..write('fileName: $fileName, ')
+          ..write('format: $format, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, fileName, format, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportBatchRow &&
+          other.id == this.id &&
+          other.fileName == this.fileName &&
+          other.format == this.format &&
+          other.createdAt == this.createdAt);
+}
+
+class ImportBatchesCompanion extends UpdateCompanion<ImportBatchRow> {
+  final Value<String> id;
+  final Value<String> fileName;
+  final Value<String> format;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const ImportBatchesCompanion({
+    this.id = const Value.absent(),
+    this.fileName = const Value.absent(),
+    this.format = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ImportBatchesCompanion.insert({
+    required String id,
+    required String fileName,
+    required String format,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       fileName = Value(fileName),
+       format = Value(format),
+       createdAt = Value(createdAt);
+  static Insertable<ImportBatchRow> custom({
+    Expression<String>? id,
+    Expression<String>? fileName,
+    Expression<String>? format,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (fileName != null) 'file_name': fileName,
+      if (format != null) 'format': format,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ImportBatchesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? fileName,
+    Value<String>? format,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return ImportBatchesCompanion(
+      id: id ?? this.id,
+      fileName: fileName ?? this.fileName,
+      format: format ?? this.format,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (fileName.present) {
+      map['file_name'] = Variable<String>(fileName.value);
+    }
+    if (format.present) {
+      map['format'] = Variable<String>(format.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportBatchesCompanion(')
+          ..write('id: $id, ')
+          ..write('fileName: $fileName, ')
+          ..write('format: $format, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class Transactions extends Table with TableInfo<Transactions, TransactionRow> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -821,7 +1135,7 @@ class Transactions extends Table with TableInfo<Transactions, TransactionRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     $customConstraints:
-        'NOT NULL CHECK (source IN (\'manual\', \'voice\', \'notification\'))',
+        'NOT NULL CHECK (source IN (\'manual\', \'voice\', \'notification\', \'import\'))',
   );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
@@ -856,6 +1170,17 @@ class Transactions extends Table with TableInfo<Transactions, TransactionRow> {
     requiredDuringInsert: false,
     $customConstraints: '',
   );
+  static const VerificationMeta _importBatchIdMeta = const VerificationMeta(
+    'importBatchId',
+  );
+  late final GeneratedColumn<String> importBatchId = GeneratedColumn<String>(
+    'import_batch_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'REFERENCES import_batches(id)',
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -870,6 +1195,7 @@ class Transactions extends Table with TableInfo<Transactions, TransactionRow> {
     createdAt,
     updatedAt,
     deletedAt,
+    importBatchId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -984,6 +1310,15 @@ class Transactions extends Table with TableInfo<Transactions, TransactionRow> {
         deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
       );
     }
+    if (data.containsKey('import_batch_id')) {
+      context.handle(
+        _importBatchIdMeta,
+        importBatchId.isAcceptableOrUnknown(
+          data['import_batch_id']!,
+          _importBatchIdMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1041,6 +1376,10 @@ class Transactions extends Table with TableInfo<Transactions, TransactionRow> {
         DriftSqlType.int,
         data['${effectivePrefix}deleted_at'],
       ),
+      importBatchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}import_batch_id'],
+      ),
     );
   }
 
@@ -1068,6 +1407,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
   final int createdAt;
   final int updatedAt;
   final int? deletedAt;
+
+  /// Lot d'import d'origine (version 2) ; NULL hors import.
+  final String? importBatchId;
   const TransactionRow({
     required this.id,
     required this.type,
@@ -1081,6 +1423,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     required this.createdAt,
     required this.updatedAt,
     this.deletedAt,
+    this.importBatchId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1100,6 +1443,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     map['updated_at'] = Variable<int>(updatedAt);
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    if (!nullToAbsent || importBatchId != null) {
+      map['import_batch_id'] = Variable<String>(importBatchId);
     }
     return map;
   }
@@ -1122,6 +1468,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(deletedAt),
+      importBatchId: importBatchId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(importBatchId),
     );
   }
 
@@ -1143,6 +1492,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       createdAt: serializer.fromJson<int>(json['created_at']),
       updatedAt: serializer.fromJson<int>(json['updated_at']),
       deletedAt: serializer.fromJson<int?>(json['deleted_at']),
+      importBatchId: serializer.fromJson<String?>(json['import_batch_id']),
     );
   }
   @override
@@ -1161,6 +1511,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       'created_at': serializer.toJson<int>(createdAt),
       'updated_at': serializer.toJson<int>(updatedAt),
       'deleted_at': serializer.toJson<int?>(deletedAt),
+      'import_batch_id': serializer.toJson<String?>(importBatchId),
     };
   }
 
@@ -1177,6 +1528,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     int? createdAt,
     int? updatedAt,
     Value<int?> deletedAt = const Value.absent(),
+    Value<String?> importBatchId = const Value.absent(),
   }) => TransactionRow(
     id: id ?? this.id,
     type: type ?? this.type,
@@ -1190,6 +1542,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    importBatchId: importBatchId.present
+        ? importBatchId.value
+        : this.importBatchId,
   );
   TransactionRow copyWithCompanion(TransactionsCompanion data) {
     return TransactionRow(
@@ -1217,6 +1572,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      importBatchId: data.importBatchId.present
+          ? data.importBatchId.value
+          : this.importBatchId,
     );
   }
 
@@ -1234,7 +1592,8 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           ..write('source: $source, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
-          ..write('deletedAt: $deletedAt')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('importBatchId: $importBatchId')
           ..write(')'))
         .toString();
   }
@@ -1253,6 +1612,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     createdAt,
     updatedAt,
     deletedAt,
+    importBatchId,
   );
   @override
   bool operator ==(Object other) =>
@@ -1269,7 +1629,8 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           other.source == this.source &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
-          other.deletedAt == this.deletedAt);
+          other.deletedAt == this.deletedAt &&
+          other.importBatchId == this.importBatchId);
 }
 
 class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
@@ -1285,6 +1646,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
   final Value<int> createdAt;
   final Value<int> updatedAt;
   final Value<int?> deletedAt;
+  final Value<String?> importBatchId;
   final Value<int> rowid;
   const TransactionsCompanion({
     this.id = const Value.absent(),
@@ -1299,6 +1661,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
+    this.importBatchId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TransactionsCompanion.insert({
@@ -1314,6 +1677,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     required int createdAt,
     required int updatedAt,
     this.deletedAt = const Value.absent(),
+    this.importBatchId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        type = Value(type),
@@ -1338,6 +1702,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
     Expression<int>? deletedAt,
+    Expression<String>? importBatchId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1353,6 +1718,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (deletedAt != null) 'deleted_at': deletedAt,
+      if (importBatchId != null) 'import_batch_id': importBatchId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1370,6 +1736,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Value<int>? createdAt,
     Value<int>? updatedAt,
     Value<int?>? deletedAt,
+    Value<String?>? importBatchId,
     Value<int>? rowid,
   }) {
     return TransactionsCompanion(
@@ -1385,6 +1752,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       deletedAt: deletedAt ?? this.deletedAt,
+      importBatchId: importBatchId ?? this.importBatchId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1428,6 +1796,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     if (deletedAt.present) {
       map['deleted_at'] = Variable<int>(deletedAt.value);
     }
+    if (importBatchId.present) {
+      map['import_batch_id'] = Variable<String>(importBatchId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1449,6 +1820,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
+          ..write('importBatchId: $importBatchId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3563,7 +3935,12 @@ abstract class _$PandigoDatabase extends GeneratedDatabase {
     'CREATE TRIGGER categories_type_immutable BEFORE UPDATE OF type ON categories WHEN new.type <> old.type BEGIN SELECT RAISE (ABORT, \'category_type_immutable\');END',
     'categories_type_immutable',
   );
+  late final ImportBatches importBatches = ImportBatches(this);
   late final Transactions transactions = Transactions(this);
+  late final Index transactionsByImportBatch = Index(
+    'transactions_by_import_batch',
+    'CREATE INDEX transactions_by_import_batch ON transactions (import_batch_id) WHERE import_batch_id IS NOT NULL',
+  );
   late final Index transactionsActiveByDate = Index(
     'transactions_active_by_date',
     'CREATE INDEX transactions_active_by_date ON transactions (occurred_on, occurred_time) WHERE deleted_at IS NULL',
@@ -3621,7 +3998,9 @@ abstract class _$PandigoDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     categories,
     categoriesTypeImmutable,
+    importBatches,
     transactions,
+    transactionsByImportBatch,
     transactionsActiveByDate,
     transactionsByCategory,
     transactionsDeleted,

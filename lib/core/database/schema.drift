@@ -1,4 +1,5 @@
--- Schéma SQLite version 1 de Pandigo (docs/DATA_MODEL.md §2, ADR-0004 à 0010).
+-- Schéma SQLite version 2 de Pandigo (docs/DATA_MODEL.md §2, ADR-0004 à 0010,
+-- ADR-0020 pour l'import de fichiers).
 --
 -- Conventions (DATA_MODEL.md §1) : UUID en texte ; montants entiers en unités
 -- mineures avec leur devise ; jour civil `AAAA-MM-JJ` et heure `HH:MM` locaux ;
@@ -33,6 +34,15 @@ BEGIN
   SELECT RAISE(ABORT, 'category_type_immutable');
 END;
 
+-- Lots de transactions importées d'un fichier (version 2, ADR-0020) : la
+-- source affichée dans le détail et l'annulation d'un import entier.
+CREATE TABLE import_batches (
+  id TEXT NOT NULL PRIMARY KEY,
+  file_name TEXT NOT NULL CHECK (length(file_name) >= 1),
+  format TEXT NOT NULL CHECK (format IN ('csv', 'xlsx', 'pdf')),
+  created_at INTEGER NOT NULL
+) STRICT AS ImportBatchRow;
+
 CREATE TABLE transactions (
   id TEXT NOT NULL PRIMARY KEY,
   type TEXT NOT NULL CHECK (type IN ('expense', 'income')),
@@ -44,11 +54,17 @@ CREATE TABLE transactions (
     CHECK (occurred_on GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]'),
   occurred_time TEXT NOT NULL
     CHECK (occurred_time GLOB '[0-2][0-9]:[0-5][0-9]'),
-  source TEXT NOT NULL CHECK (source IN ('manual', 'voice', 'notification')),
+  source TEXT NOT NULL
+    CHECK (source IN ('manual', 'voice', 'notification', 'import')),
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL,
-  deleted_at INTEGER
+  deleted_at INTEGER,
+  -- Lot d'import d'origine (version 2) ; NULL hors import.
+  import_batch_id TEXT REFERENCES import_batches (id)
 ) STRICT AS TransactionRow;
+
+CREATE INDEX transactions_by_import_batch
+  ON transactions (import_batch_id) WHERE import_batch_id IS NOT NULL;
 
 CREATE INDEX transactions_active_by_date
   ON transactions (occurred_on, occurred_time) WHERE deleted_at IS NULL;

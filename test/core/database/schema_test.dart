@@ -77,9 +77,9 @@ void main() {
   );
 
   group('création', () {
-    test('le schéma correspond à l\'instantané drift_schemas/ v1', () async {
+    test('le schéma correspond à l\'instantané drift_schemas/ v2', () async {
       final verifier = SchemaVerifier(GeneratedHelper());
-      await verifier.migrateAndValidate(db, 1);
+      await verifier.migrateAndValidate(db, 2);
     });
 
     test('clés étrangères activées', () async {

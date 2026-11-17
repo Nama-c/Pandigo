@@ -2,6 +2,7 @@ import '../../../core/error/result.dart';
 import '../../../core/money/money.dart';
 import '../../../core/time/period.dart';
 import '../../categories/domain/category.dart';
+import 'import_batch.dart';
 import 'transaction.dart';
 
 /// Erreurs attendues sur les transactions.
@@ -74,6 +75,26 @@ abstract interface class TransactionRepository {
   /// transactions qui s'y trouvent (« Vider », après confirmation, D-27) ;
   /// renvoie leur nombre. Les transactions actives ne sont jamais touchées.
   Future<int> emptyTrash();
+
+  /// Importe [drafts] d'un fichier en une seule transaction SQL : toutes
+  /// ou aucune (ADR-0020). Rien n'est appelé sans la confirmation de
+  /// l'utilisateur sur l'écran de vérification **[V]**.
+  Future<Result<ImportBatch, TransactionFailure>> importAll({
+    required String fileName,
+    required ImportFormat format,
+    required List<TransactionDraft> drafts,
+  });
+
+  /// Lot d'import, pour la « Source » du détail.
+  Future<ImportBatch?> findImportBatch(String id);
+
+  /// « Annuler cet import » : met à la corbeille les transactions encore
+  /// actives du lot ; renvoie leur nombre.
+  Future<int> undoImport(String batchId);
+
+  /// Transactions actives (réalisées et planifiées) datées de [from] à [to] :
+  /// la recherche des doublons probables d'un import.
+  Future<List<Transaction>> findActiveBetween(CivilDate from, CivilDate to);
 
   /// Une transaction active, ou `null`.
   Stream<Transaction?> watchById(String id);
