@@ -1,0 +1,16 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Le schéma est écrit en SQL (lib/core/database/schema.drift).
+          sql:
+            dialect: sqlite
+            options:
+              version: "3.53"
+          store_date_time_values_as_text: false
+          generate_manager: false
+          databases:
+            pandigo: lib/core/database/pandigo_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/core/database/migrations/

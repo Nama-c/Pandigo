@@ -1,7 +1,7 @@
 import 'package:meta/meta.dart';
 
 /// Gravité d'un événement de diagnostic.
-enum DiagnosticLevel { info, warning, error }
+enum DiagnosticSeverity { info, warning, error }
 
 /// Événement technique du journal local (ADR-0015).
 ///
@@ -23,7 +23,7 @@ enum DiagnosticLevel { info, warning, error }
 final class DiagnosticEvent {
   DiagnosticEvent(
     this.name, {
-    this.level = DiagnosticLevel.info,
+    this.level = DiagnosticSeverity.info,
     Map<String, Object?> data = const {},
     Object? error,
     this.stackTrace,
@@ -45,7 +45,7 @@ final class DiagnosticEvent {
 
   /// Code de l'événement : minuscules, chiffres, `_` et `.`.
   final String name;
-  final DiagnosticLevel level;
+  final DiagnosticSeverity level;
 
   /// Données techniques, déjà filtrées.
   final Map<String, Object?> data;

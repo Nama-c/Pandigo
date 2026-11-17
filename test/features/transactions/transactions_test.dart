@@ -1,0 +1,249 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pandigo/core/database/pandigo_database.dart';
+import 'package:pandigo/core/money/money.dart';
+import 'package:pandigo/core/time/period.dart';
+import 'package:pandigo/features/categories/domain/category.dart';
+import 'package:pandigo/features/transactions/data/drift_transaction_repository.dart';
+import 'package:pandigo/features/transactions/domain/transaction.dart';
+import 'package:pandigo/features/transactions/domain/transaction_repository.dart';
+import 'package:pandigo/features/transactions/domain/transaction_rules.dart';
+
+import '../../core/database/test_database.dart';
+
+void main() {
+  final today = CivilDate(2026, 11, 14);
+
+  TransactionDraft draft({
+    FlowType type = FlowType.expense,
+    int amount = 8200,
+    Currency currency = Currency.xof,
+    String category = 'food',
+    CivilDate? on,
+    CivilTime? at,
+    String? description,
+  }) => TransactionDraft(
+    type: type,
+    amount: Money(amount, currency),
+    categoryId: presetId(category),
+    occurredOn: on ?? today,
+    occurredTime: at ?? CivilTime(12, 40),
+    description: description,
+  );
+
+  group('règles de saisie (§7.8, règles 2 et 3)', () {
+    test('montant strictement positif, 9 chiffres au plus', () {
+      expect(
+        checkAmount(const Money(0, Currency.xof)),
+        isA<TransactionAmountNotPositive>(),
+      );
+      expect(checkAmount(const Money(999999999, Currency.xof)), isNull);
+      expect(
+        checkAmount(const Money(1000000000, Currency.xof)),
+        isA<TransactionAmountTooLarge>(),
+      );
+      // Proposition : 9 chiffres avant la virgule pour EUR et USD (N-02).
+      expect(checkAmount(const Money(99999999999, Currency.eur)), isNull);
+      expect(
+        checkAmount(const Money(100000000000, Currency.eur)),
+        isA<TransactionAmountTooLarge>(),
+      );
+    });
+
+    test('description vide : nom de la catégorie à l\'affichage', () {
+      expect(cleanDescription('  '), isNull);
+      expect(cleanDescription(null), isNull);
+      expect(cleanDescription(' Taxi bureau '), 'Taxi bureau');
+    });
+  });
+
+  group('DriftTransactionRepository', () {
+    late TestClock time;
+    late PandigoDatabase db;
+    late TransactionRepository repo;
+
+    setUp(() {
+      time = TestClock();
+      db = memoryDatabase(time);
+      repo = DriftTransactionRepository(
+        db,
+        clock: time.clock,
+        newId: sequentialIds('tx'),
+      );
+    });
+    tearDown(() => db.close());
+
+    Future<Transaction> create(TransactionDraft d) async =>
+        (await repo.create(d)).valueOrNull!;
+
+    test('création', () async {
+      final tx = await create(draft(description: ' Marché '));
+      expect(tx.id, 'tx-1');
+      expect(tx.amount, const Money(8200, Currency.xof));
+      expect(tx.signedAmount, const Money(-8200, Currency.xof));
+      expect(tx.description, 'Marché');
+      expect(tx.source, TransactionSource.manual);
+      expect(tx.createdAt, time.current.toUtc());
+      expect(tx.isDeleted, isFalse);
+    });
+
+    test('refus : montant, catégorie inconnue, type différent', () async {
+      expect(
+        (await repo.create(draft(amount: 0))).failureOrNull,
+        isA<TransactionAmountNotPositive>(),
+      );
+      expect(
+        (await repo.create(draft(amount: 1000000000))).failureOrNull,
+        isA<TransactionAmountTooLarge>(),
+      );
+      expect(
+        (await repo.create(
+          TransactionDraft(
+            type: FlowType.expense,
+            amount: const Money(1, Currency.xof),
+            categoryId: 'inconnue',
+            occurredOn: today,
+            occurredTime: CivilTime(9, 0),
+          ),
+        )).failureOrNull,
+        isA<TransactionCategoryNotFound>(),
+      );
+      expect(
+        (await repo.create(
+          draft(type: FlowType.income, category: 'food'),
+        )).failureOrNull,
+        isA<TransactionCategoryTypeMismatch>(),
+      );
+      expect(await repo.watchHistory(today: today).first, isEmpty);
+    });
+
+    test('modification de tous les champs', () async {
+      final tx = await create(draft());
+      time.advance(const Duration(minutes: 5));
+      final updated = (await repo.update(
+        tx.id,
+        draft(
+          type: FlowType.income,
+          category: 'salary',
+          amount: 250000,
+          on: CivilDate(2026, 11, 1),
+        ),
+      )).valueOrNull!;
+      expect(updated.type, FlowType.income);
+      expect(updated.occurredOn, CivilDate(2026, 11, 1));
+      expect(updated.createdAt, tx.createdAt);
+      expect(updated.updatedAt.isAfter(tx.updatedAt), isTrue);
+    });
+
+    test(
+      'historique : réalisées seulement, jour puis heure décroissants',
+      () async {
+        await create(draft(on: CivilDate(2026, 11, 13), at: CivilTime(18, 0)));
+        await create(draft(at: CivilTime(8, 15)));
+        await create(draft(at: CivilTime(19, 30)));
+        await create(draft(on: CivilDate(2026, 11, 20))); // planifiée
+        await create(
+          draft(type: FlowType.income, category: 'salary', amount: 1),
+        );
+        final history = await repo.watchHistory(today: today).first;
+        expect(history.map((t) => '${t.occurredOn} ${t.occurredTime}'), [
+          '2026-11-14 19:30',
+          '2026-11-14 12:40',
+          '2026-11-14 08:15',
+          '2026-11-13 18:00',
+        ]);
+        final expenses = await repo
+            .watchHistory(today: today, type: FlowType.expense)
+            .first;
+        expect(expenses, hasLength(3));
+        final incomes = await repo
+            .watchHistory(today: today, type: FlowType.income)
+            .first;
+        expect(incomes.single.type, FlowType.income);
+      },
+    );
+
+    test(
+      'planifiée → réalisée au changement de jour, sans traitement',
+      () async {
+        final tomorrow = today.addDays(1);
+        await create(draft(on: tomorrow));
+        expect(await repo.watchHistory(today: today).first, isEmpty);
+        expect(await repo.watchPlanned(today: today).first, hasLength(1));
+        expect(await repo.watchHistory(today: tomorrow).first, hasLength(1));
+        expect(await repo.watchPlanned(today: tomorrow).first, isEmpty);
+      },
+    );
+
+    test('opérations planifiées par date croissante', () async {
+      await create(draft(on: CivilDate(2026, 12, 25)));
+      await create(draft(on: CivilDate(2026, 11, 30)));
+      final planned = await repo.watchPlanned(today: today).first;
+      expect(planned.map((t) => t.occurredOn.toIso()), [
+        '2026-11-30',
+        '2026-12-25',
+      ]);
+    });
+
+    test('suppression logique, corbeille et restauration', () async {
+      final tx = await create(draft());
+      final deleted = (await repo.delete(tx.id)).valueOrNull!;
+      expect(deleted.isDeleted, isTrue);
+      expect(await repo.watchHistory(today: today).first, isEmpty);
+      expect(await repo.watchById(tx.id).first, isNull);
+      expect((await repo.watchTrash(now: time.current).first).single.id, tx.id);
+      expect(
+        (await repo.update(tx.id, draft())).failureOrNull,
+        isA<TransactionNotFound>(),
+      );
+      expect(
+        (await repo.delete(tx.id)).failureOrNull,
+        isA<TransactionNotFound>(),
+      );
+      final restored = (await repo.restore(tx.id)).valueOrNull!;
+      expect(restored.isDeleted, isFalse);
+      expect(await repo.watchHistory(today: today).first, hasLength(1));
+      expect(
+        (await repo.restore(tx.id)).failureOrNull,
+        isA<TransactionNotFound>(),
+      );
+    });
+
+    test('après 30 jours, la corbeille ne la montre plus', () async {
+      final tx = await create(draft());
+      await repo.delete(tx.id);
+      time.advance(const Duration(days: 29, hours: 23));
+      expect(await repo.watchTrash(now: time.current).first, hasLength(1));
+      time.advance(const Duration(hours: 1));
+      expect(await repo.watchTrash(now: time.current).first, isEmpty);
+      expect(
+        (await repo.restore(tx.id)).failureOrNull,
+        isA<TransactionNotFound>(),
+      );
+    });
+
+    test(
+      'totaux d\'une période, par devise, sans corbeille ni planifiées',
+      () async {
+        final month = Period.containing(PeriodKind.monthly, today);
+        await create(draft(amount: 8200));
+        await create(draft(amount: 1800, on: CivilDate(2026, 11, 1)));
+        await create(
+          draft(type: FlowType.income, category: 'salary', amount: 250000),
+        );
+        await create(draft(amount: 1250, currency: Currency.eur));
+        await create(draft(amount: 999, on: CivilDate(2026, 10, 31)));
+        await create(draft(amount: 777, on: CivilDate(2026, 11, 20)));
+        final deleted = await create(draft(amount: 555));
+        await repo.delete(deleted.id);
+
+        final totals = await repo.watchPeriodTotals(month, today: today).first;
+        expect(totals.keys, unorderedEquals([Currency.xof, Currency.eur]));
+        expect(totals[Currency.xof]!.expense, const Money(10000, Currency.xof));
+        expect(totals[Currency.xof]!.income, const Money(250000, Currency.xof));
+        expect(totals[Currency.xof]!.net, const Money(240000, Currency.xof));
+        expect(totals[Currency.eur]!.expense, const Money(1250, Currency.eur));
+        expect(totals[Currency.eur]!.income, const Money.zero(Currency.eur));
+      },
+    );
+  });
+}

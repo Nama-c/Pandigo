@@ -83,7 +83,12 @@ Le handoff (`docs/HANDOFF.md` §3) propose une liste de paquets. Elle concorde a
 
 ## 3. Constats de vérification
 
-1. **`sqlite3_flutter_libs` est en fin de vie** (version `0.6.0+eol`). Le moteur SQLite est désormais fourni par le paquet `sqlite3` 3.x. Il ne faut dépendre que de `drift_flutter`. Les minimums de plateforme de `sqlite3` 3.x n'ont pas été vérifiés **[T]**.
+1. **`sqlite3_flutter_libs` est en fin de vie** (version `0.6.0+eol`). Le moteur SQLite est désormais fourni par le paquet `sqlite3` 3.x. Il ne faut dépendre que de `drift_flutter`. Essai E-4, fait le 17 novembre 2026 avec `sqlite3` 3.5.2, `drift` 2.35.4 et `drift_flutter` 0.3.1 :
+   - binaires Android compilés pour l'API 24 (note `NT_ANDROID_TYPE_IDENT`, NDK r29), pour arm64-v8a, armeabi-v7a et x86_64 : compatibles avec l'API 26 ;
+   - binaire iOS `minos 12.0`, framework `MinimumOSVersion 13.0` : compatible avec iOS 15 ;
+   - exécuté sur Galaxy S25 (Android 17, API 37) et iPhone 11 (iOS 27.2.1) : SQLite 3.53.4, clés étrangères, déclencheur `RAISE(ABORT)`, index unique partiel, `RETURNING` et fonctions JSON fonctionnent.
+   - Les minimums ne sont pas essayés sur un appareil sous iOS 15 ou Android 8 ; ils reposent sur les métadonnées des binaires.
+   - **Téléchargement à la compilation** : par défaut, le hook de `sqlite3` télécharge les binaires précompilés depuis les versions GitHub du paquet, vérifiés par empreinte sha256 inscrite dans le paquet publié sur pub.dev. La première compilation exige donc le réseau ; l'application, elle, n'en a jamais besoin. Une compilation depuis `sqlite3.c` (`hooks.user_defines.sqlite3.source: source`) reste possible si cette dépendance devient inacceptable **[R]**.
 2. **`cryptography` n'a pas été publié depuis novembre 2025.** Il ne sert qu'à des primitives standard, derrière une interface du domaine ; il reste remplaçable.
 3. **`cryptography_flutter` délègue AES-GCM et PBKDF2 au système**, pas Argon2id, qui s'exécute en Dart. D'où la mesure demandée avant de figer la dérivation de clé (ADR-0013).
 4. **`speech_to_text` sur Android** n'utilise la reconnaissance strictement locale qu'à partir de l'API 31 ; en dessous, il transmet seulement une préférence pour le hors ligne.

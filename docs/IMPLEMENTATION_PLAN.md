@@ -4,7 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0, 1 et 2 faites, étape 3a faite |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0 à 3 faites |
 | Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
 
 Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
@@ -40,7 +40,7 @@ Ils lèvent les incertitudes techniques avant d'engager les étapes concernées.
 | E-1 Voix locale | Le français est-il reconnu hors ligne sur un iPhone sous iOS 15 et sur des téléphones Android 8, 11, 12 et 14 ? | 13 |
 | E-2 Dérivation de clé | Durée d'Argon2id en Dart sur un téléphone Android d'entrée de gamme | 12 |
 | E-3 Code de l'appareil | `local_auth` propose-t-il bien le code de l'appareil sur Android 8 à 10 ? | 11 |
-| E-4 SQLite embarqué | `sqlite3` 3.x se compile-t-il pour iOS 15 et l'API 26 ? | 3 |
+| E-4 SQLite embarqué | `sqlite3` 3.x se compile-t-il pour iOS 15 et l'API 26 ? | 3 — **fait le 17/11/2026** : voir `TECH_STACK.md` §3 |
 
 ## 3. Étapes
 
@@ -81,11 +81,13 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **Contenu** : essai E-4 sur Galaxy S25 et iPhone d'abord ; schéma version 1 de `DATA_MODEL.md` (avec `budget_revisions`, D-17, et corbeille des budgets, D-16), déclencheurs, DAO, prédicats, repositories, 14 catégories de référence ; fournisseurs Riverpod (dont le jour courant) ; démarrage avec purge de la corbeille.
 - **Sortie** : tests unitaires des règles (§7.8 de la spécification) ; tests de données en mémoire ; instantané du schéma version 1.
 - **Dépend de** : 3a et essai E-4 (`DATA_MODEL.md` et ADR-0004 à 0010 acceptés).
+- **État** : fait le 17 novembre 2026, validé par le Product Owner. E-4 réussi (`TECH_STACK.md` §3) ; démarrage vérifié sur Galaxy S25 et iPhone 11 (base créée, journal écrit). Fournisseurs déclarés dans le domaine (ADR-0019, D-18). Propositions retenues : 9 chiffres comptés en unités principales (N-02), nom de catégorie nettoyé à l'enregistrement, événement `restored` du journal des budgets, restauration d'un budget refusée si sa place est prise, catégorie archivée non bloquée par les données (seuls les sélecteurs la masquent), thème non fixé tant que Q-17 est ouverte. Reporté à l'étape 4 : écran d'échec d'ouverture de la base (à dessiner).
 
 ### Étape 4 — `feature/app-shell-onboarding`
 - **Contenu** : routeur, coquille à onglets, FAB, feuilles, toast ; splash, présentation, configuration (devise, apparence, favorites, premier budget).
 - **Sortie** : parcours A.
 - ⛔ Saisie du solde initial pendant la configuration : écran non dessiné.
+- ⛔ Écran d'échec d'ouverture de la base au démarrage (reporté de l'étape 3b) : non dessiné.
 
 ### Étape 5 — `feature/transactions`
 - **Contenu** : E08, E09, E11, E06, E07 ; création, modification, recherche, filtres, totaux selon le filtre.

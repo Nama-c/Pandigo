@@ -104,7 +104,7 @@ Le choix de SQLite est validé **[V]**. La forme des tables ci-dessous est une r
 |---|---|---|
 | `id` | TEXT | UUID |
 | `budget_id` | TEXT | Clé étrangère |
-| `event` | TEXT | `created`, `limit_changed`, `suspended`, `resumed`, `deleted` |
+| `event` | TEXT | `created`, `limit_changed`, `suspended`, `resumed`, `deleted`, `restored` (sortie de corbeille, D-16) |
 | `limit_minor` | INTEGER | Limite en vigueur après l'événement |
 | `occurred_at` | INTEGER | Date de l'événement |
 
@@ -139,6 +139,17 @@ Le hash du PIN, sa longueur, le compteur d'essais et la fin de blocage ne sont *
 | `transaction_id` | TEXT | Transaction créée après confirmation, nullable |
 
 Le texte brut de la notification n'est pas conservé **[R]**. Le périmètre exact dépend de Q-24 **[O]**.
+
+### 2.8 Mise en œuvre (schéma version 1)
+
+Le schéma est écrit en SQL dans `lib/core/database/schema.drift` ; son instantané est `drift_schemas/pandigo/drift_schema_v1.json`. Compléments **[R]** à ce qui précède :
+
+- tables `STRICT` : SQLite refuse une valeur du mauvais type (un montant en texte, par exemple) ;
+- déclencheur refusant le changement de type d'une catégorie (type immuable **[V]**) ;
+- `budget_revisions.budget_id` en `ON DELETE CASCADE` : le journal d'un budget disparaît avec lui à la purge de la corbeille (D-16) ;
+- `payment_suggestions.transaction_id` en `ON DELETE SET NULL` : la purge d'une transaction détache sa suggestion ;
+- les catégories prédéfinies ont pour identifiant l'UUID v5 de `https://pandigo.app/category/<clé>` (`lib/core/database/preset_categories.dart`) ;
+- les déclencheurs lèvent des codes techniques (`transaction_category_type_mismatch`…), jamais affichés : les repositories vérifient les mêmes règles avant d'écrire.
 
 ## 3. Relations
 

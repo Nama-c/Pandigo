@@ -26,3 +26,4 @@ Un ADR traduit des exigences produit en choix techniques. Il ne crée jamais d'e
 | [0016](0016-design-system-maison.md) | Design system maison et graphiques dessinés | Accepté |
 | [0017](0017-versions-minimales.md) | Versions minimales d'iOS, d'Android et de Flutter | Accepté |
 | [0018](0018-git-flow-et-ressources.md) | Git Flow, fichiers de dépôt et ressources volumineuses | Accepté |
+| [0019](0019-fournisseurs-riverpod-dans-le-domaine.md) | Fournisseurs des repositories déclarés dans le domaine | Accepté (17/11/2026) |

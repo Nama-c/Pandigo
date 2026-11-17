@@ -134,7 +134,7 @@ Riverpod est proposé (ADR-0002).
 - **Lecture** : chaque repository expose des flux issus de Drift. Un fournisseur de flux par besoin d'écran (historique filtré, budgets d'une période, solde). Une écriture en base réémet automatiquement les flux concernés.
 - **État d'écran** : un contrôleur par formulaire ou par parcours (formulaire de transaction, éditeur de catégorie, saisie du PIN). L'état est immuable et décrit par des classes scellées.
 - **Jour courant** : un fournisseur `today` réémet au changement de jour et au retour au premier plan. Tous les agrégats en dépendent, ce qui fait basculer une opération planifiée en opération réalisée sans traitement de fond (§9).
-- **Injection** : les interfaces du domaine sont fournies par Riverpod et remplacées dans les tests.
+- **Injection** : les interfaces du domaine sont fournies par Riverpod et remplacées dans les tests. Leurs fournisseurs sont déclarés dans le domaine et branchés au démarrage (ADR-0019).
 - **Pas d'état global mutable** en dehors des fournisseurs.
 
 ## 6. Navigation **[R]**

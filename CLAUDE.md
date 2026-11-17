@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-Pandigo is a personal-finance mobile app (French UI, XOF/FCFA by default, West Africa focus) built as a single **Flutter/Dart** codebase for iOS and Android. The Git repository (Git Flow, no remote) holds the requirements, the architecture (`docs/`, 18 accepted ADRs), the design sources and the Flutter project. Steps 1 and 2 of `docs/IMPLEMENTATION_PLAN.md` are done: the Flutter project and the full design system (tokens, icons, `Pdg*` components, catalog). Step 3a (`feature/money-time`) is done too: pure-Dart `core/money` (`Money`, `Currency` registry XOF/XAF/EUR/USD, `formatAmount`), `core/time` (`CivilDate`, `CivilTime`, `Period`, `Clock` helpers), `core/error` (`Failure`, `Result`, `DiagnosticsLog` with its content rule) and `core/l10n/date_labels.dart`. No feature screen or data layer exists yet; step 3b (`feature/local-database`) is next.
+Pandigo is a personal-finance mobile app (French UI, XOF/FCFA by default, West Africa focus) built as a single **Flutter/Dart** codebase for iOS and Android. The Git repository (Git Flow, no remote) holds the requirements, the architecture (`docs/`, 18 accepted ADRs), the design sources and the Flutter project. Steps 1 and 2 of `docs/IMPLEMENTATION_PLAN.md` are done: the Flutter project and the full design system (tokens, icons, `Pdg*` components, catalog). Step 3a (`feature/money-time`) is done too: pure-Dart `core/money` (`Money`, `Currency` registry XOF/XAF/EUR/USD, `formatAmount`), `core/time` (`CivilDate`, `CivilTime`, `Period`, `Clock` helpers), `core/error` (`Failure`, `Result`, `DiagnosticsLog` with its content rule) and `core/l10n/date_labels.dart`. Step 3b (`feature/local-database`) is done: SQLite schema v1 in `lib/core/database/schema.drift` (generated `pandigo_database.g.dart` is tracked, snapshot in `drift_schemas/`), shared predicates (`predicates.dart`), 30-day `TrashPurge`, and for categories, transactions, budgets, balance and settings a pure domain (entities, sealed `Failure`s, repository interface, provider in `domain/*_providers.dart`) plus a `Drift*Repository` in `data/`. Providers are plugged into their implementations in `lib/app/dependencies.dart` (ADR-0019); `bootstrap()` opens the log, the database and the purge before `runApp`. Data tests use `test/core/database/test_database.dart` (in-memory database, adjustable clock). No feature screen exists yet; step 4 (`feature/app-shell-onboarding`) is next.
 
 ## Commands
 
@@ -16,6 +16,8 @@ flutter analyze                          # static analysis (design/ is excluded)
 flutter test                             # all tests
 flutter test test/theme/theme_test.dart  # a single file
 flutter test --name "thème sombre"       # tests whose name matches
+dart run build_runner build              # regenerate lib/core/database/pandigo_database.g.dart from schema.drift (tracked)
+dart run drift_dev make-migrations       # after a schema change: snapshot in drift_schemas/ and migration test helpers
 dart run tool/generate_tokens.dart       # regenerate lib/core/theme/pandigo_tokens.dart from design/design-tokens.json
 dart run tool/extract_icons.dart         # regenerate assets/icons/ and lib/core/theme/pandigo_icons.dart from design/canvas/
 tool/generate_app_icons.sh               # regenerate iOS app icon and launch image PNGs (needs rsvg-convert)
