@@ -4,7 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0, 1 et 2 faites |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0, 1 et 2 faites, étape 3a faite |
 | Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
 
 Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
@@ -75,6 +75,7 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 **3a — `feature/money-time`**
 - **Contenu** : Dart pur, sans Flutter ni persistance. `core/money` : type `Money`, registre des devises XOF, XAF, EUR, USD (D-15), formatage des montants. `core/time` : jour civil, horloge injectable, périodes hebdomadaires (lundi-dimanche) et mensuelles. `core/error` : `Failure`, `Result`, journal de diagnostic tournant avec sa règle de contenu. Formatage des dates en français (`core/l10n`).
 - **Sortie** : tests unitaires (mélange de devises refusé, formats U+202F et U+2212, périodes en fin de mois et d'année, passage de minuit, journal sans champ interdit) ; test d'architecture : les modules purs de `core/` n'importent ni Flutter ni plugin.
+- **État** : fait le 17 novembre 2026, validé par le Product Owner. Propositions retenues : suffixes « € » et « $ » (XAF affiché « FCFA »), année ajoutée aux dates hors de l'année courante, semaine à cheval sur deux mois « 30 nov.–6 déc. », jours restants sans le jour même, espace insécable avant le suffixe.
 
 **3b — `feature/local-database`**
 - **Contenu** : essai E-4 sur Galaxy S25 et iPhone d'abord ; schéma version 1 de `DATA_MODEL.md` (avec `budget_revisions`, D-17, et corbeille des budgets, D-16), déclencheurs, DAO, prédicats, repositories, 14 catégories de référence ; fournisseurs Riverpod (dont le jour courant) ; démarrage avec purge de la corbeille.

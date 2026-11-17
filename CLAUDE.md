@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-Pandigo is a personal-finance mobile app (French UI, XOF/FCFA by default, West Africa focus) built as a single **Flutter/Dart** codebase for iOS and Android. The Git repository (Git Flow, no remote) holds the requirements, the architecture (`docs/`, 18 accepted ADRs), the design sources and the Flutter project. Steps 1 and 2 of `docs/IMPLEMENTATION_PLAN.md` are done: the Flutter project and the full design system (tokens, icons, `Pdg*` components, catalog). No feature screen or data layer exists yet; step 3 (local database) is next.
+Pandigo is a personal-finance mobile app (French UI, XOF/FCFA by default, West Africa focus) built as a single **Flutter/Dart** codebase for iOS and Android. The Git repository (Git Flow, no remote) holds the requirements, the architecture (`docs/`, 18 accepted ADRs), the design sources and the Flutter project. Steps 1 and 2 of `docs/IMPLEMENTATION_PLAN.md` are done: the Flutter project and the full design system (tokens, icons, `Pdg*` components, catalog). Step 3a (`feature/money-time`) is done too: pure-Dart `core/money` (`Money`, `Currency` registry XOF/XAF/EUR/USD, `formatAmount`), `core/time` (`CivilDate`, `CivilTime`, `Period`, `Clock` helpers), `core/error` (`Failure`, `Result`, `DiagnosticsLog` with its content rule) and `core/l10n/date_labels.dart`. No feature screen or data layer exists yet; step 3b (`feature/local-database`) is next.
 
 ## Commands
 
