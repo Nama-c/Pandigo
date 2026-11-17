@@ -113,6 +113,9 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **Contenu** : import de transactions depuis un fichier (design `ImportGallery.dc.html`) ; schéma version 2 et première migration avec copie de sécurité (ADR-0020, ADR-0014).
 - **Lot 1** : CSV et Excel .xlsx ; accès depuis les Paramètres et l'historique vide ; correspondance des colonnes ; vérification (à classer, doublons, erreurs) ; import annulable ; « Source » dans E07 ; modèle CSV.
 - **Lot 2** : PDF texte avec `pdfrx` ; erreur des PDF scannés.
+- **État** : fait le 17 novembre 2026, les deux lots validés sur Galaxy S25 et iPhone 11, migration 1 → 2 vérifiée sur les deux appareils. Correction en cours de validation : la catégorie déduite prend la meilleure correspondance, pas la première (« Courses du marché » ne part plus en Éducation). Propositions retenues : mots-clés des catégories, sens d'après le signe sans colonne de sens, messages pour .xls, fichier illisible et PDF sans opération, modèle CSV, analyse des relevés PDF (date en début de ligne, colonnes Débit / Crédit / Solde). `pdfrx` 2.4.8, dernière version compatible avec Dart 3.12.
+- ⛔ Annulation d'un import après l'écran de fin : non dessinée (la base le permet, D-33).
+- ⛔ Écran d'échec d'ouverture de la base (migration ratée) : toujours non dessiné ; la base d'origine est rétablie et l'échec journalisé.
 
 ### Étape 7 — `feature/budgets`
 - **Contenu** : E12, E13 ; statuts, repère du jour, aperçu d'impact dans le formulaire, toast de statut.
