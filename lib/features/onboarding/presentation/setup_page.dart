@@ -156,32 +156,40 @@ class _SetupPageState extends ConsumerState<SetupPage> {
       },
       child: ColoredBox(
         color: c.bg,
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            padding: EdgeInsets.only(
-              top: insets.top + 10,
-              bottom: insets.bottom + 32,
-            ),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight:
-                    constraints.maxHeight - insets.top - insets.bottom - 42,
+        // Le contenu se réduit au-dessus du clavier : les boutons restent
+        // accessibles pendant la saisie de la limite (sans `Scaffold`, rien
+        // d'autre ne tient compte du clavier). `paddingOf` vaut alors 0 en bas.
+        child: Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.viewInsetsOf(context).bottom,
+          ),
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              padding: EdgeInsets.only(
+                top: insets.top + 10,
+                bottom: insets.bottom + 32,
               ),
-              // Boutons en bas de l'écran (`margin-top: auto`), sans mesure
-              // intrinsèque : la colonne fait au moins la hauteur visible.
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: content.map(_Bleed.pad).toList(),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: actions.map(_Bleed.pad).toList(),
-                  ),
-                ],
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight:
+                      constraints.maxHeight - insets.top - insets.bottom - 42,
+                ),
+                // Boutons en bas de l'écran (`margin-top: auto`), sans mesure
+                // intrinsèque : la colonne fait au moins la hauteur visible.
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: content.map(_Bleed.pad).toList(),
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: actions.map(_Bleed.pad).toList(),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

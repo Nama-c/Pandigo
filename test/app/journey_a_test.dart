@@ -179,6 +179,48 @@ void main() {
   });
 
   testWidgets(
+    'étape 3 au clavier : boutons au-dessus du clavier, toucher hors du champ',
+    (tester) async {
+      await launch(tester);
+      await tester.tap(find.bySemanticsLabel('Ouvrir Pandigo'));
+      await settle(tester);
+      await tap(tester, 'Passer');
+      await tap(tester, 'Continuer');
+      await tap(tester, 'Continuer');
+      expect(find.text('Un premier budget ?'), findsOneWidget);
+      await tap(tester, 'Transport');
+
+      await tester.showKeyboard(find.byType(EditableText));
+      await tester.enterText(find.byType(EditableText), '30000');
+      // Clavier numérique d'iPhone : 291 pt de haut sur un écran de 844.
+      const keyboard = 291.0;
+      tester.view.viewInsets = const FakeViewPadding(bottom: keyboard * 3);
+      await settle(tester);
+
+      final create = find.text('Créer ce budget et commencer');
+      await tester.ensureVisible(create);
+      await settle(tester);
+      expect(tester.getRect(create).bottom, lessThan(844 - keyboard));
+
+      // Un toucher hors du champ (sur son surtitre) le quitte et ferme le
+      // clavier.
+      await tester.tap(find.text('LIMITE'));
+      await tester.pump();
+      expect(tester.testTextInput.isVisible, isFalse);
+      tester.view.resetViewInsets();
+      await settle(tester);
+
+      await tap(tester, 'Créer ce budget et commencer');
+      expect(find.text('Tableau de bord'), findsOneWidget);
+      final budget = await tester.runAsync(
+        () => db.select(db.budgets).getSingle(),
+      );
+      expect(budget!.limitMinor, 30000);
+      await close(tester);
+    },
+  );
+
+  testWidgets(
     'retours : configuration → présentation page 3 ; étape précédente',
     (tester) async {
       await launch(tester);
