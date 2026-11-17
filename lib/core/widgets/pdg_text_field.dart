@@ -35,6 +35,7 @@ class PdgTextField extends StatefulWidget {
     this.semanticLabel,
     this.amount = false,
     this.suffix,
+    this.counter,
   });
 
   final TextEditingController? controller;
@@ -73,6 +74,10 @@ class PdgTextField extends StatefulWidget {
 
   /// Libellé d'accessibilité quand [label] est absent.
   final String? semanticLabel;
+
+  /// Compteur sous le champ, à droite, 12 `text4` (« 6/24 », E17), sur la
+  /// ligne de l'erreur.
+  final String? counter;
 
   @override
   State<PdgTextField> createState() => _PdgTextFieldState();
@@ -208,7 +213,39 @@ class _PdgTextFieldState extends State<PdgTextField> {
             const SizedBox(height: 8),
           ],
           fieldWithSuffix,
-          if (hasError) ...[
+          if (widget.counter != null) ...[
+            const SizedBox(height: 8),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 18),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: hasError
+                        ? Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              widget.errorText!,
+                              style: t.text(
+                                PdgTextSize.s13,
+                                height: 1.4,
+                                color: c.statusOverText,
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                  const SizedBox(width: 12),
+                  ExcludeSemantics(
+                    child: Text(
+                      widget.counter!,
+                      style: t.text(PdgTextSize.s12, color: c.text4),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ] else if (hasError) ...[
             const SizedBox(height: 8),
             Semantics(
               liveRegion: true,

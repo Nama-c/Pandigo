@@ -21,7 +21,21 @@ class PdgSettingsRow extends StatelessWidget {
     this.chevron = true,
     this.divider = true,
     this.minHeight = 54,
-  }) : toggleValue = null;
+  }) : toggleValue = null,
+       info = false;
+
+  /// Ligne d'information, sans action ni grisé (« Devise · FCFA (XOF) »).
+  const PdgSettingsRow.info({
+    super.key,
+    required this.label,
+    this.subtitle,
+    this.value,
+    this.divider = true,
+    this.minHeight = 54,
+  }) : toggleValue = null,
+       info = true,
+       chevron = false,
+       onPressed = null;
 
   PdgSettingsRow.toggle({
     super.key,
@@ -32,6 +46,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.divider = true,
     this.minHeight = 54,
   }) : toggleValue = value,
+       info = false,
        value = null,
        chevron = false,
        onPressed = onChanged == null ? null : _Toggle(onChanged, value).call;
@@ -46,6 +61,7 @@ class PdgSettingsRow extends StatelessWidget {
   final double minHeight;
   final VoidCallback? onPressed;
   final bool? toggleValue;
+  final bool info;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +71,8 @@ class PdgSettingsRow extends StatelessWidget {
     return PdgPressable(
       onPressed: onPressed,
       toggled: toggle,
-      button: toggle == null,
+      button: toggle == null && !info,
+      dimWhenDisabled: !info,
       semanticLabel: [label, ?subtitle, ?value].join(', '),
       child: Container(
         constraints: BoxConstraints(minHeight: minHeight),
