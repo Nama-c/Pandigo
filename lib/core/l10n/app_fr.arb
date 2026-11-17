@@ -151,5 +151,49 @@
   "presetCategoryOtherIncome": "Autres revenus",
   "@presetCategoryOtherIncome": {
     "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "navigationMain": "Navigation principale",
+  "@navigationMain": {
+    "description": "Libellé d'accessibilité de la barre d'onglets (C01)."
+  },
+  "navigationAddTransaction": "Ajouter une transaction",
+  "@navigationAddTransaction": {
+    "description": "Libellé d'accessibilité du bouton + de la barre d'onglets."
+  },
+  "tabHome": "Accueil",
+  "@tabHome": {
+    "description": "Onglet du tableau de bord (E05)."
+  },
+  "tabHistory": "Historique",
+  "@tabHistory": {
+    "description": "Onglet de l'historique (E06)."
+  },
+  "tabBudgets": "Budgets",
+  "@tabBudgets": {
+    "description": "Onglet des budgets (E12)."
+  },
+  "tabStatistics": "Statistiques",
+  "@tabStatistics": {
+    "description": "Onglet des statistiques (E14)."
+  },
+  "dashboardGreeting": "Bonjour",
+  "@dashboardGreeting": {
+    "description": "Surtitre du tableau de bord (E05)."
+  },
+  "dashboardTitle": "Tableau de bord",
+  "@dashboardTitle": {
+    "description": "Titre du tableau de bord (E05)."
+  },
+  "transactionsTitle": "Transactions",
+  "@transactionsTitle": {
+    "description": "Titre de l'historique (E06)."
+  },
+  "budgetsTitle": "Budgets",
+  "@budgetsTitle": {
+    "description": "Titre de l'écran des budgets (E12)."
+  },
+  "statisticsTitle": "Statistiques",
+  "@statisticsTitle": {
+    "description": "Titre de l'écran des statistiques (E14)."
   }
 }
