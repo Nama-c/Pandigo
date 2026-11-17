@@ -117,7 +117,7 @@ void main() {
     test('une erreur n\'est retenue que par son type, sans son message', () {
       final event = DiagnosticEvent(
         'import.failed',
-        level: DiagnosticLevel.error,
+        level: DiagnosticSeverity.error,
         error: const FormatException('Taxi 8200 FCFA'),
         stackTrace: StackTrace.fromString('#0 main (file.dart:1)'),
       );
