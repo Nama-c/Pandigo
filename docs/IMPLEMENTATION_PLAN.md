@@ -4,7 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0 à 3 faites |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) — étapes 0 à 3 faites, étape 4a faite |
 | Destinataire | Agent d'implémentation (Opus 5.5), sous validation du Product Owner |
 
 Ce plan suit l'ordre de dépendances suggéré au §12.7 de la spécification, adapté aux décisions v1.1 et v1.2. Il ne fixe aucun calendrier.
@@ -88,6 +88,7 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 **4a — `feature/app-shell`**
 - **Contenu** : routeur (`go_router`, ADR-0003), coquille à onglets (C01) avec FAB, hôte des feuilles du bas et du toast (C02), transitions identiques sur les deux plateformes ; thème lu dans les réglages et appliqué en direct, sombre par défaut (D-19) ; onglets réduits à leur grand titre jusqu'à leur étape (D-21).
 - **Sortie** : navigation entre les quatre onglets ; feuille et toast de démonstration testés ; changement de thème en direct ; vérifié sur Galaxy S25 et iPhone 11.
+- **État** : fait le 17 novembre 2026, validé sur Galaxy S25 et iPhone 11.
 
 **4b — `feature/onboarding`**
 - **Contenu** : splash (E01), présentation en 3 pages (E02), configuration en 3 étapes passables (E03 : devise et apparence, catégories favorites, premier budget) ; redirection de démarrage selon la première utilisation.
