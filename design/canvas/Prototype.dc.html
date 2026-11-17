@@ -36,6 +36,7 @@ input{font-family:Inter,system-ui,sans-serif}
 .pdg-loadbar{animation:pdg-load 1.9s ease-in-out both}
 .toast{animation:pdg-toast 2.8s ease both}
 .toast-long{animation-duration:5s}
+.imp-load{animation:pdg-load 1.3s ease-in-out both}
 .skel{background:linear-gradient(90deg,var(--skel) 0%,var(--skel-hi) 50%,var(--skel) 100%);background-size:200% 100%;animation:pdg-shim 1.3s linear infinite;border-radius:12px}
 .shake{animation:pdg-shake .42s}
 .scan{animation:pdg-pulse 1s ease-out infinite}
@@ -570,6 +571,7 @@ input{font-family:Inter,system-ui,sans-serif}
         <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Votre historique est vide</span>
         <span class="sub" style="max-width: 260px; line-height: 1.5">Chaque dépense et chaque revenu que vous ajoutez est conservé ici, sans limite de durée.</span>
         <button type="button" class="btn-p" onClick="{{openAdd}}" style="height: 48px; margin-top: 6px">Ajouter une transaction</button>
+        <button type="button" class="btn-t" onClick="{{openImportTx}}" style="height: 44px; color: var(--accent)">ou importer un fichier</button>
       </div>
     </sc-if>
 
@@ -610,6 +612,7 @@ input{font-family:Inter,system-ui,sans-serif}
       <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line)"><span style="font-size: 14px; color: var(--text3)">Type</span><span style="font-size: 15px; font-weight: 500">{{dt.typeLabel}}</span></div>
       <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line)"><span style="font-size: 14px; color: var(--text3)">Catégorie</span><span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{dt.color}}"></span>{{dt.catLabel}}</span></div>
       <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line)"><span style="font-size: 14px; color: var(--text3)">Date</span><span style="font-size: 15px; font-weight: 500">{{dt.dateTxt}}</span></div>
+      <sc-if value="{{dt.hasSrc}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--line)"><span style="font-size: 14px; color: var(--text3)">Source</span><span style="font-size: 14px; font-weight: 500; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px">{{dt.src}}</span></div></sc-if>
       <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px"><span style="font-size: 14px; color: var(--text3)">Devise</span><span style="font-size: 15px; font-weight: 500">FCFA (XOF)</span></div>
     </section>
     <sc-if value="{{dt.hasBudget}}" hint-placeholder-val="{{true}}">
@@ -935,6 +938,10 @@ input{font-family:Inter,system-ui,sans-serif}
       <button type="button" class="srow" onClick="{{exportCsv}}" style="border-bottom: 1px solid var(--line)">
         <span style="display: flex; flex-direction: column; gap: 2px"><span>Exporter l’historique</span><span class="sub">Fichier CSV · {{sv.txCount}} transactions</span></span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+      </button>
+      <button type="button" class="srow" onClick="{{openImportSettings}}" style="border-bottom: 1px solid var(--line)">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span>Importer des transactions</span><span class="sub">CSV, Excel ou PDF</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg>
       </button>
       <button type="button" class="srow" onClick="{{openTrashSettings}}" style="border-bottom: 1px solid var(--line)">
         <span style="display: flex; flex-direction: column; gap: 2px"><span>Corbeille</span><span class="sub">{{tr.settingsSub}}</span></span>
@@ -1452,6 +1459,160 @@ input{font-family:Inter,system-ui,sans-serif}
   </div>
 </sc-if>
 
+<!-- ============ IMPORT ============ -->
+<sc-if value="{{is.importScr}}" hint-placeholder-val="{{false}}">
+  <div class="scr sheet" style="padding: 54px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button type="button" class="ib" aria-label="Fermer l’import" onClick="{{closeImport}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <span style="font-size: 15px; font-weight: 600">Importer</span>
+      <div style="width: 44px"></div>
+    </div>
+    <sc-if value="{{im.showSteps}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div role="progressbar" aria-label="Étapes de l’import" aria-valuemin="1" aria-valuemax="3" aria-valuenow="{{im.stepNum}}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{im.segs}}" as="sg" hint-placeholder-count="3"><span style="height: 4px; border-radius: 2px; background: {{sg.bg}}"></span></sc-for>
+        </div>
+        <span class="sub">{{im.stepTxt}}</span>
+      </div>
+    </sc-if>
+
+    <!-- 1 · Choisir -->
+    <sc-if value="{{im.isChoose}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 class="ttl" style="font-size: 28px; line-height: 34px">Importer des transactions</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--text3)">Ajoutez des opérations depuis un relevé ou un tableau. Vous vérifiez chaque ligne avant qu’elle soit enregistrée.</p>
+      </div>
+      <section class="card" style="padding: 4px 16px">
+        <div class="row" style="min-height: 68px"><span style="position: relative; width: 40px; height: 48px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--line2); flex: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="position: absolute; top: 0; right: 0; width: 12px; height: 12px; background: var(--line2); border-radius: 0 8px 0 4px"></span><span style="background: var(--c-green); color: #FFFFFF; border-radius: 4px; font-size: 10px; font-weight: 700; padding: 1px 4px; letter-spacing: .02em">CSV</span></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">CSV</span><span class="sub">Fichier .csv, séparateur « ; » ou « , »</span></span></div>
+        <div class="row" style="min-height: 68px; border-top: 1px solid var(--line)"><span style="position: relative; width: 40px; height: 48px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--line2); flex: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="position: absolute; top: 0; right: 0; width: 12px; height: 12px; background: var(--line2); border-radius: 0 8px 0 4px"></span><span style="background: var(--c-teal); color: #FFFFFF; border-radius: 4px; font-size: 10px; font-weight: 700; padding: 1px 4px; letter-spacing: .02em">XLSX</span></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Excel</span><span class="sub">Classeur .xlsx ou .xls</span></span></div>
+        <div class="row" style="min-height: 68px; border-top: 1px solid var(--line)"><span style="position: relative; width: 40px; height: 48px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--line2); flex: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="position: absolute; top: 0; right: 0; width: 12px; height: 12px; background: var(--line2); border-radius: 0 8px 0 4px"></span><span style="background: var(--c-pink); color: #FFFFFF; border-radius: 4px; font-size: 10px; font-weight: 700; padding: 1px 4px; letter-spacing: .02em">PDF</span></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">PDF</span><span class="sub">Relevé contenant du texte (pas une photo ni un scan)</span></span></div>
+      </section>
+      <div style="display: flex; gap: 10px; align-items: flex-start; padding: 0 2px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--accent); flex: none; margin-top: 2px" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M11 18h2"></path></svg>
+        <span style="font-size: 13px; line-height: 1.45; color: var(--text3)">Le fichier est lu sur ce téléphone. Rien n’est enregistré tant que vous n’avez pas confirmé l’import.</span>
+      </div>
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 4px">
+        <button type="button" class="btn-p" onClick="{{openFilePicker}}" style="display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg>Choisir un fichier</button>
+        <button type="button" class="btn-t" onClick="{{downloadTemplate}}" style="color: var(--accent)">Télécharger un modèle CSV</button>
+      </div>
+    </sc-if>
+
+    <!-- Lecture -->
+    <sc-if value="{{im.isReading}}" hint-placeholder-val="{{false}}">
+      <div role="status" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+        <span style="position: relative; width: 64px; height: 78px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line2); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; box-sizing: border-box"><span style="background: {{im.fileColor}}; color: #FFFFFF; border-radius: 5px; font-size: 12px; font-weight: 700; padding: 2px 6px">{{im.fileKind}}</span></span>
+        <span style="font-size: 16px; font-weight: 600; word-break: break-all">{{im.fileName}}</span>
+        <span class="sub">{{im.fileSize}} · {{im.readingTxt}}</span>
+        <div style="width: 200px; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden"><div class="imp-load" style="height: 6px; border-radius: 3px; background: var(--primary)"></div></div>
+      </div>
+      <button type="button" class="btn-t" onClick="{{closeImport}}">Annuler</button>
+    </sc-if>
+
+    <!-- Erreur -->
+    <sc-if value="{{im.isError}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 12px"><span style="position: relative; width: 44px; height: 52px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--line2); flex: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="position: absolute; top: 0; right: 0; width: 13px; height: 13px; background: var(--line2); border-radius: 0 8px 0 4px"></span><span style="background: var(--c-slate); color: #FFFFFF; border-radius: 4px; font-size: 10px; font-weight: 700; padding: 1px 4px; letter-spacing: .02em">{{{{im.fileKind}}}}</span></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 500; word-break: break-all">{{im.fileName}}</span><span class="sub">{{im.fileSize}}</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: flex-start; background: var(--over-bg); border-radius: 14px; padding: 14px 16px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--over); flex: none; margin-top: 1px" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+          <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600">{{im.errTitle}}</span><span style="font-size: 14px; line-height: 1.45; color: var(--text2)">{{im.errBody}}</span></span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <button type="button" class="btn-p" onClick="{{openFilePicker}}">Choisir un autre fichier</button>
+        <button type="button" class="btn-t" onClick="{{closeImport}}">Fermer</button>
+      </div>
+    </sc-if>
+
+    <!-- 2 · Colonnes -->
+    <sc-if value="{{im.isMapping}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 class="ttl" style="font-size: 26px; line-height: 32px">Vérifiez les colonnes</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text3)">Pandigo a associé les colonnes de « {{im.fileName}} ». Touchez une ligne pour choisir une autre colonne.</p>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{im.meta}}" as="m" hint-placeholder-count="3"><span style="height: 28px; display: flex; align-items: center; padding: 0 10px; border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); font-size: 12px; font-weight: 500; color: var(--text2)">{{m.t}}</span></sc-for>
+      </div>
+      <section class="card" style="padding: 0 16px">
+        <sc-for list="{{im.fields}}" as="f" hint-placeholder-count="5">
+          <button type="button" class="srow" onClick="{{f.cycle}}" style="border-top: {{f.bt}}; min-height: 58px">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{f.label}}</span><span class="sub">{{f.req}}</span></span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{f.valColor}}; text-align: right">{{f.value}}<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+          </button>
+        </sc-for>
+      </section>
+      <sc-if value="{{im.hasMapErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: var(--over-text)">{{im.mapErr}}</span></sc-if>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span class="ovl">Aperçu du fichier</span>
+        <div class="card" style="padding: 10px 12px; overflow-x: auto; scrollbar-width: none">
+          <div style="display: grid; grid-template-columns: repeat({{im.nCols}}, max-content); column-gap: 16px; row-gap: 6px; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums">
+            <sc-for list="{{im.rawCells}}" as="c" hint-placeholder-count="15"><span style="color: {{c.color}}; font-weight: {{c.fw}}">{{c.t}}</span></sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: auto; padding-top: 4px"><button type="button" class="btn-p" onClick="{{mappingNext}}">Continuer</button></div>
+    </sc-if>
+
+    <!-- 3 · Vérification -->
+    <sc-if value="{{im.isReview}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 class="ttl" style="font-size: 26px; line-height: 32px">Vérifiez avant d’importer</h1>
+        <span class="sub">{{im.readTxt}}</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{im.counts}}" as="k" hint-placeholder-count="4"><span style="height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 9px; background: var(--surface); box-shadow: var(--shadow); font-size: 12px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{k.color}}"></span>{{k.t}}</span></sc-for>
+      </div>
+      <sc-if value="{{im.isPdf}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; gap: 10px; align-items: flex-start; background: var(--warn-bg); border-radius: 12px; padding: 12px 14px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--warn); flex: none; margin-top: 1px" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17v.5"></path></svg>
+          <span style="font-size: 13px; line-height: 1.45; color: var(--text2)">Lignes extraites automatiquement d’un PDF : vérifiez les montants, les dates et le sens de chaque opération.</span>
+        </div>
+      </sc-if>
+      <section class="card" style="padding: 0 14px">
+        <sc-for list="{{im.rows}}" as="r" hint-placeholder-count="6">
+          <div class="row" style="border-top: {{r.bt}}; align-items: flex-start; padding: 12px 0; opacity: {{r.opacity}}">
+            <button type="button" role="checkbox" aria-checked="{{r.checked}}" aria-label="{{r.aria}}" disabled="{{r.locked}}" onClick="{{r.toggle}}" style="width: 44px; height: 44px; margin: -10px -6px -10px -10px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center; flex: none">
+              <span style="width: 22px; height: 22px; border-radius: 7px; border: 2px solid {{r.boxBorder}}; background: {{r.boxBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><sc-if value="{{r.checked}}" hint-placeholder-val="{{true}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if></span>
+            </button>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+              <span style="font-size: 15px; font-weight: 500">{{r.title}}</span>
+              <span class="sub">{{r.sub}}</span>
+              <sc-if value="{{r.hasNote}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; line-height: 1.4; color: {{r.noteColor}}">{{r.note}}</span></sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none">
+              <span class="num" style="font-size: 15px; font-weight: 600; color: {{r.amtColor}}">{{r.amountTxt}}</span>
+              <sc-if value="{{r.showCat}}" hint-placeholder-val="{{true}}">
+                <button type="button" onClick="{{r.pickCat}}" aria-label="{{r.catAria}}" style="height: 30px; border-radius: 9px; border: 1.5px {{r.catBorderStyle}} {{r.catBorder}}; background: {{r.catBg}}; color: {{r.catFg}}; font-size: 12px; font-weight: 600; padding: 0 10px; display: flex; align-items: center; gap: 6px; max-width: 150px">
+                  <sc-if value="{{r.hasCat}}" hint-placeholder-val="{{true}}"><dc-import name="CatIcon" kind="{{r.icon}}" color="{{r.color}}" size="{{14}}" hint-size="14px,14px"></dc-import></sc-if>
+                  <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.catLabel}}</span>
+                </button>
+              </sc-if>
+            </span>
+          </div>
+        </sc-for>
+      </section>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 4px">
+        <button type="button" class="btn-p" onClick="{{commitImport}}" aria-disabled="{{im.ctaDisabled}}" style="opacity: {{im.ctaOpacity}}">{{im.cta}}</button>
+        <sc-if value="{{im.canBackToMap}}" hint-placeholder-val="{{true}}"><button type="button" class="btn-t" onClick="{{backToMapping}}">Retour aux colonnes</button></sc-if>
+      </div>
+    </sc-if>
+
+    <!-- Terminé -->
+    <sc-if value="{{im.isDone}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+        <span style="width: 72px; height: 72px; border-radius: 36px; background: var(--good-bg); color: var(--income); display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+        <h1 class="ttl" style="font-size: 26px; line-height: 32px">{{im.doneTitle}}</h1>
+        <span class="sub" style="word-break: break-all">depuis {{im.fileName}}</span>
+        <div class="num" style="display: flex; gap: 16px; font-size: 16px; font-weight: 600"><span style="color: var(--income)">+{{im.doneIn}}</span><span>−{{im.doneOut}}</span></div>
+        <span class="sub" style="max-width: 280px; line-height: 1.5">Elles apparaissent dans l’historique, le solde, les budgets et les statistiques. Les lignes non cochées n’ont pas été importées.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <button type="button" class="btn-p" onClick="{{importToHistory}}">Voir l’historique</button>
+        <button type="button" class="btn-t" onClick="{{undoImport}}" style="color: var(--over-text)">Annuler cet import</button>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
 <!-- ============ TAB BAR ============ -->
 <sc-if value="{{is.tabs}}" hint-placeholder-val="{{false}}">
   <nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 26px; height: 66px; background: var(--surface); border: 1px solid var(--line2); border-radius: 22px; box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; z-index: 5">
@@ -1599,6 +1760,24 @@ input{font-family:Inter,system-ui,sans-serif}
   </div>
 </sc-if>
 
+<!-- ============ SÉLECTEUR DE FICHIER ============ -->
+<sc-if value="{{fp.open}}" hint-placeholder-val="{{false}}">
+  <button type="button" class="scrim" aria-label="Fermer" onClick="{{closeFilePicker}}" style="border: none; padding: 0"></button>
+  <div class="sheet" role="dialog" aria-label="Choisir un fichier" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--surface); border-radius: 20px 20px 0 0; padding: 10px 20px 30px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -8px 30px rgba(0,0,0,0.25)">
+    <span style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: var(--line2)"></span>
+    <div style="display: flex; align-items: baseline; justify-content: space-between"><h2 class="h2" style="font-size: 20px">Fichiers récents</h2><span style="font-size: 12px; color: var(--text4)">Sélecteur du système (simulé)</span></div>
+    <div style="display: flex; flex-direction: column; background: var(--surface2); border-radius: 14px; padding: 0 12px">
+      <sc-for list="{{fp.files}}" as="f" hint-placeholder-count="5">
+        <button type="button" class="row" onClick="{{f.pick}}" style="border-top: {{f.bt}}; min-height: 64px">
+          <span style="position: relative; width: 34px; height: 42px; border-radius: 7px; background: var(--surface); border: 1px solid var(--line2); flex: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box"><span style="background: {{f.color}}; color: #FFFFFF; border-radius: 3px; font-size: 8px; font-weight: 700; padding: 1px 3px">{{f.kind}}</span></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.name}}</span><span class="sub" style="font-size: 12px">{{f.sub}} · {{f.size}}</span></span>
+        </button>
+      </sc-for>
+    </div>
+    <button type="button" class="btn-t" onClick="{{closeFilePicker}}" style="height: 44px">Annuler</button>
+  </div>
+</sc-if>
+
 <!-- ============ TOAST ============ -->
 <sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}">
   <div class="toast {{toast.cls}}" role="status" style="position: absolute; left: 20px; right: 20px; bottom: {{toast.bottom}}px; z-index: 10; background: var(--toast-bg); color: var(--toast-fg); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.3)">
@@ -1611,7 +1790,7 @@ input{font-family:Inter,system-ui,sans-serif}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"platform":{"editor":"enum","options":["Android","iOS"],"default":"Android"},"theme":{"editor":"enum","options":["Sombre","Clair"],"default":"Sombre"},"start":{"editor":"enum","options":["premiere-ouverture","onboarding-1","onboarding-2","onboarding-3","config-devise","config-categories","config-budget","accueil","historique","budgets","statistiques","ajout","parametres","categories","categories-revenus","categorie-nouvelle","categorie-doublon","categorie-modifier","categorie-archiver","categorie-selecteur","securite","securite-active","securite-sans-bio","code-creation","code-creation-6","code-confirmation","code-confirmation-erreur","biometrie","code-modifier","code-desactiver","verrouillage-auto","verrouille","verrouille-code","choix-saisie","voix-pret","voix-ecoute","voix-analyse","voix-verification","voix-precision","voix-erreur","corbeille","corbeille-vide","transaction-supprimer","corbeille-vider","transaction-supprimee","etat-vide","etat-vide-historique","etat-chargement","etat-erreur"],"default":"premiere-ouverture"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"platform":{"editor":"enum","options":["Android","iOS"],"default":"Android"},"theme":{"editor":"enum","options":["Sombre","Clair"],"default":"Sombre"},"start":{"editor":"enum","options":["premiere-ouverture","onboarding-1","onboarding-2","onboarding-3","config-devise","config-categories","config-budget","accueil","historique","budgets","statistiques","ajout","parametres","categories","categories-revenus","categorie-nouvelle","categorie-doublon","categorie-modifier","categorie-archiver","categorie-selecteur","securite","securite-active","securite-sans-bio","code-creation","code-creation-6","code-confirmation","code-confirmation-erreur","biometrie","code-modifier","code-desactiver","verrouillage-auto","verrouille","verrouille-code","choix-saisie","voix-pret","voix-ecoute","voix-analyse","voix-verification","voix-precision","voix-erreur","corbeille","corbeille-vide","transaction-supprimer","corbeille-vider","transaction-supprimee","import","import-fichiers","import-lecture","import-colonnes","import-verification","import-excel","import-pdf","import-termine","import-erreur","import-format","etat-vide","etat-vide-historique","etat-chargement","etat-erreur"],"default":"premiere-ouverture"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
@@ -1698,6 +1877,88 @@ class Component extends DCLogic {
       T('t19', 2, '08:20', 'Boulangerie & petit-déj', 'alim', -7500), T('t20', 1, '09:00', 'Salaire de novembre', 'salaire', 220000)
     ];
   }
+  // ================= IMPORT =================
+  importFiles() {
+    return [
+      { key: 'csv', name: 'releve_orange_money_nov.csv', kind: 'CSV', size: '4 Ko', sub: 'Export d’application de paiement', color: 'var(--c-green)' },
+      { key: 'xlsx', name: 'depenses_novembre.xlsx', kind: 'XLSX', size: '18 Ko', sub: 'Classeur Excel', color: 'var(--c-teal)' },
+      { key: 'pdf', name: 'releve_compte_novembre.pdf', kind: 'PDF', size: '92 Ko', sub: 'Relevé bancaire', color: 'var(--c-pink)' },
+      { key: 'scan', name: 'scan_releve.pdf', kind: 'PDF', size: '1,4 Mo', sub: 'Relevé scanné', color: 'var(--c-pink)' },
+      { key: 'jpg', name: 'ticket_caisse.jpg', kind: 'JPG', size: '860 Ko', sub: 'Photo', color: 'var(--c-slate)' }
+    ];
+  }
+  importSources() {
+    const L = (day, time, title, amount, extra) => Object.assign({ day, time, title, amount }, extra || {});
+    return {
+      csv: {
+        meta: ['Séparateur « ; »', 'UTF-8', '8 lignes', 'Ligne d’en-tête'],
+        cols: ['Date', 'Heure', 'Libellé', 'Montant (FCFA)', 'Type'],
+        map: { date: 'Date', amount: 'Montant (FCFA)', sens: 'Type', desc: 'Libellé', cat: null },
+        raw: [['12/11/2026', '14:20', 'Crédit téléphone', '2 000', 'Débit'], ['11/11/2026', '10:02', 'Paiement marchand Auchan', '6 500', 'Débit'], ['09/11/2026', '18:45', 'Transfert reçu de M. Diop', '15 000', 'Crédit']],
+        lines: [
+          L(12, '14:20', 'Crédit téléphone', -2000), L(11, '10:02', 'Paiement marchand Auchan', -6500), L(9, '18:45', 'Transfert reçu de M. Diop', 15000),
+          L(8, '09:10', 'Taxi Yango', -2500), L(7, '20:30', 'Restaurant Le Lagon', -8000), L(5, '12:00', 'Facture eau SDE', -6200),
+          L(3, '—', 'Achat crédit', null, { err: 'Montant illisible (« abc ») : ligne ignorée.' }), L(2, '16:40', 'Pharmacie Guigon', -3150)
+        ]
+      },
+      xlsx: {
+        meta: ['Feuille « Novembre »', '6 lignes', 'Ligne d’en-tête'],
+        cols: ['Date', 'Description', 'Catégorie', 'Dépense'],
+        map: { date: 'Date', amount: 'Dépense', sens: null, desc: 'Description', cat: 'Catégorie' },
+        raw: [['01/11/2026', 'Loyer novembre', 'Logement', '85 000'], ['04/11/2026', 'Abonnement Canal+', 'Loisirs', '5 000'], ['06/11/2026', 'Fournitures scolaires', 'Éducation', '12 500']],
+        lines: [
+          L(1, '00:00', 'Loyer novembre', -85000, { catName: 'Logement' }), L(4, '00:00', 'Abonnement Canal+', -5000, { catName: 'Loisirs' }),
+          L(6, '00:00', 'Fournitures scolaires', -12500, { catName: 'Éducation' }), L(10, '00:00', 'Essence', -10000, { catName: 'Transport' }),
+          L(13, '00:00', 'Marché HLM', -7500, { catName: 'Alimentation' }), L(13, '00:00', 'Cinéma', -4000, { catName: 'Loisirs' })
+        ]
+      },
+      pdf: {
+        meta: ['PDF texte', '2 pages', '4 opérations trouvées'],
+        lines: [
+          L(1, '00:00', 'VIR SALAIRE NOVEMBRE', 220000), L(9, '00:00', 'CB ORANGE MONEY', -10000),
+          L(11, '00:00', 'RETRAIT DAB PLATEAU', -50000), L(12, '00:00', 'PRLV SENELEC', -18500)
+        ]
+      }
+    };
+  }
+  newImport(patch) { return Object.assign({ phase: 'choose', picker: false, file: null, rows: [], map: null, mapErr: '', batch: [], doneN: 0, doneIn: 0, doneOut: 0 }, patch || {}); }
+  loadImport(key, txs, phase) {
+    const src = this.importSources()[key];
+    const C = this.cats();
+    const byName = {};
+    Object.keys(C).forEach((k) => { byName[this.norm(C[k].label)] = k; });
+    const rows = src.lines.map((l, i) => {
+      const id = key + '_' + i;
+      if (l.err) return { id, day: l.day, time: l.time, title: l.title, amount: null, cat: null, include: false, status: 'err', note: l.err };
+      let cat = l.catName ? (byName[this.norm(l.catName)] || null) : null;
+      if (!cat) {
+        const p = this.parseVoice((l.amount > 0 ? 'reçu ' : '') + l.title.toLowerCase());
+        cat = p.cat && C[p.cat] && C[p.cat].type === (l.amount > 0 ? 'inc' : 'exp') ? p.cat : null;
+      }
+      const dup = txs.find((t) => t.day === l.day && t.amount === l.amount);
+      return { id, day: l.day, time: l.time, title: l.title, amount: l.amount, cat, include: !dup, status: dup ? 'dup' : 'ok', dupOf: dup ? dup.title : '' };
+    });
+    return this.newImport({ phase: phase || 'review', file: key, rows, map: src.map ? Object.assign({}, src.map) : null });
+  }
+  setImp(patch) { this.setState((st) => ({ imp: Object.assign({}, st.imp, patch) })); }
+  pickFile(key) {
+    this.setState({ imp: this.newImport({ phase: 'reading', file: key }) });
+    this.later(() => {
+      if (!this.state.imp || this.state.imp.file !== key) return;
+      if (key === 'jpg' || key === 'scan') { this.setImp({ phase: 'error' }); return; }
+      this.setState({ imp: this.loadImport(key, this.state.txs, key === 'pdf' ? 'review' : 'mapping') });
+    }, 1400);
+  }
+  commitImport() {
+    const s = this.state, im = s.imp, f = this.importFiles().find((x) => x.key === im.file);
+    const rows = im.rows.filter((r) => r.include && r.status !== 'err');
+    if (!rows.length || rows.some((r) => !r.cat)) return;
+    const stamp = Date.now();
+    const txs = rows.map((r, i) => ({ id: 'imp' + stamp + '_' + i, day: r.day, time: r.time === '00:00' || r.time === '—' ? '00:00' : r.time, title: r.title, cat: r.cat, amount: r.amount, src: 'Importée · ' + f.name }));
+    const inc = txs.filter((t) => t.amount > 0).reduce((x, t) => x + t.amount, 0);
+    const out = txs.filter((t) => t.amount < 0).reduce((x, t) => x - t.amount, 0);
+    this.setState({ txs: s.txs.concat(txs), imp: Object.assign({}, im, { phase: 'done', batch: txs.map((t) => t.id), doneN: txs.length, doneIn: inc, doneOut: out }) });
+  }
   seedTrash() {
     const T = (id, day, time, title, cat, amount, when) => ({ tx: { id, day, time, title, cat, amount }, when });
     return [
@@ -1734,7 +1995,8 @@ class Component extends DCLogic {
       scanning: false, bioDone: false, lockMode: 'bio', attempts: 5, loading: false, dbError: false, persistLoading: false,
       entrySheet: false, voice: null, vr: null, nextScript: 0,
       catTab: 'exp', showArchived: false, catEdit: null, catPicker: null, archiveId: null, catRet: 'settings',
-      trash: [], deleteSheet: false, emptySheet: false, trashRet: 'settings'
+      trash: [], deleteSheet: false, emptySheet: false, trashRet: 'settings',
+      imp: null, importRet: 'settings'
     };
     const demoCats = this.defaultCats().concat(this.demoCustomCats());
     const D = (o) => Object.assign({ onboarded: true, txs: this.seedTx(), budgets: this.seedBudgets(), cats: demoCats, preferred: ['alim', 'transport'], trash: this.seedTrash() }, o);
@@ -1784,6 +2046,16 @@ class Component extends DCLogic {
       'transaction-supprimer': D({ screen: 'detail', selId: 't2', deleteSheet: true }),
       'corbeille-vider': D({ screen: 'trash', trashRet: 'tx', emptySheet: true }),
       'transaction-supprimee': D({ screen: 'tx', toast: { text: 'Transaction placée dans la corbeille', dot: 'var(--text4)', action: 'undo', id: 't90', actionLabel: 'Annuler' } }),
+      'import': D({ screen: 'importScr', imp: this.newImport({}) }),
+      'import-fichiers': D({ screen: 'importScr', imp: this.newImport({ picker: true }) }),
+      'import-lecture': D({ screen: 'importScr', imp: this.newImport({ phase: 'reading', file: 'csv' }) }),
+      'import-colonnes': D({ screen: 'importScr', imp: this.loadImport('csv', this.seedTx(), 'mapping') }),
+      'import-verification': D({ screen: 'importScr', imp: this.loadImport('csv', this.seedTx(), 'review') }),
+      'import-excel': D({ screen: 'importScr', imp: this.loadImport('xlsx', this.seedTx(), 'mapping') }),
+      'import-pdf': D({ screen: 'importScr', imp: this.loadImport('pdf', this.seedTx(), 'review') }),
+      'import-termine': D({ screen: 'importScr', imp: Object.assign(this.loadImport('csv', this.seedTx(), 'done'), { doneN: 5, doneIn: 0, doneOut: 26350 }) }),
+      'import-erreur': D({ screen: 'importScr', imp: this.newImport({ phase: 'error', file: 'scan' }) }),
+      'import-format': D({ screen: 'importScr', imp: this.newImport({ phase: 'error', file: 'jpg' }) }),
       'etat-vide': { screen: 'home', onboarded: true },
       'etat-vide-historique': { screen: 'tx', onboarded: true },
       'etat-chargement': D({ screen: 'home', loading: true, persistLoading: true }),
@@ -1970,6 +2242,7 @@ class Component extends DCLogic {
     const s = this.state;
     if (target === 'form') return { form: Object.assign({}, s.form, { cat: id }), catPicker: null };
     if (target === 'vr') return { vr: Object.assign({}, s.vr, { cat: id, catReason: '' }), catPicker: null };
+    if (target.indexOf('imp:') === 0) { const rid = target.slice(4); return { imp: Object.assign({}, s.imp, { rows: s.imp.rows.map((r) => (r.id === rid ? Object.assign({}, r, { cat: id, include: true }) : r)) }), catPicker: null }; }
     return { catPicker: null };
   }
   archiveCat(id) {
@@ -2036,7 +2309,7 @@ class Component extends DCLogic {
         [/(taxi|bus|transport|essence|carburant|moto|train)/, 'transport'],
         [/(loyer|logement|chambre|appartement)/, 'logement'],
         [/(cinéma|cinema|concert|sortie|match)/, 'loisirs'],
-        [/(électricité|facture|eau|internet)/, 'factures'],
+        [/(électricité|facture|\beau\b|internet)/, 'factures'],
         [/(vêtements?|chaussures?|habits|boutique)/, 'shopping'],
         [/(pharmacie|médecin|hôpital|médicaments?)/, 'sante'],
         [/(école|scolarité|livres?|cours|formation)/, 'education'],
@@ -2236,7 +2509,7 @@ class Component extends DCLogic {
       splash: scr === 'splash', onb: scr === 'onb', setup: scr === 'setup', pin: scr === 'pin', bio: scr === 'bio', lock: scr === 'lock',
       home: scr === 'home', tx: scr === 'tx', detail: scr === 'detail', budgets: scr === 'budgets', newBudget: scr === 'newBudget',
       stats: scr === 'stats', add: scr === 'add', settings: scr === 'settings', notif: scr === 'notif' && isAndroid,
-      voice: scr === 'voice' && !!s.voice, trash: scr === 'trash', security: scr === 'security', categories: scr === 'categories', catEdit: scr === 'catEdit' && !!s.catEdit,
+      voice: scr === 'voice' && !!s.voice, trash: scr === 'trash', importScr: scr === 'importScr' && !!s.imp, security: scr === 'security', categories: scr === 'categories', catEdit: scr === 'catEdit' && !!s.catEdit,
       tabs: ['home', 'tx', 'budgets', 'stats'].indexOf(scr) >= 0
     };
     const on = 'var(--accent)', off = 'var(--text4)';
@@ -2412,7 +2685,7 @@ class Component extends DCLogic {
         title: sel.title, icon: sc.icon, color: sc.color, tint: this.tint(sc.color, 16),
         amountTxt: this.signed(sel.amount), amtColor: sel.amount > 0 ? 'var(--income)' : 'var(--text)',
         typeLabel: sel.amount > 0 ? 'Revenu' : 'Dépense', catLabel: sc.label + (sc.archived ? ' (archivée)' : ''),
-        dateTxt: this.weekday(sel.day) + ' ' + sel.day + ' nov. 2026 · ' + sel.time, hasBudget: !!selB
+        dateTxt: this.weekday(sel.day) + ' ' + sel.day + ' nov. 2026 · ' + sel.time, hasBudget: !!selB, hasSrc: !!sel.src, src: sel.src || ''
       };
       if (selB) {
         const spent = this.spentFor(sel.cat, 'mensuel');
@@ -2674,7 +2947,7 @@ class Component extends DCLogic {
     let cp = { open: false };
     if (s.catPicker) {
       const p = s.catPicker;
-      const curCat = p.target === 'form' ? (s.form || {}).cat : p.target === 'vr' ? (s.vr || {}).cat : null;
+      const curCat = p.target === 'form' ? (s.form || {}).cat : p.target === 'vr' ? (s.vr || {}).cat : p.target.indexOf('imp:') === 0 ? ((s.imp.rows.find((r) => 'imp:' + r.id === p.target) || {}).cat) : null;
       const qq = this.norm(p.q);
       const items = this.activeKeys(p.kind).filter((k) => !qq || this.norm(C[k].label).indexOf(qq) >= 0)
         .map((k) => this.catTile(k, curCat === k, () => this.setState(this.applyPick(p.target, k))));
@@ -2761,6 +3034,88 @@ class Component extends DCLogic {
       hasAction: !!(s.toast && s.toast.action), actionLabel: s.toast && s.toast.actionLabel ? s.toast.actionLabel : '', cls: s.toast && s.toast.action ? 'toast-long' : ''
     };
 
+    // ---------- IMPORT ----------
+    let im = {}, fp = { open: false };
+    if (s.imp) {
+      const I = s.imp, ph = I.phase;
+      const files = this.importFiles();
+      const f = files.find((x) => x.key === I.file) || {};
+      const src = I.file ? this.importSources()[I.file] : null;
+      const stepNum = ph === 'mapping' ? 2 : ph === 'review' ? 3 : 1;
+      const rowsV = I.rows.map((r, i) => {
+        const c = r.cat ? C[r.cat] : null;
+        const isErr = r.status === 'err';
+        const checked = r.include && !isErr;
+        let note = '', noteColor = 'var(--text3)';
+        if (isErr) { note = r.note; noteColor = 'var(--over-text)'; }
+        else if (r.status === 'dup') { note = 'Doublon probable de « ' + r.dupOf + ' » du ' + r.day + ' nov. : non coché par défaut.'; noteColor = 'var(--text3)'; }
+        else if (!r.cat && checked) { note = 'Catégorie non reconnue : choisissez-en une.'; noteColor = 'var(--warn)'; }
+        return {
+          title: r.title, sub: this.weekday(r.day) + ' ' + r.day + ' nov.' + (r.time && r.time !== '00:00' && r.time !== '—' ? ' · ' + r.time : '') + (r.amount != null ? ' · ' + (r.amount > 0 ? 'Revenu' : 'Dépense') : ''),
+          amountTxt: r.amount == null ? '—' : this.signed(r.amount), amtColor: r.amount > 0 ? 'var(--income)' : 'var(--text)',
+          checked, locked: isErr, aria: (checked ? 'Exclure ' : 'Inclure ') + r.title,
+          boxBorder: checked ? 'var(--primary)' : 'var(--line2)', boxBg: checked ? 'var(--primary)' : 'transparent',
+          opacity: isErr ? 0.55 : checked ? 1 : 0.7, bt: i === 0 ? 'none' : '1px solid var(--line)',
+          hasNote: !!note, note, noteColor,
+          showCat: !isErr, hasCat: !!c, icon: c ? c.icon : 'other', color: c ? c.color : 'var(--warn)',
+          catLabel: c ? c.label : 'À classer', catAria: c ? 'Changer la catégorie (' + c.label + ')' : 'Choisir une catégorie',
+          catBorder: c ? 'transparent' : 'var(--warn)', catBorderStyle: c ? 'solid' : 'dashed', catBg: c ? this.tint(c.color, 14) : 'var(--warn-bg)', catFg: c ? 'var(--text)' : 'var(--warn)',
+          toggle: () => this.setImp({ rows: I.rows.map((x) => (x.id === r.id ? Object.assign({}, x, { include: !x.include }) : x)) }),
+          pickCat: () => this.setState({ catPicker: { target: 'imp:' + r.id, kind: r.amount > 0 ? 'inc' : 'exp', q: '' } })
+        };
+      });
+      const valid = I.rows.filter((r) => r.status !== 'err');
+      const sel = valid.filter((r) => r.include);
+      const todo = sel.filter((r) => !r.cat).length;
+      const ready = sel.length - todo;
+      const nDup = I.rows.filter((r) => r.status === 'dup').length, nErr = I.rows.filter((r) => r.status === 'err').length;
+      const fieldsDef = [
+        { k: 'date', label: 'Date', req: 'Obligatoire · format JJ/MM/AAAA', none: '— Aucune' },
+        { k: 'amount', label: 'Montant', req: 'Obligatoire', none: '— Aucune' },
+        { k: 'sens', label: 'Dépense ou revenu', req: 'Facultatif', none: 'Toutes des dépenses' },
+        { k: 'desc', label: 'Description', req: 'Facultatif', none: 'Nom de la catégorie' },
+        { k: 'cat', label: 'Catégorie', req: 'Facultatif', none: 'Déduite de la description' }
+      ];
+      const cols = src && src.cols ? src.cols : [];
+      im = {
+        showSteps: ['mapping', 'review'].indexOf(ph) >= 0 || (ph === 'reading'),
+        stepNum, stepTxt: ['Étape 1 sur 3 · Fichier', 'Étape 2 sur 3 · Colonnes', 'Étape 3 sur 3 · Vérification'][stepNum - 1],
+        segs: [1, 2, 3].map((n) => ({ bg: n <= stepNum ? 'var(--primary)' : 'var(--line2)' })),
+        isChoose: ph === 'choose', isReading: ph === 'reading', isError: ph === 'error', isMapping: ph === 'mapping', isReview: ph === 'review', isDone: ph === 'done',
+        fileName: f.name || '', fileKind: f.kind || '', fileSize: f.size || '', fileColor: f.color || 'var(--c-slate)',
+        readingTxt: I.file === 'pdf' || I.file === 'scan' ? 'Extraction du texte…' : 'Lecture du fichier…',
+        errTitle: I.file === 'jpg' ? 'Format non pris en charge' : 'Impossible de lire ce PDF',
+        errBody: I.file === 'jpg' ? 'Pandigo importe les fichiers CSV, Excel (.xlsx, .xls) et les PDF contenant du texte. Les photos de tickets ne sont pas prises en charge.' : 'Ce document semble être un scan : son texte n’est pas lisible. Exportez plutôt un relevé en CSV, en Excel ou en PDF texte depuis votre banque ou votre application de paiement.',
+        meta: (src && src.meta ? src.meta : []).map((t) => ({ t })),
+        fields: I.map ? fieldsDef.map((d, i) => {
+          const v = I.map[d.k];
+          return {
+            label: d.label, req: d.req, value: v ? '« ' + v + ' »' : d.none, valColor: v ? 'var(--text)' : (d.req.indexOf('Obligatoire') === 0 ? 'var(--over-text)' : 'var(--text3)'), bt: i === 0 ? 'none' : '1px solid var(--line)',
+            cycle: () => { const opts = [null].concat(cols); const ix = opts.indexOf(v); this.setImp({ map: Object.assign({}, I.map, { [d.k]: opts[(ix + 1) % opts.length] }), mapErr: '' }); }
+          };
+        }) : [],
+        hasMapErr: !!I.mapErr, mapErr: I.mapErr,
+        nCols: cols.length || 1,
+        rawCells: src && src.raw ? cols.map((c) => ({ t: c, color: 'var(--text3)', fw: 600 })).concat([].concat.apply([], src.raw.map((r) => r.map((c) => ({ t: c, color: 'var(--text)', fw: 400 }))))) : [],
+        readTxt: I.rows.length + ' ligne' + (I.rows.length > 1 ? 's' : '') + ' lue' + (I.rows.length > 1 ? 's' : '') + ' dans « ' + (f.name || '') + ' »',
+        counts: [
+          { t: ready + ' prête' + (ready > 1 ? 's' : ''), color: 'var(--income)' },
+          { t: todo + ' à classer', color: 'var(--warn)' },
+          { t: nDup + ' doublon' + (nDup > 1 ? 's' : '') + ' probable' + (nDup > 1 ? 's' : ''), color: 'var(--text4)' },
+          { t: nErr + ' erreur' + (nErr > 1 ? 's' : ''), color: 'var(--over)' }
+        ].filter((k, i) => i === 0 || parseInt(k.t, 10) > 0),
+        isPdf: I.file === 'pdf', canBackToMap: I.file !== 'pdf',
+        rows: rowsV,
+        cta: todo ? 'Classez ' + todo + ' ligne' + (todo > 1 ? 's' : '') + ' pour continuer' : sel.length ? 'Importer ' + sel.length + ' transaction' + (sel.length > 1 ? 's' : '') : 'Sélectionnez au moins une ligne',
+        ctaDisabled: !!todo || !sel.length, ctaOpacity: (todo || !sel.length) ? 0.5 : 1,
+        doneTitle: I.doneN + ' transaction' + (I.doneN > 1 ? 's importées' : ' importée'), doneIn: this.fmt(I.doneIn), doneOut: this.fmt(I.doneOut)
+      };
+      fp = {
+        open: !!I.picker,
+        files: files.map((x, i) => ({ name: x.name, kind: x.kind, size: x.size, sub: x.sub, color: x.color, bt: i === 0 ? 'none' : '1px solid var(--line)', pick: () => this.pickFile(x.key) }))
+      };
+    }
+
     // ---------- CORBEILLE ----------
     const trashN = s.trash.length;
     const trashTotal = s.trash.reduce((x, it) => x + it.tx.amount, 0);
@@ -2793,7 +3148,27 @@ class Component extends DCLogic {
     return {
       themeCls: theme === 'clair' ? 'light' : '',
       is, go, tab, onb, su, pn, pinKeys, lk, bioLabel, home, txv, dt, bv, nb, fm, st, sv, sec, al, ds, cm, ce, ar, cp, toast,
-      vc, vr: vrv, vrType, entrySheet: s.entrySheet, tr, dsh, esh,
+      vc, vr: vrv, vrType, entrySheet: s.entrySheet, tr, dsh, esh, im, fp,
+      openImportSettings: () => this.setState({ screen: 'importScr', imp: this.newImport({}), importRet: 'settings' }),
+      openImportTx: () => this.setState({ screen: 'importScr', imp: this.newImport({}), importRet: 'tx' }),
+      closeImport: () => this.setState({ screen: s.importRet || 'settings', imp: null, catPicker: null }),
+      openFilePicker: () => this.setImp({ picker: true }),
+      closeFilePicker: () => this.setImp({ picker: false }),
+      downloadTemplate: () => this.showToast('Modèle enregistré : pandigo_modele_import.csv'),
+      mappingNext: () => {
+        const m = s.imp.map;
+        if (!m.date || !m.amount) { this.setImp({ mapErr: 'Associez au moins une colonne à la date et au montant.' }); return; }
+        this.setImp({ phase: 'review' });
+      },
+      backToMapping: () => this.setImp({ phase: 'mapping' }),
+      commitImport: () => this.commitImport(),
+      importToHistory: () => this.setState({ screen: 'tx', imp: null, filter: 'all', search: '' }),
+      undoImport: () => {
+        const ids = s.imp.batch;
+        const moved = s.txs.filter((t) => ids.indexOf(t.id) >= 0);
+        this.setState({ txs: s.txs.filter((t) => ids.indexOf(t.id) < 0), trash: moved.map((t) => ({ tx: t, when: 'aujourd’hui (import annulé)' })).concat(s.trash), imp: this.newImport({}) });
+        this.showToast('Import annulé · ' + moved.length + ' transaction' + (moved.length > 1 ? 's placées' : ' placée') + ' dans la corbeille', 'var(--text4)');
+      },
       askDelete: () => this.setState({ deleteSheet: true }),
       closeDelete: () => this.setState({ deleteSheet: false }),
       confirmDelete: () => this.deleteTx(s.selId),

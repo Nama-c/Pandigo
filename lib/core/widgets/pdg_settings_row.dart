@@ -21,6 +21,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.chevron = true,
     this.divider = true,
     this.minHeight = 54,
+    this.trailingIcon,
   }) : toggleValue = null,
        info = false;
 
@@ -35,6 +36,7 @@ class PdgSettingsRow extends StatelessWidget {
   }) : toggleValue = null,
        info = true,
        chevron = false,
+       trailingIcon = null,
        onPressed = null;
 
   PdgSettingsRow.toggle({
@@ -47,6 +49,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.minHeight = 54,
   }) : toggleValue = value,
        info = false,
+       trailingIcon = null,
        value = null,
        chevron = false,
        onPressed = onChanged == null ? null : _Toggle(onChanged, value).call;
@@ -62,6 +65,10 @@ class PdgSettingsRow extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool? toggleValue;
   final bool info;
+
+  /// Icône d'action à droite, en `accent`, à la place du chevron
+  /// (« Importer des transactions »).
+  final PdgUiIcon? trailingIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +106,8 @@ class PdgSettingsRow extends StatelessWidget {
             const SizedBox(width: 12),
             if (toggle != null)
               PdgSwitchTrack(value: toggle)
+            else if (trailingIcon != null)
+              PdgIcon(trailingIcon!, size: 18, color: c.accent)
             else
               Row(
                 mainAxisSize: MainAxisSize.min,

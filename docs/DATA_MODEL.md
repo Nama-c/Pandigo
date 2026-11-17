@@ -59,13 +59,25 @@ Le choix de SQLite est validé **[V]**. La forme des tables ci-dessous est une r
 | `description` | TEXT | Nullable | Vide : l'affichage prend le nom de la catégorie **[V]** |
 | `occurred_on` | TEXT | Non nul | Jour civil, passé ou futur **[V]** |
 | `occurred_time` | TEXT | Non nul | Heure de création ; modifiable ou non **[O]** (Q-06) |
-| `source` | TEXT | `manual`, `voice`, `notification` | **[R]** |
+| `source` | TEXT | `manual`, `voice`, `notification`, `import` (version 2) | **[R]** |
 | `created_at`, `updated_at` | INTEGER | Non nuls | |
 | `deleted_at` | INTEGER | Nullable | Suppression logique **[V]** |
+| `import_batch_id` | TEXT | Clé étrangère vers `import_batches`, nullable (version 2) | Lot d'import d'origine (ADR-0020) |
 
 - **Cohérence de type** : un déclencheur SQL refuse une transaction dont le type diffère de celui de sa catégorie **[R]** ; le repository le vérifie aussi.
 - **Limite de 9 chiffres** : règle de saisie **[V]**, vérifiée dans le domaine et non en base, car sa traduction en unités mineures dépend de N-02 **[O]**.
-- Index : (`occurred_on`, `occurred_time`) sur les lignes actives ; (`category_id`, `occurred_on`) ; `deleted_at` sur les lignes supprimées.
+- Index : (`occurred_on`, `occurred_time`) sur les lignes actives ; (`category_id`, `occurred_on`) ; `deleted_at` sur les lignes supprimées ; `import_batch_id` sur les lignes importées (version 2).
+
+### 2.2 bis `import_batches` (version 2, ADR-0020)
+
+| Colonne | Type | Contrainte | Description |
+|---|---|---|---|
+| `id` | TEXT | Clé primaire | UUID |
+| `file_name` | TEXT | Non vide | Nom du fichier importé, affiché dans la « Source » du détail |
+| `format` | TEXT | `csv`, `xlsx`, `pdf` | |
+| `created_at` | INTEGER | Non nul | Date de l'import |
+
+Un lot n'est jamais supprimé : « Annuler cet import » met ses transactions à la corbeille (D-33).
 
 ### 2.3 `opening_balance_revisions`
 
@@ -140,9 +152,9 @@ Le hash du PIN, sa longueur, le compteur d'essais et la fin de blocage ne sont *
 
 Le texte brut de la notification n'est pas conservé **[R]**. Le périmètre exact dépend de Q-24 **[O]**.
 
-### 2.8 Mise en œuvre (schéma version 1)
+### 2.8 Mise en œuvre (schéma version 2)
 
-Le schéma est écrit en SQL dans `lib/core/database/schema.drift` ; son instantané est `drift_schemas/pandigo/drift_schema_v1.json`. Compléments **[R]** à ce qui précède :
+Le schéma est écrit en SQL dans `lib/core/database/schema.drift` ; ses instantanés sont `drift_schemas/pandigo/drift_schema_v1.json` et `drift_schema_v2.json`. La migration 1 → 2 (`pandigo_database.dart`, étapes générées dans `pandigo_database.steps.dart`) crée `import_batches` et reconstruit `transactions` ; elle est testée avec données dans `test/core/database/migrations/`. Le fichier est copié avant toute migration et rétabli en cas d'échec (`migration_guard.dart`, ADR-0014). Compléments **[R]** à ce qui précède :
 
 - tables `STRICT` : SQLite refuse une valeur du mauvais type (un montant en texte, par exemple) ;
 - déclencheur refusant le changement de type d'une catégorie (type immuable **[V]**) ;
@@ -155,6 +167,7 @@ Le schéma est écrit en SQL dans `lib/core/database/schema.drift` ; son instant
 
 ```
 categories 1 ──── n transactions
+import_batches 1 ──── n transactions      (version 2, lignes importées)
 categories 1 ──── n budgets 1 ──── n budget_revisions
 transactions 0..1 ──── 0..1 payment_suggestions
 opening_balance_revisions     (indépendante, une révision courante par devise)
@@ -246,6 +259,7 @@ Purge : exécutée après les migrations, au plus une fois par jour, dans une tr
 |---|---|---|
 | `categories` | Oui, en totalité | Archivées et favorites comprises |
 | `transactions` | Oui, en totalité | Corbeille comprise, avec `deleted_at` |
+| `import_batches` | Oui | Version 2 ; source des transactions importées |
 | `opening_balance_revisions` | Oui | Historique complet |
 | `budgets`, `budget_revisions` | Oui | |
 | `settings` | Partiellement | Voir la colonne « Sauvegardée » du §2.6 |

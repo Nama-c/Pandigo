@@ -40,9 +40,11 @@ Versions relevées sur pub.dev le 15 novembre 2026. Elles seront figées dans `p
 | Biométrie et code de l'appareil | `local_auth` | 3.0.2 | Paquet officiel ; accepte aussi le code de l'appareil, nécessaire à la récupération du PIN | — |
 | Reconnaissance vocale | `speech_to_text` | 7.5.0 | Résultats partiels, niveau sonore, mode strictement local | Canal natif maison (coût élevé) |
 | Cryptographie | `cryptography` + `cryptography_flutter` | 2.9.0 / 2.3.4 | AES-GCM et PBKDF2 délégués au système ; Argon2id disponible en Dart | `pointycastle` ; libsodium |
-| Fichiers | `path_provider`, `file_picker`, `share_plus` | 2.1.6 / 13.3.3 / 13.3.1 | Emplacements, choix du fichier à restaurer, partage du CSV, de la sauvegarde et du diagnostic | `file_selector` |
+| Fichiers | `path_provider`, `file_picker`, `share_plus` | 2.1.6 / 13.4.0 / 13.3.1 | Emplacements, choix du fichier à importer ou à restaurer, enregistrement du modèle d'import, partage du CSV, de la sauvegarde et du diagnostic | `file_selector` |
 | Compression | `archive` | 4.7.1 | gzip de la charge utile de sauvegarde | — |
-| CSV | `csv` | 8.0.0 | Échappement correct | Écriture manuelle |
+| CSV | `csv` | 8.0.0 | Échappement correct, à l'export comme à l'import | Écriture manuelle |
+| Excel (import) | `archive` + `xml` | 4.7.1 / 7.0.1 | Lecteur .xlsx maison : archive ZIP de fichiers XML, valeurs des cellules seulement (ADR-0020) | `excel` 4.0.6 (impose `archive` 3.6, en conflit avec la sauvegarde) |
+| PDF (import, lot 2) | `pdfrx` | 2.4.8 | Texte des relevés PDF, sur l'appareil (D-32) ; dernière version compatible avec Dart 3.12 (Flutter 3.44.6), les versions 2.6 et suivantes exigeant Dart 3.13 | Syncfusion (licence commerciale) |
 | Localisation et formats | `flutter_localizations`, `intl` | SDK / 0.20.3 | Fichiers ARB, dates en français | — |
 | Images vectorielles | `flutter_svg` | 2.4.0 | Logo et icônes de catégorie | Police d'icônes |
 | Utilitaires | `uuid`, `clock`, `logging` | 4.6.0 / 1.1.3 / — | Identifiants, horloge injectable, journal local | — |
@@ -55,6 +57,7 @@ Versions relevées sur pub.dev le 15 novembre 2026. Elles seront figées dans `p
 | Génération Drift | `drift_dev`, `build_runner` | Seule génération de code du projet |
 | Tests | `flutter_test`, `integration_test` | SDK |
 | Doublures | `mocktail` 1.0.5 | Sans génération de code |
+| Fichiers SQLite de test | `sqlite3` | Copie de sécurité avant migration (ADR-0014) |
 | Analyse statique | `flutter_lints` | Règles renforcées dans `analysis_options.yaml` |
 
 ### 2.3 Volontairement absents

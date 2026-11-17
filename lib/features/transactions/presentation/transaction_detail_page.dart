@@ -12,11 +12,18 @@ import '../../../core/widgets/pdg_widgets.dart';
 import '../../budgets/domain/budget.dart';
 import '../../budgets/domain/budget_providers.dart';
 import '../../categories/domain/category.dart';
+import '../domain/import_batch.dart';
 import '../domain/transaction.dart';
 import '../domain/transaction_providers.dart';
 import 'category_display.dart';
 import 'transaction_labels.dart';
 import 'trash_sheets.dart';
+
+/// Lot d'import d'une transaction importée (ADR-0020).
+final _importBatchProvider = FutureProvider.autoDispose
+    .family<ImportBatch?, String>(
+      (ref, id) => ref.watch(transactionRepositoryProvider).findImportBatch(id),
+    );
 
 final _transactionProvider = StreamProvider.autoDispose
     .family<Transaction?, String>(
@@ -340,6 +347,20 @@ class TransactionDetailPage extends ConsumerWidget {
               style: valueStyle,
             ),
           ),
+          if (transaction.importBatchId != null)
+            _SourceRow(
+              batchId: transaction.importBatchId!,
+              builder: (value) => row(
+                l10n.detailSource,
+                Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.right,
+                  style: t.text(PdgTextSize.s14, weight: 500),
+                ),
+              ),
+            ),
           row(
             l10n.detailCurrency,
             Text(
@@ -460,6 +481,23 @@ class _BudgetShare extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// « Source · Importée · fichier » d'une transaction importée (ADR-0020).
+class _SourceRow extends ConsumerWidget {
+  const _SourceRow({required this.batchId, required this.builder});
+
+  final String batchId;
+  final Widget Function(String value) builder;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final batch = ref.watch(_importBatchProvider(batchId)).value;
+    if (batch == null) return const SizedBox.shrink();
+    return builder(
+      AppLocalizations.of(context).detailSourceImported(batch.fileName),
     );
   }
 }

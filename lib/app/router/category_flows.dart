@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/categories/domain/category.dart';
 import '../../features/categories/presentation/category_edit_page.dart';
+import '../../features/transactions/presentation/category_picker_sheet.dart';
 import 'app_router.dart';
 
 /// Ouvre E17 : en création du type [type] si [editId] est nul, sinon en
@@ -41,4 +42,27 @@ Future<({String categoryId, String message})?> createCategoryFromEntry(
   );
   if (outcome == null) return null;
   return (categoryId: outcome.categoryId, message: outcome.message);
+}
+
+/// Sélecteur de catégorie (E11) hors du formulaire de transaction (lignes
+/// d'un import) : catégorie choisie, ou créée depuis « + Nouvelle ».
+Future<String?> pickCategoryFor(
+  BuildContext context,
+  FlowType type,
+  String? selectedId,
+) async {
+  final pick = await showCategoryPicker(
+    context,
+    type: type,
+    selectedId: selectedId,
+  );
+  if (!context.mounted) return null;
+  switch (pick) {
+    case null:
+      return null;
+    case PickedCategory(:final id):
+      return id;
+    case NewCategoryRequested(:final name):
+      return (await createCategoryFromEntry(context, type, name))?.categoryId;
+  }
 }

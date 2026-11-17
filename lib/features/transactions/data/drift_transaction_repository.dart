@@ -8,6 +8,7 @@ import '../../../core/error/result.dart';
 import '../../../core/money/money.dart';
 import '../../../core/time/period.dart';
 import '../../categories/domain/category.dart';
+import '../domain/import_batch.dart';
 import '../domain/transaction.dart';
 import '../domain/transaction_repository.dart';
 import '../domain/transaction_rules.dart';
@@ -53,6 +54,94 @@ final class DriftTransactionRepository implements TransactionRepository {
         );
     return Ok(_toDomain((await _find(id))!));
   });
+
+  @override
+  Future<Result<ImportBatch, TransactionFailure>> importAll({
+    required String fileName,
+    required ImportFormat format,
+    required List<TransactionDraft> drafts,
+  }) async {
+    final failures = <TransactionFailure>[];
+    final batch = await _db.transaction(() async {
+      for (final draft in drafts) {
+        final failure = await _check(draft);
+        if (failure != null) {
+          failures.add(failure);
+          return null;
+        }
+      }
+      final now = nowMillis(_clock);
+      final batchId = _newId();
+      await _db
+          .into(_db.importBatches)
+          .insert(
+            ImportBatchesCompanion.insert(
+              id: batchId,
+              fileName: fileName,
+              format: format.storageKey,
+              createdAt: now,
+            ),
+          );
+      for (final draft in drafts) {
+        await _db
+            .into(_t)
+            .insert(
+              TransactionsCompanion.insert(
+                id: _newId(),
+                type: draft.type.storageKey,
+                amountMinor: draft.amount.minor,
+                currencyCode: draft.amount.currency.code,
+                categoryId: draft.categoryId,
+                description: Value(cleanDescription(draft.description)),
+                occurredOn: draft.occurredOn.toIso(),
+                occurredTime: draft.occurredTime.toIso(),
+                source: TransactionSource.import.storageKey,
+                createdAt: now,
+                updatedAt: now,
+                importBatchId: Value(batchId),
+              ),
+            );
+      }
+      return ImportBatch(
+        id: batchId,
+        fileName: fileName,
+        format: format,
+        createdAt: fromMillis(now)!,
+      );
+    });
+    return batch == null ? Err(failures.first) : Ok(batch);
+  }
+
+  @override
+  Future<ImportBatch?> findImportBatch(String id) async {
+    final row = await (_db.select(
+      _db.importBatches,
+    )..where((b) => b.id.equals(id))).getSingleOrNull();
+    return row == null
+        ? null
+        : ImportBatch(
+            id: row.id,
+            fileName: row.fileName,
+            format: ImportFormat.fromStorage(row.format),
+            createdAt: fromMillis(row.createdAt)!,
+          );
+  }
+
+  @override
+  Future<int> undoImport(String batchId) {
+    final now = nowMillis(_clock);
+    return (_db.update(
+      _t,
+    )..where((t) => t.importBatchId.equals(batchId) & t.isActive)).write(
+      TransactionsCompanion(deletedAt: Value(now), updatedAt: Value(now)),
+    );
+  }
+
+  @override
+  Future<List<Transaction>> findActiveBetween(CivilDate from, CivilDate to) =>
+      (_db.select(_t)..where((t) => t.isActive & t.isBetween(from, to)))
+          .get()
+          .then(_toDomainList);
 
   @override
   Future<Result<Transaction, TransactionFailure>> update(
@@ -262,5 +351,6 @@ final class DriftTransactionRepository implements TransactionRepository {
     createdAt: fromMillis(row.createdAt)!,
     updatedAt: fromMillis(row.updatedAt)!,
     deletedAt: fromMillis(row.deletedAt),
+    importBatchId: row.importBatchId,
   );
 }

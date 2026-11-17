@@ -4,6 +4,7 @@ import 'package:pandigo/core/money/money.dart';
 import 'package:pandigo/core/time/period.dart';
 import 'package:pandigo/features/categories/domain/category.dart';
 import 'package:pandigo/features/transactions/data/drift_transaction_repository.dart';
+import 'package:pandigo/features/transactions/domain/import_batch.dart';
 import 'package:pandigo/features/transactions/domain/transaction.dart';
 import 'package:pandigo/features/transactions/domain/transaction_repository.dart';
 import 'package:pandigo/features/transactions/domain/transaction_rules.dart';
@@ -220,6 +221,65 @@ void main() {
         isA<TransactionNotFound>(),
       );
     });
+
+    test(
+      'import : tout ou rien, source et lot, annulation (ADR-0020)',
+      () async {
+        final result = await repo.importAll(
+          fileName: 'releve.csv',
+          format: ImportFormat.csv,
+          drafts: [
+            draft(description: 'Taxi', category: 'transport'),
+            draft(type: FlowType.income, category: 'salary', amount: 150000),
+          ],
+        );
+        final batch = result.valueOrNull!;
+        expect(batch.fileName, 'releve.csv');
+        expect(await repo.findImportBatch(batch.id), batch);
+        final imported = await repo.watchHistory(today: today).first;
+        expect(imported, hasLength(2));
+        expect(
+          imported.every((t) => t.source == TransactionSource.import),
+          isTrue,
+        );
+        expect(imported.every((t) => t.importBatchId == batch.id), isTrue);
+
+        // Une ligne invalide : rien n'est importé.
+        final refused = await repo.importAll(
+          fileName: 'autre.csv',
+          format: ImportFormat.csv,
+          drafts: [
+            draft(),
+            draft(type: FlowType.income),
+          ],
+        );
+        expect(refused.failureOrNull, isA<TransactionCategoryTypeMismatch>());
+        expect(await repo.watchHistory(today: today).first, hasLength(2));
+        expect(await db.select(db.importBatches).get(), hasLength(1));
+
+        // Annuler l'import : le lot va à la corbeille, restaurable.
+        expect(await repo.undoImport(batch.id), 2);
+        expect(await repo.watchHistory(today: today).first, isEmpty);
+        expect(await repo.watchTrash(now: time.current).first, hasLength(2));
+        expect(await repo.undoImport(batch.id), 0);
+      },
+    );
+
+    test(
+      'transactions actives d\'un intervalle (doublons d\'import)',
+      () async {
+        await create(draft(on: CivilDate(2026, 11, 10)));
+        await create(draft(on: CivilDate(2026, 11, 12)));
+        await create(draft(on: CivilDate(2026, 11, 20))); // Planifiée.
+        final trashed = await create(draft(on: CivilDate(2026, 11, 11)));
+        await repo.delete(trashed.id);
+        final found = await repo.findActiveBetween(
+          CivilDate(2026, 11, 11),
+          CivilDate(2026, 11, 20),
+        );
+        expect(found.map((t) => t.occurredOn.day), unorderedEquals([12, 20]));
+      },
+    );
 
     test('nombre de transactions actives par catégorie', () async {
       await create(draft());

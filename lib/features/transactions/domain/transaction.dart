@@ -8,7 +8,10 @@ import '../../categories/domain/category.dart';
 enum TransactionSource {
   manual,
   voice,
-  notification;
+  notification,
+
+  /// Ligne d'un fichier importé (ADR-0020).
+  import;
 
   String get storageKey => name;
 
@@ -35,6 +38,7 @@ final class Transaction {
     required this.createdAt,
     required this.updatedAt,
     required this.deletedAt,
+    this.importBatchId,
   });
 
   final String id;
@@ -58,6 +62,9 @@ final class Transaction {
   /// Date de mise à la corbeille ; `null` pour une transaction active.
   final DateTime? deletedAt;
 
+  /// Lot d'import d'origine ; `null` hors import.
+  final String? importBatchId;
+
   bool get isDeleted => deletedAt != null;
 
   /// Montant signé : négatif pour une dépense, pour les sommes.
@@ -79,7 +86,8 @@ final class Transaction {
       other.source == source &&
       other.createdAt == createdAt &&
       other.updatedAt == updatedAt &&
-      other.deletedAt == deletedAt;
+      other.deletedAt == deletedAt &&
+      other.importBatchId == importBatchId;
 
   @override
   int get hashCode => Object.hash(
@@ -94,6 +102,7 @@ final class Transaction {
     createdAt,
     updatedAt,
     deletedAt,
+    importBatchId,
   );
 
   @override

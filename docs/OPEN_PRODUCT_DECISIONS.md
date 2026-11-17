@@ -59,7 +59,7 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 | ID | Question | Effet technique | Priorité |
 |---|---|---|---|
 | Q-06 | L'heure d'une transaction est-elle modifiable ? | Un champ de formulaire | C |
-| Q-07 | Détection des doublons, notamment pour les notifications Android | Une règle dans le repository, éventuellement un index | B |
+| Q-07 | Détection des doublons, notamment pour les notifications Android (tranchée pour l'import : D-34) | Une règle dans le repository, éventuellement un index | B |
 | Q-11 | Format exact du CSV (colonnes, séparateur, encodage, période) | Paramètres de l'export | B |
 | Q-12 | Navigation vers les périodes antérieures | Paramètre de période dans les requêtes, déjà prévu | B |
 | Q-13 | Historique des périodes de budget, report du non-dépensé | Voir N-06 | B |

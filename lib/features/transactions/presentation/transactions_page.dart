@@ -32,6 +32,7 @@ class TransactionsPage extends ConsumerStatefulWidget {
     required this.onOpen,
     required this.onAdd,
     required this.onOpenTrash,
+    required this.onImport,
     super.key,
   });
 
@@ -40,6 +41,9 @@ class TransactionsPage extends ConsumerStatefulWidget {
 
   /// Ouvre la corbeille (D-27).
   final VoidCallback onOpenTrash;
+
+  /// Ouvre l'import d'un fichier (ADR-0020), depuis l'état vide.
+  final VoidCallback onImport;
 
   @override
   ConsumerState<TransactionsPage> createState() => _TransactionsPageState();
@@ -137,6 +141,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           body: l10n.historyEmptyBody,
           actionLabel: l10n.historyEmptyAction,
           onAction: widget.onAdd,
+          secondaryLabel: l10n.historyImport,
+          onSecondary: widget.onImport,
         ),
       if (view.hasNoResult) _NoResult(onReset: _reset),
       if (today != null)

@@ -89,7 +89,8 @@ void main() {
       await openDatabase(db, log);
       final event = log.events.single;
       expect(event.name, 'database.opened');
-      expect(event.data['schemaVersion'], 1);
+      expect(event.data['schemaVersion'], 2);
+      expect(event.data['migrated'], isFalse);
     });
 
     test('un échec de purge n\'empêche pas l\'ouverture', () async {

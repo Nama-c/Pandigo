@@ -23,6 +23,8 @@ class PdgEmptyState extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.compact = false,
+    this.secondaryLabel,
+    this.onSecondary,
   });
 
   final PdgUiIcon icon;
@@ -31,6 +33,11 @@ class PdgEmptyState extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
   final bool compact;
+
+  /// Lien texte `accent` de 44 sous le bouton (« ou importer un fichier »),
+  /// variante standard seulement.
+  final String? secondaryLabel;
+  final VoidCallback? onSecondary;
 
   @override
   Widget build(BuildContext context) {
@@ -75,6 +82,22 @@ class PdgEmptyState extends StatelessWidget {
             _CompactButton(label: actionLabel!, onPressed: onAction)
           else
             PdgButton(label: actionLabel!, height: 48, onPressed: onAction),
+        ],
+        if (!compact && secondaryLabel != null) ...[
+          const SizedBox(height: 12),
+          PdgPressable(
+            onPressed: onSecondary,
+            semanticLabel: secondaryLabel,
+            child: SizedBox(
+              height: PdgSize.touchMin,
+              child: Center(
+                child: Text(
+                  secondaryLabel!,
+                  style: t.text(PdgTextSize.s15, weight: 500, color: c.accent),
+                ),
+              ),
+            ),
+          ),
         ],
       ],
     );

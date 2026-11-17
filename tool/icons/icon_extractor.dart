@@ -53,6 +53,7 @@ const uiIconNames = <String, String>{
   '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"></path>': 'rotate_ccw',
   '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>':
       'trash',
+  '<path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path>': 'upload',
   '<path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17v.5"></path>':
       'alert_triangle',
   '<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"></rect>':

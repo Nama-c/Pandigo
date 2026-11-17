@@ -2,11 +2,12 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'pandigo_database.steps.dart';
 import 'preset_categories.dart';
 
 part 'pandigo_database.g.dart';
 
-/// Base SQLite unique de Pandigo (ADR-0004), schéma version 1.
+/// Base SQLite unique de Pandigo (ADR-0004), schéma version 2 (ADR-0020).
 ///
 /// Le schéma est déclaré en SQL dans `schema.drift`. Seuls les repositories
 /// écrivent ici (ARCHITECTURE.md §2) ; aucun écran n'y accède directement.
@@ -34,7 +35,7 @@ final class PandigoDatabase extends _$PandigoDatabase {
   final int Function() now;
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -42,9 +43,30 @@ final class PandigoDatabase extends _$PandigoDatabase {
       await m.createAll();
       await _insertPresetCategories();
     },
+    // Une étape par version, jamais de suppression de données (ADR-0014).
+    // Les clés étrangères sont activées après les migrations (`beforeOpen`) :
+    // la reconstruction d'une table ne les déclenche donc pas ; elles sont
+    // vérifiées à la fin.
     onUpgrade: (m, from, to) async {
-      // Aucune migration avant la version 2 (ADR-0014).
-      throw StateError('migration $from → $to inconnue');
+      await stepByStep(
+        // 2 : import de fichiers (ADR-0020). SQLite ne modifie pas une
+        // contrainte CHECK : la table des transactions est reconstruite,
+        // lignes de la corbeille comprises, avec ses index et déclencheurs.
+        from1To2: (m, schema) async {
+          await m.createTable(schema.importBatches);
+          await m.alterTable(
+            TableMigration(
+              schema.transactions,
+              newColumns: [schema.transactions.importBatchId],
+            ),
+          );
+          await m.createIndex(schema.transactionsByImportBatch);
+        },
+      )(m, from, to);
+      final broken = await customSelect('PRAGMA foreign_key_check').get();
+      if (broken.isNotEmpty) {
+        throw StateError('clés étrangères rompues après la migration');
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

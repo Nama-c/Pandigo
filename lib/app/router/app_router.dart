@@ -11,6 +11,7 @@ import '../../features/categories/domain/category.dart';
 import '../../features/categories/presentation/categories_page.dart';
 import '../../features/categories/presentation/category_edit_page.dart';
 import '../../features/dashboard/presentation/dashboard_page.dart';
+import '../../features/import/presentation/import_page.dart';
 import '../../features/onboarding/presentation/intro_page.dart';
 import '../../features/onboarding/presentation/setup_page.dart';
 import '../../features/onboarding/presentation/splash_page.dart';
@@ -41,6 +42,9 @@ abstract final class AppRoutes {
 
   /// Corbeille (D-27).
   static const trash = '/trash';
+
+  /// Import de transactions depuis un fichier (ADR-0020).
+  static const import = '/import';
 
   /// Paramètres (E15) et gestion des catégories (E16).
   static const settings = '/settings';
@@ -120,6 +124,19 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
         builder: (context, state) => SettingsPage(
           onOpenCategories: () => context.push(AppRoutes.categories),
           onOpenTrash: () => context.push(AppRoutes.trash),
+          onOpenImport: () => context.push(AppRoutes.import),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.import,
+        pageBuilder: (context, state) => PdgSheetPage<void>(
+          key: state.pageKey,
+          child: ImportPage(
+            onPickCategory: pickCategoryFor,
+            // L'onglet Historique remplace la pile : import et paramètres
+            // se ferment.
+            onShowHistory: () => context.go(AppRoutes.transactions),
+          ),
         ),
       ),
       GoRoute(
@@ -179,6 +196,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               onOpen: (id) => openTransaction(context, id),
               onAdd: () => addTransaction(context),
               onOpenTrash: () => context.push(AppRoutes.trash),
+              onImport: () => context.push(AppRoutes.import),
             ),
           ),
           _branch(AppRoutes.budgets, (_) => const BudgetsPage()),
