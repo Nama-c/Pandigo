@@ -231,11 +231,9 @@ class _Understand extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(
-              child: Text(label, style: t.text(PdgTextSize.s13, weight: 500)),
-            ),
+            Text(label, style: t.text(PdgTextSize.s13, weight: 500)),
             const SizedBox(width: 8),
-            Flexible(
+            Expanded(
               child: Text(
                 status,
                 textAlign: TextAlign.end,
@@ -320,6 +318,7 @@ class _Understand extends StatelessWidget {
             child: SizedBox(
               height: 10,
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final (i, (flex, color)) in [
                     (44, c.category(PdgCategoryColor.orange)),
