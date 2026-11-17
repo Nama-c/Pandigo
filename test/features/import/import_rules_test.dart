@@ -168,6 +168,81 @@ void main() {
       expect(guess('Salaire', FlowType.expense), isNull);
     });
 
+    test('meilleure correspondance, quel que soit l\'ordre des favorites', () {
+      // Éducation en favorite, donc avant Alimentation (cas réel du
+      // 17/11/2026 : « Courses du marché » classé en Éducation).
+      const favoritesFirst = <GuessableCategory>[
+        (
+          id: 'tr',
+          type: FlowType.expense,
+          name: 'Transport',
+          presetKey: 'transport',
+        ),
+        (
+          id: 'le',
+          type: FlowType.expense,
+          name: 'Loisirs',
+          presetKey: 'leisure',
+        ),
+        (
+          id: 'sh',
+          type: FlowType.expense,
+          name: 'Shopping',
+          presetKey: 'shopping',
+        ),
+        (
+          id: 'ed',
+          type: FlowType.expense,
+          name: 'Éducation',
+          presetKey: 'education',
+        ),
+        (
+          id: 'food',
+          type: FlowType.expense,
+          name: 'Alimentation',
+          presetKey: 'food',
+        ),
+        (
+          id: 'ho',
+          type: FlowType.expense,
+          name: 'Logement',
+          presetKey: 'housing',
+        ),
+        (
+          id: 'ut',
+          type: FlowType.expense,
+          name: 'Factures',
+          presetKey: 'utilities',
+        ),
+        (
+          id: 'co',
+          type: FlowType.expense,
+          name: 'Communication',
+          presetKey: 'communication',
+        ),
+        (id: 'to', type: FlowType.expense, name: 'tontine', presetKey: null),
+      ];
+      String? g(String text) => guessCategory(
+        type: FlowType.expense,
+        categories: favoritesFirst,
+        description: text,
+      );
+      expect(g('Courses du marché'), 'food');
+      expect(g('Livres et fournitures'), 'ed');
+      expect(g('Frais de scolarité ISM'), 'ed');
+      expect(g('Cours de soutien'), 'ed');
+      expect(g('Boulangerie petit-déj'), 'food');
+      expect(g('Dîner entre amis'), 'food');
+      expect(g('Concert'), 'le');
+      expect(g('Vêtements Sandaga'), 'sh');
+      expect(g('Bus Dakar Dem Dikk'), 'tr');
+      expect(g('Essence moto'), 'tr');
+      expect(g('Loyer novembre'), 'ho');
+      expect(g('Facture électricité Senelec'), 'ut');
+      expect(g('Crédit téléphone'), 'co');
+      expect(g('Cotisation tontine'), 'to');
+    });
+
     test('mots courts entiers seulement ; sinon à classer', () {
       expect(guess('Achat terrain'), isNull);
       expect(guess('Virement divers'), isNull);

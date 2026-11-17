@@ -112,8 +112,15 @@ const presetKeywords = <String, List<String>>{
 
 /// Catégorie d'une ligne : d'abord le nom fourni par le fichier ([named]),
 /// comparé aux noms des catégories actives du type ; sinon la description
-/// ([description]) : nom d'une catégorie, puis mots-clés des prédéfinies.
-/// `null` : « À classer ».
+/// ([description]) : la **meilleure** correspondance parmi toutes les
+/// catégories du type, quel que soit leur ordre (favorites comprises).
+///
+/// Score d'un mot trouvé : un mot entier l'emporte sur un début de mot
+/// (« courses » d'Alimentation sur « cours » d'Éducation), un mot plus long
+/// sur un plus court, et le nom d'une catégorie sur ses mots-clés ; un mot de
+/// 3 lettres ou moins ne compte qu'entier (« ter » ne reconnaît pas
+/// « terrain »). À égalité, la première catégorie de la liste. `null` :
+/// « À classer ».
 String? guessCategory({
   required FlowType type,
   required List<GuessableCategory> categories,
@@ -129,20 +136,29 @@ String? guessCategory({
   }
   if (description == null || description.trim().isEmpty) return null;
   final text = ' ${normalizeName(description)} ';
-  // En début de mot ; les mots de 3 lettres ou moins, entiers seulement
-  // (« ter » ne doit pas reconnaître « terrain »).
-  bool hasWord(String word) {
+
+  int score(String word, {required bool isName}) {
     final w = normalizeName(word);
-    return w.length <= 3 ? text.contains(' $w ') : text.contains(' $w');
+    if (w.isEmpty) return 0;
+    final bonus = isName ? 500 : 0;
+    if (text.contains(' $w ')) return 1000 + bonus + w.length;
+    if (w.length > 3 && text.contains(' $w')) return bonus + w.length;
+    return 0;
   }
 
-  // Nom d'une catégorie (personnalisée comprise) dans la description.
+  String? best;
+  var bestScore = 0;
   for (final c in ofType) {
-    if (hasWord(c.name)) return c.id;
+    final scores = [
+      score(c.name, isName: true),
+      for (final word in presetKeywords[c.presetKey] ?? const <String>[])
+        score(word, isName: false),
+    ];
+    final top = scores.fold(0, (a, b) => a > b ? a : b);
+    if (top > bestScore) {
+      best = c.id;
+      bestScore = top;
+    }
   }
-  for (final c in ofType) {
-    final words = presetKeywords[c.presetKey];
-    if (words != null && words.any(hasWord)) return c.id;
-  }
-  return null;
+  return best;
 }
