@@ -83,9 +83,15 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **Dépend de** : 3a et essai E-4 (`DATA_MODEL.md` et ADR-0004 à 0010 acceptés).
 - **État** : fait le 17 novembre 2026, validé par le Product Owner. E-4 réussi (`TECH_STACK.md` §3) ; démarrage vérifié sur Galaxy S25 et iPhone 11 (base créée, journal écrit). Fournisseurs déclarés dans le domaine (ADR-0019, D-18). Propositions retenues : 9 chiffres comptés en unités principales (N-02), nom de catégorie nettoyé à l'enregistrement, événement `restored` du journal des budgets, restauration d'un budget refusée si sa place est prise, catégorie archivée non bloquée par les données (seuls les sélecteurs la masquent), thème non fixé tant que Q-17 est ouverte. Reporté à l'étape 4 : écran d'échec d'ouverture de la base (à dessiner).
 
-### Étape 4 — `feature/app-shell-onboarding`
-- **Contenu** : routeur, coquille à onglets, FAB, feuilles, toast ; splash, présentation, configuration (devise, apparence, favorites, premier budget).
-- **Sortie** : parcours A.
+### Étape 4 — coquille et première utilisation, en deux branches (D-20)
+
+**4a — `feature/app-shell`**
+- **Contenu** : routeur (`go_router`, ADR-0003), coquille à onglets (C01) avec FAB, hôte des feuilles du bas et du toast (C02), transitions identiques sur les deux plateformes ; thème lu dans les réglages et appliqué en direct, sombre par défaut (D-19) ; onglets réduits à leur grand titre jusqu'à leur étape (D-21).
+- **Sortie** : navigation entre les quatre onglets ; feuille et toast de démonstration testés ; changement de thème en direct ; vérifié sur Galaxy S25 et iPhone 11.
+
+**4b — `feature/onboarding`**
+- **Contenu** : splash (E01), présentation en 3 pages (E02), configuration en 3 étapes passables (E03 : devise et apparence, catégories favorites, premier budget) ; redirection de démarrage selon la première utilisation.
+- **Sortie** : parcours A, jusqu'à l'accueil vide et au toast de bienvenue.
 - ⛔ Saisie du solde initial pendant la configuration : écran non dessiné.
 - ⛔ Écran d'échec d'ouverture de la base au démarrage (reporté de l'étape 3b) : non dessiné.
 

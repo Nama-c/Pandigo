@@ -118,7 +118,7 @@ Table clé / valeur (`key`, `value`, `updated_at`).
 |---|---|---|
 | `onboarding_completed` | oui / non | Oui |
 | `main_currency` | Code ISO ; XOF par défaut **[V]** | Oui |
-| `theme_mode` | sombre / clair / système ; défaut **[O]** (Q-17) | Oui |
+| `theme_mode` | sombre / clair / système ; sombre par défaut **[V]** (D-19) | Oui |
 | `budget_alerts_enabled` | oui par défaut **[V]** | Oui |
 | `auto_lock_delay` | immédiat, 1, 5, 15 min, jamais ; défaut **[O]** (Q-18) | Non (lié à l'appareil) |
 | `biometric_enabled` | oui / non | Non |
