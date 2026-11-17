@@ -195,5 +195,328 @@
   "statisticsTitle": "Statistiques",
   "@statisticsTitle": {
     "description": "Titre de l'écran des statistiques (E14)."
+  },
+  "splashOpen": "Ouvrir Pandigo",
+  "@splashOpen": {
+    "description": "Libellé d'accessibilité du splash (E01) : le toucher ouvre l'application."
+  },
+  "splashWordmark": "pandigo",
+  "@splashWordmark": {
+    "description": "Mot-symbole du splash (E01), en minuscules."
+  },
+  "splashTagline": "Vos finances, en clair.",
+  "@splashTagline": {
+    "description": "Slogan du splash (E01)."
+  },
+  "introProgress": "Présentation de Pandigo",
+  "@introProgress": {
+    "description": "Libellé d'accessibilité de la barre de progression de la présentation (E02)."
+  },
+  "introSkip": "Passer",
+  "@introSkip": {
+    "description": "Lien pour passer la présentation (E02, pages 1 et 2) ou une étape de configuration (E03)."
+  },
+  "intro1Title": "Bienvenue sur Pandigo",
+  "@intro1Title": {
+    "description": "E02, page 1 : titre."
+  },
+  "intro1Body": "L’application pour comprendre, suivre et maîtriser vos finances personnelles : revenus, dépenses et budgets réunis au même endroit.",
+  "@intro1Body": {
+    "description": "E02, page 1 : texte."
+  },
+  "intro1Cta": "Commencer",
+  "@intro1Cta": {
+    "description": "E02, page 1 : bouton."
+  },
+  "intro2Title": "Comprenez vos finances",
+  "@intro2Title": {
+    "description": "E02, page 2 : titre."
+  },
+  "intro2Body": "Classez revenus et dépenses par catégorie, fixez des budgets à la semaine ou au mois et soyez prévenu à l’approche d’une limite.",
+  "@intro2Body": {
+    "description": "E02, page 2 : texte."
+  },
+  "intro2Cta": "Suivant",
+  "@intro2Cta": {
+    "description": "E02, page 2 : bouton."
+  },
+  "intro3Title": "Enregistrez sans effort",
+  "@intro3Title": {
+    "description": "E02, page 3 : titre."
+  },
+  "intro3Body": "Saisissez une opération au clavier ou dictez-la : vous vérifiez et corrigez toujours avant d’enregistrer. La voix reste facultative.",
+  "@intro3Body": {
+    "description": "E02, page 3 : texte."
+  },
+  "intro3Cta": "Entrer dans Pandigo",
+  "@intro3Cta": {
+    "description": "E02, page 3 : bouton."
+  },
+  "introDemoIncomeLabel": "Revenus · nov.",
+  "@introDemoIncomeLabel": {
+    "description": "Illustration E02 p.1 : carte d'exemple des revenus."
+  },
+  "introDemoIncomeAmount": "+250 000",
+  "@introDemoIncomeAmount": {
+    "description": "Illustration E02 p.1 : montant d'exemple des revenus."
+  },
+  "introDemoExpenseLabel": "Dépenses · nov.",
+  "@introDemoExpenseLabel": {
+    "description": "Illustration E02 p.1 : carte d'exemple des dépenses."
+  },
+  "introDemoExpenseAmount": "−137 900",
+  "@introDemoExpenseAmount": {
+    "description": "Illustration E02 p.1 : montant d'exemple des dépenses."
+  },
+  "introDemoFoodBudget": "Alimentation · 82 %",
+  "@introDemoFoodBudget": {
+    "description": "Illustration E02 p.1 : pastille d'exemple d'un budget proche."
+  },
+  "introDemoRemaining": "Reste 74 500 FCFA",
+  "@introDemoRemaining": {
+    "description": "Illustration E02 p.1 : pastille d'exemple du reste à dépenser."
+  },
+  "introDemoWeek": "Semaine",
+  "@introDemoWeek": {
+    "description": "Illustration E02 p.2 : segment."
+  },
+  "introDemoMonth": "Mois",
+  "@introDemoMonth": {
+    "description": "Illustration E02 p.2 : segment actif."
+  },
+  "introDemoRemainingLabel": "Reste à dépenser",
+  "@introDemoRemainingLabel": {
+    "description": "Illustration E02 p.2 : surtitre."
+  },
+  "introDemoRemainingAmount": "74 500",
+  "@introDemoRemainingAmount": {
+    "description": "Illustration E02 p.2 : montant d'exemple."
+  },
+  "introDemoRingPercent": "63%",
+  "@introDemoRingPercent": {
+    "description": "Illustration E02 p.2 : pourcentage de l'anneau (sans espace, comme le prototype)."
+  },
+  "introDemoTransport": "Transport",
+  "@introDemoTransport": {
+    "description": "Illustration E02 p.2 : budget d'exemple."
+  },
+  "introDemoTransportStatus": "48 %",
+  "@introDemoTransportStatus": {
+    "description": "Illustration E02 p.2 : consommation d'exemple."
+  },
+  "introDemoFood": "Alimentation",
+  "@introDemoFood": {
+    "description": "Illustration E02 p.2 : budget d'exemple."
+  },
+  "introDemoFoodStatus": "82 % · bientôt atteint",
+  "@introDemoFoodStatus": {
+    "description": "Illustration E02 p.2 : consommation d'exemple."
+  },
+  "introDemoLeisure": "Loisirs",
+  "@introDemoLeisure": {
+    "description": "Illustration E02 p.2 : budget d'exemple."
+  },
+  "introDemoLeisureStatus": "113 % · dépassé",
+  "@introDemoLeisureStatus": {
+    "description": "Illustration E02 p.2 : consommation d'exemple."
+  },
+  "introDemoListening": "Écoute · 0:04",
+  "@introDemoListening": {
+    "description": "Illustration E02 p.3 : état d'écoute d'exemple."
+  },
+  "introDemoSentenceStart": "J’ai dépensé",
+  "@introDemoSentenceStart": {
+    "description": "Illustration E02 p.3 : début de la phrase dictée."
+  },
+  "introDemoSentenceAmount": "3 500 francs",
+  "@introDemoSentenceAmount": {
+    "description": "Illustration E02 p.3 : montant reconnu, surligné."
+  },
+  "introDemoSentenceMiddle": "pour le",
+  "@introDemoSentenceMiddle": {
+    "description": "Illustration E02 p.3 : milieu de la phrase dictée."
+  },
+  "introDemoSentenceItem": "déjeuner",
+  "@introDemoSentenceItem": {
+    "description": "Illustration E02 p.3 : objet reconnu, surligné."
+  },
+  "introDemoRowTitle": "Déjeuner",
+  "@introDemoRowTitle": {
+    "description": "Illustration E02 p.3 : ligne de transaction d'exemple."
+  },
+  "introDemoRowSubtitle": "Alimentation · à vérifier",
+  "@introDemoRowSubtitle": {
+    "description": "Illustration E02 p.3 : sous-titre de la ligne d'exemple."
+  },
+  "introDemoRowAmount": "−3 500",
+  "@introDemoRowAmount": {
+    "description": "Illustration E02 p.3 : montant de la ligne d'exemple."
+  },
+  "introDemoConfirm": "Vous confirmez avant d’enregistrer",
+  "@introDemoConfirm": {
+    "description": "Illustration E02 p.3 : mention."
+  },
+  "introDemoKeyboard": "ou au clavier",
+  "@introDemoKeyboard": {
+    "description": "Illustration E02 p.3 : pastille."
+  },
+  "setupBack": "Retour",
+  "@setupBack": {
+    "description": "Libellé d'accessibilité du bouton retour de la configuration (E03)."
+  },
+  "setupStep": "Configuration · {current} sur 3",
+  "@setupStep": {
+    "description": "En-tête de la configuration (E03).",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "setupProgress": "Configuration",
+  "@setupProgress": {
+    "description": "Libellé d'accessibilité de la barre de progression de la configuration (E03)."
+  },
+  "setupContinue": "Continuer",
+  "@setupContinue": {
+    "description": "E03, étapes 1 et 2 : bouton principal."
+  },
+  "setupCurrencyTitle": "Votre devise",
+  "@setupCurrencyTitle": {
+    "description": "E03, étape 1 : titre."
+  },
+  "setupCurrencyBody": "Les montants seront affichés dans cette devise. Le franc CFA (XOF) est sélectionné par défaut.",
+  "@setupCurrencyBody": {
+    "description": "E03, étape 1 : texte."
+  },
+  "setupCurrencyGroup": "Devise",
+  "@setupCurrencyGroup": {
+    "description": "Libellé d'accessibilité de la liste des devises (E03)."
+  },
+  "currencyXofLabel": "Franc CFA (BCEAO)",
+  "@currencyXofLabel": {
+    "description": "Nom de la devise XOF."
+  },
+  "currencyXofDetail": "XOF · Afrique de l’Ouest",
+  "@currencyXofDetail": {
+    "description": "Précision de la devise XOF."
+  },
+  "currencyXafLabel": "Franc CFA (BEAC)",
+  "@currencyXafLabel": {
+    "description": "Nom de la devise XAF."
+  },
+  "currencyXafDetail": "XAF · Afrique centrale",
+  "@currencyXafDetail": {
+    "description": "Précision de la devise XAF."
+  },
+  "currencyEurLabel": "Euro",
+  "@currencyEurLabel": {
+    "description": "Nom de la devise EUR."
+  },
+  "currencyEurDetail": "EUR",
+  "@currencyEurDetail": {
+    "description": "Précision de la devise EUR."
+  },
+  "currencyUsdLabel": "Dollar américain",
+  "@currencyUsdLabel": {
+    "description": "Nom de la devise USD."
+  },
+  "currencyUsdDetail": "USD",
+  "@currencyUsdDetail": {
+    "description": "Précision de la devise USD."
+  },
+  "appearanceTitle": "Apparence",
+  "@appearanceTitle": {
+    "description": "Surtitre du choix de l'apparence (E03, E15)."
+  },
+  "appearanceDark": "Sombre",
+  "@appearanceDark": {
+    "description": "Apparence sombre."
+  },
+  "appearanceLight": "Clair",
+  "@appearanceLight": {
+    "description": "Apparence claire."
+  },
+  "appearanceSystem": "Système",
+  "@appearanceSystem": {
+    "description": "Apparence du téléphone."
+  },
+  "appearanceHint": "Modifiable à tout moment dans les paramètres.",
+  "@appearanceHint": {
+    "description": "E03, étape 1 : mention sous l'apparence."
+  },
+  "setupSkipAll": "Passer la configuration",
+  "@setupSkipAll": {
+    "description": "E03, étape 1 : lien."
+  },
+  "setupFavoritesTitle": "Vos catégories favorites",
+  "@setupFavoritesTitle": {
+    "description": "E03, étape 2 : titre."
+  },
+  "setupFavoritesBody": "Elles apparaîtront en premier lors de la saisie. Toutes les autres restent disponibles.",
+  "@setupFavoritesBody": {
+    "description": "E03, étape 2 : texte."
+  },
+  "setupFavoritesCount": "{count, plural, =0{Aucune sélection — c’est facultatif} =1{1 sélectionnée} other{{count} sélectionnées}}",
+  "@setupFavoritesCount": {
+    "description": "E03, étape 2 : compteur.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupBudgetTitle": "Un premier budget ?",
+  "@setupBudgetTitle": {
+    "description": "E03, étape 3 : titre."
+  },
+  "setupBudgetBody": "Fixez une limite sur une catégorie pour être prévenu à 80 %. Vous en ajouterez d’autres plus tard.",
+  "@setupBudgetBody": {
+    "description": "E03, étape 3 : texte."
+  },
+  "periodWeekly": "Hebdomadaire",
+  "@periodWeekly": {
+    "description": "Période d'un budget : semaine."
+  },
+  "periodMonthly": "Mensuel",
+  "@periodMonthly": {
+    "description": "Période d'un budget : mois."
+  },
+  "setupBudgetCategory": "Catégorie",
+  "@setupBudgetCategory": {
+    "description": "E03, étape 3 : surtitre des catégories."
+  },
+  "setupBudgetLimit": "Limite",
+  "@setupBudgetLimit": {
+    "description": "E03, étape 3 : surtitre du champ de limite."
+  },
+  "setupBudgetCreate": "Créer ce budget et commencer",
+  "@setupBudgetCreate": {
+    "description": "E03, étape 3 : bouton principal."
+  },
+  "setupBudgetSkip": "Commencer sans budget",
+  "@setupBudgetSkip": {
+    "description": "E03, étape 3 : lien."
+  },
+  "setupBudgetCategoryMissing": "Choisissez une catégorie, ou passez cette étape.",
+  "@setupBudgetCategoryMissing": {
+    "description": "E03, étape 3 : erreur sans catégorie."
+  },
+  "setupBudgetLimitMissing": "Indiquez une limite supérieure à 0.",
+  "@setupBudgetLimitMissing": {
+    "description": "E03, étape 3 : erreur de limite."
+  },
+  "toastWelcome": "Bienvenue sur Pandigo",
+  "@toastWelcome": {
+    "description": "Toast à l'arrivée sur l'accueil après la configuration."
+  },
+  "toastWelcomeWithBudget": "Budget {category} créé · bienvenue sur Pandigo",
+  "@toastWelcomeWithBudget": {
+    "description": "Toast à l'arrivée sur l'accueil quand la configuration a créé un budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
   }
 }
