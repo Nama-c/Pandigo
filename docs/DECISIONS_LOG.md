@@ -30,6 +30,9 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-16 | 16/11/2026 | Suppression d'un budget | Un budget supprimé va dans une corbeille pendant 30 jours, puis il est purgé, comme les transactions (D-02). | N-07 tranchée pour les budgets ; l'écran de corbeille reste ouvert |
 | D-17 | 16/11/2026 | Journal des révisions de budget | La table `budget_revisions` est conservée dans le schéma version 1. | N-06 : la recommandation devient une décision ; les règles de rétroactivité et de reprise restent ouvertes |
 | D-18 | 17/11/2026 | Fournisseurs Riverpod | Les fournisseurs des repositories sont déclarés dans le domaine de chaque fonctionnalité et branchés sur leurs implémentations au démarrage de l'application. | ADR-0019 |
+| D-19 | 17/11/2026 | Thème par défaut | Avant tout choix de l'utilisateur (premier lancement, configuration passée), le thème est **sombre**, comme le prototype et l'écran de lancement natif (D-11). | Q-17 et I-18 tranchées |
+| D-20 | 17/11/2026 | Découpage de l'étape 4 | Deux branches successives, validées sur appareil : `feature/app-shell` (routeur, coquille à onglets, FAB, hôte des feuilles et du toast, thème lu dans les réglages), puis `feature/onboarding` (E01, E02, E03 : parcours A). | `IMPLEMENTATION_PLAN.md`, étape 4 |
+| D-21 | 17/11/2026 | Onglets avant leurs étapes | Jusqu'à leur étape (5, 7, 8, 9), les onglets Accueil, Historique, Budgets et Statistiques n'affichent que leur grand titre ; le FAB est visible et n'ouvre rien avant l'étape 5. | `feature/app-shell` |
 
 Hypothèses annoncées le 16/11/2026 et non contestées, appliquées comme propositions (pas comme décisions) : un solde initial par devise, sans date d'effet (recommandation de N-08) ; montants en EUR et en USD affichés avec 2 décimales, la règle de saisie des centimes restant à trancher à l'étape 5 (N-02).
 

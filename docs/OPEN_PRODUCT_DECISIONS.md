@@ -66,7 +66,7 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 | Q-14 | Début de semaine réglable ? | Une clé de réglage | C |
 | Q-15 | Favorites modifiables après la configuration ? | Un écran | C |
 | Q-16 | Notifications locales de dépassement de budget ? | Une dépendance et une permission supplémentaires | C |
-| Q-17 | Thème par défaut | Une valeur par défaut | B |
+| Q-17 | ~~Thème par défaut~~ **Tranchée** : sombre (D-19) | Une valeur par défaut | — |
 | Q-18 | Délai de verrouillage par défaut | Une valeur par défaut | B |
 | Q-19 | Temporisation après des PIN incorrects | Paramètres de la politique d'essais | B |
 | Q-20 | Biométrie lancée automatiquement à l'ouverture ? | Un comportement d'écran | C |
@@ -208,7 +208,7 @@ Le handoff est le document de passation rédigé pendant la conception (itérati
 | I-14 | Tuile de catégorie | Tokens : 74 × 72 | Prototype : 74 × 72 dans le formulaire, hauteur 78 dans le sélecteur E11 | Deux variantes du même composant |
 | I-16 | Clés des catégories prédéfinies | Handoff : clés anglaises (`food`, `housing`, `utilities`…) | Prototype : identifiants français (`alim`, `logement`, `factures`…) | Clés du handoff retenues dans `DATA_MODEL.md` §6, cohérentes avec les clés d'icône et de couleur |
 | I-17 | Mots-clés du parseur | Handoff §15.5 : 9 catégories, « loyer » en Factures | Prototype et spécification §4.5 : 13 catégories, « loyer » en Logement | Le prototype fait foi ; le contenu reste à valider (Q-23) |
-| I-18 | Thème si la configuration est passée | Handoff : thème système | Prototype : sombre | Ouvert (Q-17) |
+| I-18 | Thème si la configuration est passée | Handoff : thème système | Prototype : sombre | Tranché : sombre (D-19) |
 | I-19 | Blocage après 5 essais | Handoff : 30 s, puis 1, 5 et 15 min | Prototype : 30 s fixes | Ouvert (Q-19) |
 | I-15 | Planches statiques V1 | Tableau de bord statique : « Reste à dépenser » en grand, anneau de 76, sélecteur de mois | Prototype : « Solde du compte », anneau de 46, pas de sélecteur de mois | Le prototype fait foi (annexe A de la spécification) ; les planches statiques ne servent que pour l'identité visuelle |
 
