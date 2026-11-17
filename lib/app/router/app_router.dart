@@ -16,6 +16,7 @@ import '../../features/statistics/presentation/statistics_page.dart';
 import '../../features/transactions/presentation/transaction_detail_page.dart';
 import '../../features/transactions/presentation/transaction_form_page.dart';
 import '../../features/transactions/presentation/transactions_page.dart';
+import '../../features/transactions/presentation/trash_page.dart';
 import '../shell/app_shell.dart';
 import 'sheet_page.dart';
 import 'transaction_flows.dart';
@@ -32,6 +33,9 @@ abstract final class AppRoutes {
 
   /// Formulaire de transaction (E09), en création.
   static const newTransaction = '/transaction/new';
+
+  /// Corbeille (D-27).
+  static const trash = '/trash';
 
   /// Détail d'une transaction (E07).
   static String transaction(String id) => '/transaction/$id';
@@ -87,6 +91,10 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           child: TransactionFormPage(editId: state.pathParameters['id']),
         ),
       ),
+      GoRoute(
+        path: AppRoutes.trash,
+        builder: (context, state) => const TrashPage(),
+      ),
       // Après « new » : sinon « new » serait lu comme un identifiant.
       GoRoute(
         path: '/transaction/:id',
@@ -107,6 +115,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
             (context) => TransactionsPage(
               onOpen: (id) => openTransaction(context, id),
               onAdd: () => addTransaction(context),
+              onOpenTrash: () => context.push(AppRoutes.trash),
             ),
           ),
           _branch(AppRoutes.budgets, (_) => const BudgetsPage()),

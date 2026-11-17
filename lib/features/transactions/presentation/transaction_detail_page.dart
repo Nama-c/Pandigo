@@ -16,6 +16,7 @@ import '../domain/transaction.dart';
 import '../domain/transaction_providers.dart';
 import 'category_display.dart';
 import 'transaction_labels.dart';
+import 'trash_sheets.dart';
 
 final _transactionProvider = StreamProvider.autoDispose
     .family<Transaction?, String>(
@@ -34,8 +35,8 @@ final _monthlyUsageProvider = StreamProvider.autoDispose<List<BudgetUsage>>((
 });
 
 /// Détail d'une transaction (E07). [onEdit] ouvre le formulaire en
-/// modification et renvoie le message du toast ; la page se ferme avec le
-/// message « Transaction supprimée » après une suppression confirmée (D-23).
+/// modification et renvoie le message du toast ; après une mise à la
+/// corbeille confirmée, la page se ferme (D-27).
 class TransactionDetailPage extends ConsumerWidget {
   const TransactionDetailPage({
     required this.id,
@@ -53,15 +54,48 @@ class TransactionDetailPage extends ConsumerWidget {
     }
   }
 
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+  /// Mise à la corbeille après confirmation, retour à l'écran d'origine et
+  /// toast de 5 s avec « Annuler » (D-27).
+  Future<void> _delete(
+    BuildContext context,
+    WidgetRef ref,
+    Transaction transaction,
+    Category? category,
+  ) async {
     final l10n = AppLocalizations.of(context);
-    final confirmed = await showDeleteTransactionSheet(context);
+    final labels = DateLabels(l10n);
+    final today = ref.read(clockProvider).today();
+    final confirmed = await showDeleteTransactionSheet(
+      context,
+      title: transaction.title(l10n, category),
+      meta: l10n.deleteMeta(
+        category?.label(l10n) ?? '',
+        labels.weekdayDate(transaction.occurredOn, today: today),
+        transaction.occurredTime.toIso(),
+      ),
+      amount: transaction.signedNumber(),
+      type: transaction.type,
+    );
     if (confirmed != true || !context.mounted) return;
-    final result = await ref.read(transactionRepositoryProvider).delete(id);
+    final repository = ref.read(transactionRepositoryProvider);
+    final overlay = Overlay.of(context, rootOverlay: true);
+    final result = await repository.delete(id);
     if (!context.mounted) return;
     switch (result) {
       case Ok():
-        Navigator.of(context).pop(l10n.toastTransactionDeleted);
+        Navigator.of(context).pop();
+        PdgToast.showOn(
+          overlay,
+          l10n.toastTrashed,
+          tone: PdgToastTone.neutral,
+          action: (
+            label: l10n.toastUndo,
+            onPressed: () async {
+              final restored = await repository.restore(id);
+              if (restored is Ok) PdgToast.showOn(overlay, l10n.toastUndone);
+            },
+          ),
+        );
       case Err():
         PdgToast.show(
           context,
@@ -157,12 +191,13 @@ class TransactionDetailPage extends ConsumerWidget {
                           onPressed: () => _edit(context),
                         ),
                         const SizedBox(height: 4),
-                        // Suppression manuelle avec confirmation (D-23,
-                        // proposition de design).
+                        // Mise à la corbeille avec confirmation (D-27).
                         PdgButton(
-                          variant: PdgButtonVariant.text,
+                          variant: PdgButtonVariant.destructiveText,
+                          icon: PdgUiIcon.trash,
                           label: l10n.detailDelete,
-                          onPressed: () => _delete(context, ref),
+                          onPressed: () =>
+                              _delete(context, ref, transaction, category),
                         ),
                       ],
                     ),
@@ -428,59 +463,3 @@ class _BudgetShare extends ConsumerWidget {
     );
   }
 }
-
-/// Confirmation de suppression (D-23, proposition de design d'après la
-/// confirmation d'archivage E18) ; `true` si l'utilisateur confirme.
-Future<bool?> showDeleteTransactionSheet(BuildContext context) =>
-    showPdgSheet<bool>(
-      context,
-      builder: (context) {
-        final c = context.pdg;
-        final t = context.pdgText;
-        final l10n = AppLocalizations.of(context);
-        final navigator = Navigator.of(context);
-        return PdgSheet(
-          semanticLabel: l10n.deleteTitle,
-          gap: 14,
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: c.statusOverBg,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: PdgIcon(PdgUiIcon.archive, size: 22, color: c.statusOver),
-            ),
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.deleteTitle,
-                style: t.display(PdgDisplaySize.s20, weight: 600),
-              ),
-            ),
-            Text(
-              l10n.deleteBody,
-              style: t.text(PdgTextSize.s14, height: 1.5, color: c.text2),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                PdgButton(
-                  variant: PdgButtonVariant.secondary,
-                  label: l10n.deleteConfirm,
-                  onPressed: () => navigator.pop(true),
-                ),
-                const SizedBox(height: 4),
-                PdgButton(
-                  variant: PdgButtonVariant.text,
-                  label: l10n.deleteCancel,
-                  onPressed: () => navigator.pop(false),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
-    );

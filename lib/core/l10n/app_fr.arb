@@ -867,25 +867,9 @@
   "@detailDelete": {
     "description": "E07 : bouton de suppression (D-23, proposition)."
   },
-  "deleteTitle": "Supprimer cette transaction ?",
-  "@deleteTitle": {
-    "description": "Confirmation de suppression (D-23, proposition)."
-  },
-  "deleteBody": "Elle disparaît de l’historique, du solde et des budgets. Elle reste restaurable pendant 30 jours, puis elle est effacée définitivement.",
-  "@deleteBody": {
-    "description": "Confirmation de suppression (D-23, proposition)."
-  },
-  "deleteConfirm": "Supprimer",
-  "@deleteConfirm": {
-    "description": "Confirmation de suppression : bouton."
-  },
   "deleteCancel": "Annuler",
   "@deleteCancel": {
     "description": "Confirmation de suppression : lien."
-  },
-  "toastTransactionDeleted": "Transaction supprimée",
-  "@toastTransactionDeleted": {
-    "description": "Toast après une suppression (D-23)."
   },
   "toastDeleteFailed": "Suppression impossible. Réessayez dans un instant.",
   "@toastDeleteFailed": {
@@ -908,5 +892,231 @@
         "type": "String"
       }
     }
+  },
+  "deleteTitle": "Supprimer « {title} » ?",
+  "@deleteTitle": {
+    "description": "Confirmation de suppression (D-27).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteMeta": "{category} · {date} · {time}",
+  "@deleteMeta": {
+    "description": "Confirmation de suppression : rappel de la transaction (« Transport · Sam. 14 nov. · 08:20 »).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBody": "Elle sera placée dans la corbeille et ne comptera plus dans le solde, les budgets ni les statistiques. Vous pourrez la restaurer depuis la corbeille pendant 30 jours.",
+  "@deleteBody": {
+    "description": "Confirmation de suppression (D-27 ; durée de 30 jours, D-28)."
+  },
+  "deleteConfirm": "Mettre à la corbeille",
+  "@deleteConfirm": {
+    "description": "Confirmation de suppression : bouton."
+  },
+  "toastTrashed": "Transaction placée dans la corbeille",
+  "@toastTrashed": {
+    "description": "Toast après une suppression, avec « Annuler » (D-27)."
+  },
+  "toastUndo": "Annuler",
+  "@toastUndo": {
+    "description": "Action du toast de suppression."
+  },
+  "toastUndone": "Suppression annulée",
+  "@toastUndone": {
+    "description": "Toast après « Annuler »."
+  },
+  "trashOpen": "Corbeille",
+  "@trashOpen": {
+    "description": "E06 : libellé d'accessibilité du bouton de la corbeille."
+  },
+  "trashOpenCount": "Corbeille, {count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@trashOpenCount": {
+    "description": "E06 : libellé d'accessibilité du bouton de la corbeille avec son compteur.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashTitle": "Corbeille",
+  "@trashTitle": {
+    "description": "Corbeille : titre."
+  },
+  "trashEmptyAction": "Vider",
+  "@trashEmptyAction": {
+    "description": "Corbeille : lien qui ouvre la confirmation."
+  },
+  "trashInfo": "Les transactions supprimées restent ici 30 jours, puis elles sont effacées définitivement. Elles ne comptent plus dans le solde, les budgets ni les statistiques.",
+  "@trashInfo": {
+    "description": "Corbeille : encadré (texte du design adapté aux 30 jours, D-28)."
+  },
+  "trashEmptyTitle": "La corbeille est vide",
+  "@trashEmptyTitle": {
+    "description": "Corbeille : état vide."
+  },
+  "trashEmptyBody": "Les transactions que vous supprimez apparaîtront ici. Vous pourrez les restaurer pendant 30 jours.",
+  "@trashEmptyBody": {
+    "description": "Corbeille : état vide (adapté aux 30 jours, D-28)."
+  },
+  "trashCount": "{count, plural, =1{1 transaction supprimée} other{{count} transactions supprimées}}",
+  "@trashCount": {
+    "description": "Corbeille : surtitre de la liste.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashTotal": "Total {amount}",
+  "@trashTotal": {
+    "description": "Corbeille : total signé de la liste (« Total −5 000 FCFA »).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRowSubtitle": "{type} · {category} · {date}",
+  "@trashRowSubtitle": {
+    "description": "Corbeille : sous-titre d'une ligne (« Dépense · Transport · sam. 14 nov. »).",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeletedToday": "Supprimée aujourd’hui à {time}",
+  "@trashDeletedToday": {
+    "description": "Corbeille : date de suppression.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeletedYesterday": "Supprimée hier à {time}",
+  "@trashDeletedYesterday": {
+    "description": "Corbeille : date de suppression (proposition).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeletedOn": "Supprimée {date}",
+  "@trashDeletedOn": {
+    "description": "Corbeille : date de suppression (« Supprimée mer. 11 nov. »).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDaysLeft": "{days, plural, =0{effacée aujourd’hui} =1{effacée demain} other{effacée dans {days} jours}}",
+  "@trashDaysLeft": {
+    "description": "Corbeille : délai avant l'effacement définitif (D-28, proposition).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashDeletedLine": "{deleted} · {left}",
+  "@trashDeletedLine": {
+    "description": "Corbeille : date de suppression et délai.",
+    "placeholders": {
+      "deleted": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRestore": "Restaurer",
+  "@trashRestore": {
+    "description": "Corbeille : bouton d'une ligne."
+  },
+  "trashRestoreItem": "Restaurer {title}",
+  "@trashRestoreItem": {
+    "description": "Corbeille : libellé d'accessibilité du bouton d'une ligne.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRestoreAll": "Tout restaurer",
+  "@trashRestoreAll": {
+    "description": "Corbeille : bouton."
+  },
+  "toastRestored": "« {title} » restaurée · {date}",
+  "@toastRestored": {
+    "description": "Toast après la restauration d'une transaction.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toastRestoredAll": "{count, plural, =1{1 transaction restaurée} other{{count} transactions restaurées}}",
+  "@toastRestoredAll": {
+    "description": "Toast après « Tout restaurer ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTrashTitle": "Vider la corbeille ?",
+  "@emptyTrashTitle": {
+    "description": "Confirmation « Vider »."
+  },
+  "emptyTrashBody": "{count, plural, =1{La transaction de la corbeille sera supprimée.} other{Les {count} transactions de la corbeille seront supprimées.}} Cette action est définitive : elles ne pourront plus être restaurées. Pensez à exporter votre historique avant si besoin.",
+  "@emptyTrashBody": {
+    "description": "Confirmation « Vider ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTrashConfirm": "Supprimer définitivement",
+  "@emptyTrashConfirm": {
+    "description": "Confirmation « Vider » : bouton."
+  },
+  "toastTrashEmptied": "{count, plural, =1{Corbeille vidée · 1 transaction supprimée définitivement} other{Corbeille vidée · {count} transactions supprimées définitivement}}",
+  "@toastTrashEmptied": {
+    "description": "Toast après « Vider ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toastActionFailed": "Action impossible. Réessayez dans un instant.",
+  "@toastActionFailed": {
+    "description": "Toast d'échec d'une action de la corbeille (proposition)."
   }
 }

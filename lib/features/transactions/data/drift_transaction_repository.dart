@@ -108,6 +108,23 @@ final class DriftTransactionRepository implements TransactionRepository {
   }
 
   @override
+  Future<int> restoreAll() {
+    final now = nowMillis(_clock);
+    return (_db.update(_t)..where((t) => t.isInTrash(now))).write(
+      TransactionsCompanion(
+        deletedAt: const Value(null),
+        updatedAt: Value(now),
+      ),
+    );
+  }
+
+  @override
+  Future<int> emptyTrash() {
+    final now = nowMillis(_clock);
+    return (_db.delete(_t)..where((t) => t.isInTrash(now))).go();
+  }
+
+  @override
   Stream<Transaction?> watchById(String id) =>
       (_db.select(_t)..where((t) => t.id.equals(id) & t.isActive))
           .watchSingleOrNull()

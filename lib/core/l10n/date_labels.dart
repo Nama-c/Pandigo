@@ -82,6 +82,26 @@ final class DateLabels {
     ),
   };
 
+  /// Jour et mois : « 14 nov. » (année ajoutée hors de l'année courante).
+  String dayMonth(CivilDate date, {required CivilDate today}) =>
+      (date.year == today.year ? _dayMonth : _dayMonthYear).format(
+        date.toLocalDateTime(),
+      );
+
+  /// Jour avec son jour de la semaine : « Sam. 14 nov. » (année ajoutée hors
+  /// de l'année courante) ; [lowercase] pour le milieu d'une phrase
+  /// (« sam. 14 nov. »).
+  String weekdayDate(
+    CivilDate date, {
+    required CivilDate today,
+    bool lowercase = false,
+  }) {
+    final text =
+        (date.year == today.year ? _weekdayDayMonth : _weekdayDayMonthYear)
+            .format(date.toLocalDateTime());
+    return lowercase ? text : _capitalize(text);
+  }
+
   /// Titre du calendrier (D-22) : « Novembre 2026 ».
   String monthTitle(CivilDate month) =>
       _capitalize(_monthYear.format(month.toLocalDateTime()));

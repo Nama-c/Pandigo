@@ -99,4 +99,20 @@ void main() {
     expect(labels.weekdayInitials, ['L', 'M', 'M', 'J', 'V', 'S', 'D']);
     expect(labels.spoken(today), 'samedi 14 novembre 2026');
   });
+
+  test('jour avec son jour de la semaine (D-27)', () {
+    expect(labels.weekdayDate(today, today: today), 'Sam. 14 nov.');
+    expect(
+      labels.weekdayDate(
+        CivilDate(2026, 11, 11),
+        today: today,
+        lowercase: true,
+      ),
+      'mer. 11 nov.',
+    );
+    expect(
+      labels.weekdayDate(CivilDate(2025, 11, 12), today: today),
+      'Mer. 12 nov. 2025',
+    );
+  });
 }

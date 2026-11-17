@@ -221,6 +221,34 @@ void main() {
       );
     });
 
+    test('« Tout restaurer » et « Vider » (D-27)', () async {
+      final kept = await create(draft(description: 'Active'));
+      final a = await create(draft(description: 'A'));
+      final b = await create(draft(description: 'B'));
+      final old = await create(draft(description: 'Ancienne'));
+      await repo.delete(old.id);
+      time.advance(const Duration(days: 31));
+      await repo.delete(a.id);
+      await repo.delete(b.id);
+
+      // Seules les transactions de la corbeille reviennent, pas une purgeable.
+      expect(await repo.restoreAll(), 2);
+      expect(await repo.watchTrash(now: time.current).first, isEmpty);
+      expect(await repo.watchHistory(today: today).first, hasLength(3));
+      expect(await repo.watchById(old.id).first, isNull);
+
+      await repo.delete(a.id);
+      expect(await repo.emptyTrash(), 1);
+      expect(await repo.watchTrash(now: time.current).first, isEmpty);
+      expect(
+        (await repo.restore(a.id)).failureOrNull,
+        isA<TransactionNotFound>(),
+      );
+      // Les transactions actives ne sont jamais touchées.
+      expect(await repo.watchById(kept.id).first, isNotNull);
+      expect(await repo.watchById(b.id).first, isNotNull);
+    });
+
     test(
       'totaux d\'une période, par devise, sans corbeille ni planifiées',
       () async {

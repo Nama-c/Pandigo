@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart';
 
 import '../time/civil_date.dart';
+import '../time/retention.dart';
 import 'pandigo_database.dart';
 
-/// Durée de conservation de la corbeille **[V]** (D-02, D-16).
-const trashRetention = Duration(days: 30);
+export '../time/retention.dart' show trashRetention;
 
 /// Prédicats de `DATA_MODEL.md` §4, définis une seule fois et réutilisés par
 /// toutes les requêtes. Le jour courant et l'instant présent sont toujours des
