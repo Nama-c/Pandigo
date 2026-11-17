@@ -35,6 +35,7 @@ input{font-family:Inter,system-ui,sans-serif}
 .pdg-word{animation:pdg-rise 1.4s ease-out both}
 .pdg-loadbar{animation:pdg-load 1.9s ease-in-out both}
 .toast{animation:pdg-toast 2.8s ease both}
+.toast-long{animation-duration:5s}
 .skel{background:linear-gradient(90deg,var(--skel) 0%,var(--skel-hi) 50%,var(--skel) 100%);background-size:200% 100%;animation:pdg-shim 1.3s linear infinite;border-radius:12px}
 .shake{animation:pdg-shake .42s}
 .scan{animation:pdg-pulse 1s ease-out infinite}
@@ -528,9 +529,15 @@ input{font-family:Inter,system-ui,sans-serif}
   <div class="scr" style="padding: 58px 20px 120px; display: flex; flex-direction: column; gap: 14px">
     <div style="display: flex; align-items: center; justify-content: space-between">
       <h1 class="ttl">Transactions</h1>
-      <button type="button" class="ib" aria-label="Exporter en CSV" onClick="{{exportCsv}}">
+      <div style="display: flex; gap: 8px">
+        <button type="button" class="ib" aria-label="Corbeille" onClick="{{openTrashTx}}" style="position: relative">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--text2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
+          <sc-if value="{{tr.hasItems}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--primary); color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0 4px; box-sizing: border-box">{{tr.count}}</span></sc-if>
+        </button>
+        <button type="button" class="ib" aria-label="Exporter en CSV" onClick="{{exportCsv}}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--text2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
       </button>
+      </div>
     </div>
     <label class="card" style="display: flex; align-items: center; gap: 10px; height: 46px; border-radius: 14px; padding: 0 14px">
       <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
@@ -615,6 +622,9 @@ input{font-family:Inter,system-ui,sans-serif}
     <div style="margin-top: auto; padding-top: 24px">
       <button type="button" class="btn-p" onClick="{{editSelected}}" style="display: flex; align-items: center; justify-content: center; gap: 8px">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Modifier
+      </button>
+      <button type="button" class="btn-t" onClick="{{askDelete}}" style="margin-top: 4px; color: var(--over-text); display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>Supprimer
       </button>
     </div>
   </div>
@@ -925,6 +935,10 @@ input{font-family:Inter,system-ui,sans-serif}
       <button type="button" class="srow" onClick="{{exportCsv}}" style="border-bottom: 1px solid var(--line)">
         <span style="display: flex; flex-direction: column; gap: 2px"><span>Exporter l’historique</span><span class="sub">Fichier CSV · {{sv.txCount}} transactions</span></span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+      </button>
+      <button type="button" class="srow" onClick="{{openTrashSettings}}" style="border-bottom: 1px solid var(--line)">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span>Corbeille</span><span class="sub">{{tr.settingsSub}}</span></span>
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
       </button>
       <div class="srow"><span style="display: flex; flex-direction: column; gap: 2px"><span>Stockage</span><span class="sub">Sur cet appareil · historique conservé</span></span><span style="color: var(--text3); font-size: 14px">Local</span></div>
     </section>
@@ -1389,6 +1403,55 @@ input{font-family:Inter,system-ui,sans-serif}
   </div>
 </sc-if>
 
+<!-- ============ CORBEILLE ============ -->
+<sc-if value="{{is.trash}}" hint-placeholder-val="{{false}}">
+  <div class="scr" style="padding: 54px 20px 40px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button type="button" class="ib" aria-label="Retour" onClick="{{trashBack}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <sc-if value="{{tr.hasItems}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{openEmpty}}" style="height: 44px; border: none; background: none; color: var(--over-text); font-size: 15px; font-weight: 600; padding: 0 4px">Vider</button></sc-if>
+    </div>
+    <h1 class="ttl">Corbeille</h1>
+    <div style="display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--accent); flex: none; margin-top: 1px" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg>
+      <span style="font-size: 13px; line-height: 1.45; color: var(--text3)">Les transactions supprimées restent ici tant que vous ne videz pas la corbeille. Elles ne comptent plus dans le solde, les budgets ni les statistiques.</span>
+    </div>
+
+    <sc-if value="{{tr.empty}}" hint-placeholder-val="{{false}}">
+      <div class="card" style="padding: 36px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-top: 8px">
+        <span style="width: 56px; height: 56px; border-radius: 18px; background: var(--surface2); color: var(--text3); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">La corbeille est vide</span>
+        <span class="sub" style="max-width: 260px; line-height: 1.5">Les transactions que vous supprimez apparaîtront ici. Vous pourrez les restaurer à tout moment.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tr.hasItems}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 4px 2px 0">
+        <span class="ovl">{{tr.countTxt}}</span>
+        <span style="font-size: 12px; color: var(--text3); font-variant-numeric: tabular-nums">{{tr.totalTxt}}</span>
+      </div>
+      <section class="card" style="padding: 0 14px">
+        <sc-for list="{{tr.items}}" as="t" hint-placeholder-count="3">
+          <div class="row" style="border-top: {{t.bt}}; min-height: 76px; padding: 8px 0">
+            <span class="ci" style="background: {{t.tint}}; opacity: 0.85"><dc-import name="CatIcon" kind="{{t.icon}}" color="{{t.color}}" size="{{19}}" hint-size="19px,19px"></dc-import></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <span style="font-size: 15px; font-weight: 500">{{t.title}}</span>
+              <span class="sub">{{t.sub}}</span>
+              <span style="font-size: 12px; color: var(--text4)">{{t.deleted}}</span>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none">
+              <span class="num" style="font-size: 15px; font-weight: 600; color: {{t.amtColor}}">{{t.amountTxt}}</span>
+              <button type="button" onClick="{{t.restore}}" aria-label="{{t.restoreAria}}" style="height: 32px; border: none; border-radius: 9px; background: var(--chip-bg); color: var(--chip-fg); font-size: 12px; font-weight: 600; padding: 0 10px; display: flex; align-items: center; gap: 6px">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"></path></svg>Restaurer
+              </button>
+            </span>
+          </div>
+        </sc-for>
+      </section>
+      <button type="button" class="btn-s" onClick="{{restoreAll}}" style="margin-top: 4px">Tout restaurer</button>
+    </sc-if>
+  </div>
+</sc-if>
+
 <!-- ============ TAB BAR ============ -->
 <sc-if value="{{is.tabs}}" hint-placeholder-val="{{false}}">
   <nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 26px; height: 66px; background: var(--surface); border: 1px solid var(--line2); border-radius: 22px; box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; z-index: 5">
@@ -1502,16 +1565,53 @@ input{font-family:Inter,system-ui,sans-serif}
   </div>
 </sc-if>
 
+<!-- ============ SUPPRESSION D'UNE TRANSACTION ============ -->
+<sc-if value="{{dsh.open}}" hint-placeholder-val="{{false}}">
+  <button type="button" class="scrim" aria-label="Fermer" onClick="{{closeDelete}}" style="border: none; padding: 0"></button>
+  <div class="sheet" role="alertdialog" aria-label="Supprimer la transaction" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--surface); border-radius: 20px 20px 0 0; padding: 10px 20px 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 -8px 30px rgba(0,0,0,0.25)">
+    <span style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: var(--line2)"></span>
+    <span style="width: 48px; height: 48px; border-radius: 16px; background: var(--over-bg); color: var(--over); display: flex; align-items: center; justify-content: center; margin-top: 4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span>
+    <h2 class="h2" style="font-size: 20px">Supprimer « {{dsh.title}} » ?</h2>
+    <div style="display: flex; align-items: center; justify-content: space-between; background: var(--surface2); border-radius: 12px; padding: 10px 12px">
+      <span class="sub">{{dsh.meta}}</span>
+      <span class="num" style="font-size: 15px; font-weight: 600; color: {{dsh.amtColor}}">{{dsh.amountTxt}}</span>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text2)">Elle sera placée dans la corbeille et ne comptera plus dans le solde, les budgets ni les statistiques. Vous pourrez la restaurer depuis la corbeille.</p>
+    <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 4px">
+      <button type="button" class="btn-p" onClick="{{confirmDelete}}" style="background: var(--over)">Mettre à la corbeille</button>
+      <button type="button" class="btn-t" onClick="{{closeDelete}}">Annuler</button>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ============ VIDER LA CORBEILLE ============ -->
+<sc-if value="{{esh.open}}" hint-placeholder-val="{{false}}">
+  <button type="button" class="scrim" aria-label="Fermer" onClick="{{closeEmpty}}" style="border: none; padding: 0"></button>
+  <div class="sheet" role="alertdialog" aria-label="Vider la corbeille" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--surface); border-radius: 20px 20px 0 0; padding: 10px 20px 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 -8px 30px rgba(0,0,0,0.25)">
+    <span style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: var(--line2)"></span>
+    <span style="width: 48px; height: 48px; border-radius: 16px; background: var(--over-bg); color: var(--over); display: flex; align-items: center; justify-content: center; margin-top: 4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17v.5"></path></svg></span>
+    <h2 class="h2" style="font-size: 20px">Vider la corbeille ?</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text2)">{{esh.body}} Cette action est définitive : elles ne pourront plus être restaurées. Pensez à exporter votre historique avant si besoin.</p>
+    <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 4px">
+      <button type="button" class="btn-p" onClick="{{confirmEmpty}}" style="background: var(--over)">Supprimer définitivement</button>
+      <button type="button" class="btn-t" onClick="{{closeEmpty}}">Annuler</button>
+    </div>
+  </div>
+</sc-if>
+
 <!-- ============ TOAST ============ -->
 <sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}">
-  <div class="toast" role="status" style="position: absolute; left: 20px; right: 20px; bottom: {{toast.bottom}}px; z-index: 10; background: var(--toast-bg); color: var(--toast-fg); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.3)">
+  <div class="toast {{toast.cls}}" role="status" style="position: absolute; left: 20px; right: 20px; bottom: {{toast.bottom}}px; z-index: 10; background: var(--toast-bg); color: var(--toast-fg); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.3)">
     <span style="width: 10px; height: 10px; border-radius: 5px; background: {{toast.dot}}; flex: none"></span>
     <span style="flex: 1">{{toast.text}}</span>
+    <sc-if value="{{toast.hasAction}}" hint-placeholder-val="{{false}}">
+      <button type="button" onClick="{{toastAction}}" style="flex: none; height: 32px; border: 1.5px solid currentColor; border-radius: 9px; background: transparent; color: inherit; font-size: 13px; font-weight: 700; padding: 0 12px">{{toast.actionLabel}}</button>
+    </sc-if>
   </div>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"platform":{"editor":"enum","options":["Android","iOS"],"default":"Android"},"theme":{"editor":"enum","options":["Sombre","Clair"],"default":"Sombre"},"start":{"editor":"enum","options":["premiere-ouverture","onboarding-1","onboarding-2","onboarding-3","config-devise","config-categories","config-budget","accueil","historique","budgets","statistiques","ajout","parametres","categories","categories-revenus","categorie-nouvelle","categorie-doublon","categorie-modifier","categorie-archiver","categorie-selecteur","securite","securite-active","securite-sans-bio","code-creation","code-creation-6","code-confirmation","code-confirmation-erreur","biometrie","code-modifier","code-desactiver","verrouillage-auto","verrouille","verrouille-code","choix-saisie","voix-pret","voix-ecoute","voix-analyse","voix-verification","voix-precision","voix-erreur","etat-vide","etat-vide-historique","etat-chargement","etat-erreur"],"default":"premiere-ouverture"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"platform":{"editor":"enum","options":["Android","iOS"],"default":"Android"},"theme":{"editor":"enum","options":["Sombre","Clair"],"default":"Sombre"},"start":{"editor":"enum","options":["premiere-ouverture","onboarding-1","onboarding-2","onboarding-3","config-devise","config-categories","config-budget","accueil","historique","budgets","statistiques","ajout","parametres","categories","categories-revenus","categorie-nouvelle","categorie-doublon","categorie-modifier","categorie-archiver","categorie-selecteur","securite","securite-active","securite-sans-bio","code-creation","code-creation-6","code-confirmation","code-confirmation-erreur","biometrie","code-modifier","code-desactiver","verrouillage-auto","verrouille","verrouille-code","choix-saisie","voix-pret","voix-ecoute","voix-analyse","voix-verification","voix-precision","voix-erreur","corbeille","corbeille-vide","transaction-supprimer","corbeille-vider","transaction-supprimee","etat-vide","etat-vide-historique","etat-chargement","etat-erreur"],"default":"premiere-ouverture"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
@@ -1598,6 +1698,14 @@ class Component extends DCLogic {
       T('t19', 2, '08:20', 'Boulangerie & petit-déj', 'alim', -7500), T('t20', 1, '09:00', 'Salaire de novembre', 'salaire', 220000)
     ];
   }
+  seedTrash() {
+    const T = (id, day, time, title, cat, amount, when) => ({ tx: { id, day, time, title, cat, amount }, when });
+    return [
+      T('t90', 14, '08:20', 'Taxi — Plateau', 'transport', -2000, 'aujourd’hui à 09:41'),
+      T('t91', 10, '12:15', 'Déjeuner', 'alim', -3000, 'mer. 11 nov.'),
+      T('t92', 7, '19:00', 'Remboursement', 'autre', 5000, 'dim. 8 nov.')
+    ];
+  }
   seedBudgets() {
     return [
       { id: 'b1', cat: 'alim', limit: 75000, period: 'mensuel' }, { id: 'b2', cat: 'transport', limit: 30000, period: 'mensuel' },
@@ -1625,10 +1733,11 @@ class Component extends DCLogic {
       bioEnabled: false, bioSupported: true, bioPurpose: 'enroll', autoLock: '1m', autoLockSheet: false, disableSheet: false, lockReason: '',
       scanning: false, bioDone: false, lockMode: 'bio', attempts: 5, loading: false, dbError: false, persistLoading: false,
       entrySheet: false, voice: null, vr: null, nextScript: 0,
-      catTab: 'exp', showArchived: false, catEdit: null, catPicker: null, archiveId: null, catRet: 'settings'
+      catTab: 'exp', showArchived: false, catEdit: null, catPicker: null, archiveId: null, catRet: 'settings',
+      trash: [], deleteSheet: false, emptySheet: false, trashRet: 'settings'
     };
     const demoCats = this.defaultCats().concat(this.demoCustomCats());
-    const D = (o) => Object.assign({ onboarded: true, txs: this.seedTx(), budgets: this.seedBudgets(), cats: demoCats, preferred: ['alim', 'transport'] }, o);
+    const D = (o) => Object.assign({ onboarded: true, txs: this.seedTx(), budgets: this.seedBudgets(), cats: demoCats, preferred: ['alim', 'transport'], trash: this.seedTrash() }, o);
     const locked = { pinEnabled: true, pin: '1234', pinLen: 4, bioEnabled: true };
     const sc = this.scripts();
     const vrOf = (words) => this.vrFrom(this.parseVoice(words.join(' ')));
@@ -1670,6 +1779,11 @@ class Component extends DCLogic {
       'voix-verification': D({ screen: 'voice', voice: this.newVoice({ phase: 'review', words: sc[0], shown: sc[0].length }), vr: vrOf(sc[0]) }),
       'voix-precision': D({ screen: 'voice', voice: this.newVoice({ phase: 'clarify', script: 3, words: sc[3], shown: sc[3].length }), vr: vrOf(sc[3]) }),
       'voix-erreur': D({ screen: 'voice', voice: this.newVoice({ phase: 'error', errKind: 'notx', words: errWords, shown: errWords.length }) }),
+      'corbeille': D({ screen: 'trash', trashRet: 'tx' }),
+      'corbeille-vide': D({ screen: 'trash', trash: [], trashRet: 'tx' }),
+      'transaction-supprimer': D({ screen: 'detail', selId: 't2', deleteSheet: true }),
+      'corbeille-vider': D({ screen: 'trash', trashRet: 'tx', emptySheet: true }),
+      'transaction-supprimee': D({ screen: 'tx', toast: { text: 'Transaction placée dans la corbeille', dot: 'var(--text4)', action: 'undo', id: 't90', actionLabel: 'Annuler' } }),
       'etat-vide': { screen: 'home', onboarded: true },
       'etat-vide-historique': { screen: 'tx', onboarded: true },
       'etat-chargement': D({ screen: 'home', loading: true, persistLoading: true }),
@@ -1717,11 +1831,24 @@ class Component extends DCLogic {
   }
   budgetFor(cat, period) { return this.state.budgets.find((b) => b.cat === cat && b.period === period); }
 
-  showToast(text, dot) {
+  showToast(text, dot, action) {
     clearTimeout(this._tt);
     this.setState({ toast: null });
-    this.later(() => this.setState({ toast: { text, dot: dot || 'var(--spark)' } }), 30);
-    this._tt = this.later(() => this.setState({ toast: null }), 2850);
+    this.later(() => this.setState({ toast: Object.assign({ text, dot: dot || 'var(--spark)' }, action || {}) }), 30);
+    this._tt = this.later(() => this.setState({ toast: null }), action ? 5050 : 2850);
+  }
+  deleteTx(id) {
+    const s = this.state, t = s.txs.find((x) => x.id === id);
+    if (!t) return;
+    const pad = (n) => (n < 10 ? '0' : '') + n, now = new Date();
+    this.setState({ txs: s.txs.filter((x) => x.id !== id), trash: [{ tx: t, when: 'aujourd’hui à ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) }].concat(s.trash), deleteSheet: false, screen: 'tx', selId: null });
+    this.showToast('Transaction placée dans la corbeille', 'var(--text4)', { action: 'undo', id, actionLabel: 'Annuler' });
+  }
+  restoreTx(id, silent) {
+    const s = this.state, item = s.trash.find((x) => x.tx.id === id);
+    if (!item) return;
+    this.setState({ txs: s.txs.concat([item.tx]), trash: s.trash.filter((x) => x.tx.id !== id), toast: null });
+    if (!silent) this.showToast('« ' + item.tx.title + ' » restaurée · ' + item.tx.day + ' nov.');
   }
   go(screen, extra) { this.setState(Object.assign({ screen }, extra || {})); }
   openForm(form, ret) { this.setState({ screen: 'add', ret, form: this.newForm(form), entrySheet: false }); }
@@ -2109,7 +2236,7 @@ class Component extends DCLogic {
       splash: scr === 'splash', onb: scr === 'onb', setup: scr === 'setup', pin: scr === 'pin', bio: scr === 'bio', lock: scr === 'lock',
       home: scr === 'home', tx: scr === 'tx', detail: scr === 'detail', budgets: scr === 'budgets', newBudget: scr === 'newBudget',
       stats: scr === 'stats', add: scr === 'add', settings: scr === 'settings', notif: scr === 'notif' && isAndroid,
-      voice: scr === 'voice' && !!s.voice, security: scr === 'security', categories: scr === 'categories', catEdit: scr === 'catEdit' && !!s.catEdit,
+      voice: scr === 'voice' && !!s.voice, trash: scr === 'trash', security: scr === 'security', categories: scr === 'categories', catEdit: scr === 'catEdit' && !!s.catEdit,
       tabs: ['home', 'tx', 'budgets', 'stats'].indexOf(scr) >= 0
     };
     const on = 'var(--accent)', off = 'var(--text4)';
@@ -2629,12 +2756,63 @@ class Component extends DCLogic {
       this._vgen = (this._vgen || 0) + 1;
       this.openForm({ mode: 'voice', type: r.type, amount: r.amount ? String(r.amount) : '', cat: r.cat, desc: r.desc, day: r.day }, s.ret);
     };
-    const toast = { show: !!s.toast, text: s.toast ? s.toast.text : '', dot: s.toast ? s.toast.dot : 'var(--spark)', bottom: is.tabs ? 106 : 100 };
+    const toast = {
+      show: !!s.toast, text: s.toast ? s.toast.text : '', dot: s.toast ? s.toast.dot : 'var(--spark)', bottom: is.tabs ? 106 : 100,
+      hasAction: !!(s.toast && s.toast.action), actionLabel: s.toast && s.toast.actionLabel ? s.toast.actionLabel : '', cls: s.toast && s.toast.action ? 'toast-long' : ''
+    };
+
+    // ---------- CORBEILLE ----------
+    const trashN = s.trash.length;
+    const trashTotal = s.trash.reduce((x, it) => x + it.tx.amount, 0);
+    const tr = {
+      count: trashN, hasItems: trashN > 0, empty: trashN === 0,
+      countTxt: trashN + ' transaction' + (trashN > 1 ? 's' : '') + ' supprimée' + (trashN > 1 ? 's' : ''),
+      totalTxt: trashN ? 'Total ' + this.signed(trashTotal) + ' FCFA' : '',
+      settingsSub: trashN ? trashN + ' transaction' + (trashN > 1 ? 's' : '') + ' à restaurer ou supprimer' : 'Vide',
+      items: s.trash.map((it, i) => {
+        const t = it.tx, c = C[t.cat];
+        return {
+          title: t.title, icon: c.icon, color: c.color, tint: this.tint(c.color, 16),
+          sub: (t.amount > 0 ? 'Revenu' : 'Dépense') + ' · ' + c.label + ' · ' + this.weekday(t.day).toLowerCase() + ' ' + t.day + ' nov.',
+          deleted: 'Supprimée ' + it.when,
+          amountTxt: this.signed(t.amount), amtColor: t.amount > 0 ? 'var(--income)' : 'var(--text)',
+          bt: i === 0 ? 'none' : '1px solid var(--line)', restoreAria: 'Restaurer ' + t.title,
+          restore: () => this.restoreTx(t.id)
+        };
+      })
+    };
+    const selTx = s.txs.find((t) => t.id === s.selId);
+    const dsh = { open: !!(s.deleteSheet && selTx) };
+    if (dsh.open) {
+      dsh.title = selTx.title;
+      dsh.meta = C[selTx.cat].label + ' · ' + this.weekday(selTx.day) + ' ' + selTx.day + ' nov. · ' + selTx.time;
+      dsh.amountTxt = this.signed(selTx.amount); dsh.amtColor = selTx.amount > 0 ? 'var(--income)' : 'var(--text)';
+    }
+    const esh = { open: s.emptySheet && trashN > 0, body: trashN > 1 ? 'Les ' + trashN + ' transactions de la corbeille seront supprimées.' : 'La transaction de la corbeille sera supprimée.' };
 
     return {
       themeCls: theme === 'clair' ? 'light' : '',
       is, go, tab, onb, su, pn, pinKeys, lk, bioLabel, home, txv, dt, bv, nb, fm, st, sv, sec, al, ds, cm, ce, ar, cp, toast,
-      vc, vr: vrv, vrType, entrySheet: s.entrySheet,
+      vc, vr: vrv, vrType, entrySheet: s.entrySheet, tr, dsh, esh,
+      askDelete: () => this.setState({ deleteSheet: true }),
+      closeDelete: () => this.setState({ deleteSheet: false }),
+      confirmDelete: () => this.deleteTx(s.selId),
+      toastAction: () => { if (s.toast && s.toast.action === 'undo') { this.restoreTx(s.toast.id, true); this.showToast('Suppression annulée'); } },
+      openTrashTx: () => this.setState({ screen: 'trash', trashRet: 'tx' }),
+      openTrashSettings: () => this.setState({ screen: 'trash', trashRet: 'settings' }),
+      trashBack: () => this.setState({ screen: s.trashRet || 'settings', emptySheet: false }),
+      restoreAll: () => {
+        const n = s.trash.length;
+        this.setState({ txs: s.txs.concat(s.trash.map((it) => it.tx)), trash: [] });
+        this.showToast(n + ' transaction' + (n > 1 ? 's restaurées' : ' restaurée'));
+      },
+      openEmpty: () => this.setState({ emptySheet: true }),
+      closeEmpty: () => this.setState({ emptySheet: false }),
+      confirmEmpty: () => {
+        const n = s.trash.length;
+        this.setState({ trash: [], emptySheet: false });
+        this.showToast('Corbeille vidée · ' + n + ' transaction' + (n > 1 ? 's' : '') + ' supprimée' + (n > 1 ? 's' : '') + ' définitivement', 'var(--text4)');
+      },
       bioCls: s.scanning ? 'scan' : '', bioDone: s.bioDone, bioNotDone: !s.bioDone,
       bioColor: s.bioDone ? 'var(--income)' : 'var(--accent)',
       afterSplash: () => this.afterSplash(),
