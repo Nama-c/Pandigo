@@ -71,6 +71,7 @@ abstract final class PdgMotion {
   static const Duration pinShake = Duration(milliseconds: 420);
   static const Duration biometricScanPulse = Duration(milliseconds: 1000);
   static const Duration splashArcDraw = Duration(milliseconds: 1100);
+  static const Duration splashAutoAdvance = Duration(milliseconds: 2200);
   static const Duration splashMinVisible = Duration(milliseconds: 1800);
   static const Duration skeletonShimmer = Duration(milliseconds: 1300);
   static const Duration spinner = Duration(milliseconds: 800);

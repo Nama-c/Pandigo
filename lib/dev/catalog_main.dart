@@ -142,6 +142,7 @@ class _CatalogPageState extends State<CatalogPage> {
   });
   bool _loading = false;
   final _name = TextEditingController();
+  int _logoRun = 0;
   String? _nameError;
 
   @override
@@ -329,6 +330,38 @@ class _CatalogPageState extends State<CatalogPage> {
           errorText: 'Saisissez un montant.',
         ),
         const PdgTextField(hint: 'Variante remplie', filled: true, height: 46),
+        const PdgTextField(
+          hint: '0',
+          semanticLabel: 'Limite',
+          amount: true,
+          suffix: 'FCFA',
+          keyboardType: TextInputType.number,
+          inputFormatters: [PdgDigitsFormatter()],
+        ),
+
+        _section(t, 'Logo et décors'),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            PdgLogo(key: ValueKey(_logoRun), animated: true),
+            const PdgLogo(size: 64),
+          ],
+        ),
+        PdgButton(
+          label: 'Rejouer l’animation',
+          variant: PdgButtonVariant.secondary,
+          onPressed: () => setState(() => _logoRun++),
+        ),
+        SizedBox(
+          height: 160,
+          child: Center(
+            child: PdgBrandArcs(
+              size: 160,
+              innerColor: c.line2,
+              outerColor: c.line,
+            ),
+          ),
+        ),
 
         _section(t, 'Interrupteurs et réglages'),
         Row(

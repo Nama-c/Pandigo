@@ -20,8 +20,22 @@ abstract final class PdgToast {
     String message, {
     PdgToastTone tone = PdgToastTone.ok,
     bool aboveTabBar = true,
+  }) => showOn(
+    Overlay.of(context, rootOverlay: true),
+    message,
+    tone: tone,
+    aboveTabBar: aboveTabBar,
+  );
+
+  /// Comme [show], sur un [overlay] déjà connu : pour un toast affiché après
+  /// une navigation qui a démonté l'écran d'origine (bienvenue après E03).
+  static void showOn(
+    OverlayState overlay,
+    String message, {
+    PdgToastTone tone = PdgToastTone.ok,
+    bool aboveTabBar = true,
   }) {
-    final overlay = Overlay.of(context, rootOverlay: true);
+    if (!overlay.mounted) return;
     _current?.remove();
     late final OverlayEntry entry;
     entry = OverlayEntry(
