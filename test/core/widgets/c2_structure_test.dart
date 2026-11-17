@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandigo/core/theme/pandigo_theme.dart';
@@ -147,6 +148,40 @@ void main() {
         expect(tester.getBottomLeft(bar).dy, screen.height - 26);
         expect(tester.getTopLeft(bar).dx, 16);
       });
+
+      testWidgets(
+        'barre d\'onglets sur iOS : plus basse et plus grande (D-29)',
+        (tester) async {
+          debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+          tester.view.padding = const FakeViewPadding(bottom: 34 * 3);
+          addTearDown(tester.view.reset);
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: theme,
+              home: PdgScaffold(
+                withTabBar: true,
+                overlay: PdgTabBar(
+                  semanticLabel: 'Navigation principale',
+                  addLabel: 'Ajouter une transaction',
+                  currentIndex: 0,
+                  onSelected: (_) {},
+                  onAdd: () {},
+                  tabs: _tabs,
+                ),
+                children: const [SizedBox(height: 10)],
+              ),
+            ),
+          );
+          final bar = find.byType(PdgTabBar);
+          final screen =
+              tester.view.physicalSize / tester.view.devicePixelRatio;
+          expect(tester.getSize(bar).height, 72);
+          // Zone sûre de l'iPhone 11 (34) + 10.
+          expect(tester.getBottomLeft(bar).dy, screen.height - 44);
+          expect(tester.getTopLeft(bar).dx, 12);
+          debugDefaultTargetPlatformOverride = null;
+        },
+      );
 
       testWidgets('progression à étapes : couleurs et valeur', (tester) async {
         await pumpPdg(
