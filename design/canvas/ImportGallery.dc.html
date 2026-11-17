@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pandigo — Import de fichiers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 4786px; height: 1000px; box-sizing: border-box; padding: 48px; background: #101016; font-family: Inter, system-ui, sans-serif; color: #F3F3F7; display: flex; gap: 40px">
+  <sc-for list="{{screens}}" as="sc" hint-placeholder-count="11">
+    <div style="display: flex; flex-direction: column; gap: 16px; flex: none">
+      <div style="display: flex; flex-direction: column; gap: 4px; height: 44px">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">{{sc.title}}</span>
+        <span style="font-size: 13px; color: #A3A3B3">{{sc.note}}</span>
+      </div>
+      <div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; border: 1px solid #2A2A36">
+        <dc-import name="Prototype" start="{{sc.start}}" platform="{{sc.platform}}" theme="{{sc.theme}}" hint-size="390px,844px"></dc-import>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4786,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      screens: [
+        { title: "Importer", note: "Formats acceptés", start: "import", platform: "Android", theme: "Sombre" },
+        { title: "Choisir un fichier", note: "Sélecteur du système", start: "import-fichiers", platform: "Android", theme: "Sombre" },
+        { title: "Lecture", note: "Analyse du fichier", start: "import-lecture", platform: "Android", theme: "Sombre" },
+        { title: "Colonnes · CSV", note: "Correspondance automatique", start: "import-colonnes", platform: "Android", theme: "Sombre" },
+        { title: "Colonnes · Excel", note: "Catégorie fournie par le fichier", start: "import-excel", platform: "Android", theme: "Sombre" },
+        { title: "Vérification", note: "À classer, doublon, erreur", start: "import-verification", platform: "Android", theme: "Sombre" },
+        { title: "Vérification · PDF", note: "Extraction à vérifier", start: "import-pdf", platform: "Android", theme: "Sombre" },
+        { title: "Import terminé", note: "Annulable", start: "import-termine", platform: "Android", theme: "Sombre" },
+        { title: "Erreur · PDF scanné", note: "Texte illisible", start: "import-erreur", platform: "Android", theme: "Sombre" },
+        { title: "Erreur · format", note: "Photo non prise en charge", start: "import-format", platform: "Android", theme: "Sombre" },
+        { title: "Vérification (clair)", note: "Mode clair", start: "import-verification", platform: "Android", theme: "Clair" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
