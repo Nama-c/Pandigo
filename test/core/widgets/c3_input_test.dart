@@ -228,4 +228,18 @@ void main() {
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     handle.dispose();
   });
+
+  testWidgets('pavé du montant en EUR : « , » à la place de « 000 » (D-26)', (
+    tester,
+  ) async {
+    final keys = <String>[];
+    await pumpPdg(
+      tester,
+      PdgAmountKeypad(decimal: true, onDigits: keys.add, onBackspace: () {}),
+    );
+    expect(find.text('000'), findsNothing);
+    await tester.tap(find.text(','));
+    expect(keys, [',']);
+    expect(find.bySemanticsLabel('Virgule'), findsOneWidget);
+  });
 }

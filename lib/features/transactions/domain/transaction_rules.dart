@@ -9,8 +9,8 @@ const amountMaxMajor = 999999999;
 
 /// Vérifie un montant saisi : strictement positif, au plus 9 chiffres.
 ///
-/// Proposition : les 9 chiffres comptent les unités principales (francs,
-/// euros), centimes non compris ; la saisie des centimes reste ouverte (N-02).
+/// Les 9 chiffres comptent les unités principales (francs, euros), centimes
+/// non compris ; les centimes se saisissent après la virgule (D-26).
 TransactionFailure? checkAmount(Money amount) {
   if (!amount.isPositive) return const TransactionAmountNotPositive();
   if (amount.minor ~/ amount.currency.minorPerMajor > amountMaxMajor) {

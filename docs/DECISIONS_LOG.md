@@ -33,8 +33,13 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-19 | 17/11/2026 | Thème par défaut | Avant tout choix de l'utilisateur (premier lancement, configuration passée), le thème est **sombre**, comme le prototype et l'écran de lancement natif (D-11). | Q-17 et I-18 tranchées |
 | D-20 | 17/11/2026 | Découpage de l'étape 4 | Deux branches successives, validées sur appareil : `feature/app-shell` (routeur, coquille à onglets, FAB, hôte des feuilles et du toast, thème lu dans les réglages), puis `feature/onboarding` (E01, E02, E03 : parcours A). | `IMPLEMENTATION_PLAN.md`, étape 4 |
 | D-21 | 17/11/2026 | Onglets avant leurs étapes | Jusqu'à leur étape (5, 7, 8, 9), les onglets Accueil, Historique, Budgets et Statistiques n'affichent que leur grand titre ; le FAB est visible et n'ouvre rien avant l'étape 5. | `feature/app-shell` |
+| D-22 | 17/11/2026 | Date d'une transaction (E09) | Aux puces « Auj. » et « Hier » s'ajoute une puce « Autre date » qui ouvre une feuille calendrier dans le style Pandigo (mois, flèches, jours) ; toute date passée ou future peut être choisie (v1.1). Design proposé, à valider sur appareil. | N-05 et N-13 en partie ; `feature/transactions` |
+| D-23 | 17/11/2026 | Suppression d'une transaction (E07) | Bouton « Supprimer » sous « Modifier » dans E07, feuille de confirmation indiquant que la transaction reste restaurable pendant 30 jours, puis retour à l'historique et toast « Transaction supprimée ». Design proposé. | Q-01 (v1.1), N-13 en partie |
+| D-24 | 17/11/2026 | Corbeille et opérations planifiées | Écrans reportés après l'étape 5 ; les transactions datées dans le futur restent hors de l'historique, du solde, des budgets et des statistiques jusqu'à leur jour (ADR-0008). | N-05 et N-07 restent ouvertes pour leurs écrans |
+| D-25 | 17/11/2026 | Tuile « Dicter » avant la saisie vocale | La feuille E08 garde ses deux tuiles ; « Dicter » est désactivée (opacité des éléments désactivés, annoncée comme indisponible) jusqu'à l'étape de la saisie vocale. | `feature/transactions` |
+| D-26 | 17/11/2026 | Centimes en EUR et en USD | En EUR et en USD, la touche « 000 » du pavé devient « , » (2 chiffres après la virgule au plus) ; en XOF et en XAF, le pavé reste celui du design. | N-02 tranchée |
 
-Hypothèses annoncées le 16/11/2026 et non contestées, appliquées comme propositions (pas comme décisions) : un solde initial par devise, sans date d'effet (recommandation de N-08) ; montants en EUR et en USD affichés avec 2 décimales, la règle de saisie des centimes restant à trancher à l'étape 5 (N-02).
+Hypothèses annoncées le 16/11/2026 et non contestées, appliquées comme propositions (pas comme décisions) : un solde initial par devise, sans date d'effet (recommandation de N-08) ; montants en EUR et en USD affichés avec 2 décimales (saisie des centimes : D-26).
 
 ## 2. Décisions issues du document « Décisions produit » v1.2, dont le texte manque
 

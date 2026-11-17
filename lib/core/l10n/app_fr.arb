@@ -518,5 +518,395 @@
         "type": "String"
       }
     }
+  },
+  "keyDecimal": "Virgule",
+  "@keyDecimal": {
+    "description": "Libellé d'accessibilité de la touche « , » du pavé en EUR et en USD (D-26)."
+  },
+  "entryTitle": "Nouvelle transaction",
+  "@entryTitle": {
+    "description": "E08 : titre de la feuille."
+  },
+  "entryVoice": "Dicter",
+  "@entryVoice": {
+    "description": "E08 : tuile de la saisie vocale."
+  },
+  "entryVoiceHint": "Parlez naturellement",
+  "@entryVoiceHint": {
+    "description": "E08 : sous-titre de la tuile vocale."
+  },
+  "entryVoiceUnavailable": "Bientôt disponible",
+  "@entryVoiceUnavailable": {
+    "description": "E08 : annonce de la tuile vocale désactivée avant l'étape de la voix (D-25, proposition)."
+  },
+  "entryManual": "Saisir",
+  "@entryManual": {
+    "description": "E08 : tuile de la saisie manuelle."
+  },
+  "entryManualHint": "Montant et catégorie",
+  "@entryManualHint": {
+    "description": "E08 : sous-titre de la tuile manuelle."
+  },
+  "entryCancel": "Annuler",
+  "@entryCancel": {
+    "description": "E08 : lien qui ferme la feuille."
+  },
+  "formClose": "Fermer",
+  "@formClose": {
+    "description": "E09 : libellé d'accessibilité du bouton X."
+  },
+  "formTypeGroup": "Type de transaction",
+  "@formTypeGroup": {
+    "description": "E09 : libellé d'accessibilité du sélecteur Dépense / Revenu."
+  },
+  "typeExpense": "Dépense",
+  "@typeExpense": {
+    "description": "Type de transaction : dépense."
+  },
+  "typeIncome": "Revenu",
+  "@typeIncome": {
+    "description": "Type de transaction : revenu."
+  },
+  "formToVoice": "Passer à la saisie vocale",
+  "@formToVoice": {
+    "description": "E09 : libellé d'accessibilité du bouton micro."
+  },
+  "formAmount": "Montant",
+  "@formAmount": {
+    "description": "E09 : libellé d'accessibilité du montant affiché."
+  },
+  "formAmountMissing": "Saisissez un montant supérieur à 0",
+  "@formAmountMissing": {
+    "description": "E09 : erreur du montant nul."
+  },
+  "formEditing": "Modification de « {title} »",
+  "@formEditing": {
+    "description": "E09 : indice du montant en modification.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "formCategories": "Catégorie",
+  "@formCategories": {
+    "description": "E09 : libellé d'accessibilité de la rangée des catégories."
+  },
+  "formAllCategories": "Toutes",
+  "@formAllCategories": {
+    "description": "E09 : tuile qui ouvre le sélecteur de catégorie (E11)."
+  },
+  "formDescription": "Description",
+  "@formDescription": {
+    "description": "E09 : libellé d'accessibilité du champ de description."
+  },
+  "formDescriptionHint": "Description (facultatif)",
+  "@formDescriptionHint": {
+    "description": "E09 : indication du champ de description."
+  },
+  "formToday": "Auj.",
+  "@formToday": {
+    "description": "E09 : puce de date du jour."
+  },
+  "formYesterday": "Hier",
+  "@formYesterday": {
+    "description": "E09 : puce de date de la veille."
+  },
+  "formOtherDate": "Autre date",
+  "@formOtherDate": {
+    "description": "E09 : puce qui ouvre le calendrier (D-22)."
+  },
+  "formDateGroup": "Date",
+  "@formDateGroup": {
+    "description": "E09 : libellé d'accessibilité des puces de date."
+  },
+  "formSaveExpense": "Enregistrer la dépense",
+  "@formSaveExpense": {
+    "description": "E09 : bouton en création d'une dépense."
+  },
+  "formSaveIncome": "Enregistrer le revenu",
+  "@formSaveIncome": {
+    "description": "E09 : bouton en création d'un revenu."
+  },
+  "formSaveChanges": "Enregistrer les modifications",
+  "@formSaveChanges": {
+    "description": "E09 : bouton en modification."
+  },
+  "formSaveFailed": "Enregistrement impossible. Réessayez dans un instant.",
+  "@formSaveFailed": {
+    "description": "E09 : erreur inattendue à l'enregistrement (proposition)."
+  },
+  "toastExpenseSaved": "Dépense enregistrée",
+  "@toastExpenseSaved": {
+    "description": "Toast après l'enregistrement d'une dépense (§3.2)."
+  },
+  "toastIncomeSaved": "Revenu enregistré",
+  "@toastIncomeSaved": {
+    "description": "Toast après l'enregistrement d'un revenu (§3.2)."
+  },
+  "toastTransactionUpdated": "Transaction modifiée",
+  "@toastTransactionUpdated": {
+    "description": "Toast après une modification (§3.3)."
+  },
+  "toastExpensePlanned": "Dépense planifiée au {date}",
+  "@toastExpensePlanned": {
+    "description": "Toast après l'enregistrement d'une dépense datée dans le futur (D-22, proposition) : « Dépense planifiée au 20 nov. ».",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toastIncomePlanned": "Revenu planifié au {date}",
+  "@toastIncomePlanned": {
+    "description": "Toast après l'enregistrement d'un revenu daté dans le futur (D-22, proposition).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerTitle": "Choisir une catégorie",
+  "@pickerTitle": {
+    "description": "E11 : titre."
+  },
+  "pickerKindExpense": "Dépenses",
+  "@pickerKindExpense": {
+    "description": "E11 : badge du type."
+  },
+  "pickerKindIncome": "Revenus",
+  "@pickerKindIncome": {
+    "description": "E11 : badge du type."
+  },
+  "pickerSearch": "Rechercher une catégorie",
+  "@pickerSearch": {
+    "description": "E11 : champ de recherche."
+  },
+  "pickerNew": "Nouvelle",
+  "@pickerNew": {
+    "description": "E11 : tuile de création (E17, étape 6)."
+  },
+  "pickerCreate": "Créer « {name} »",
+  "@pickerCreate": {
+    "description": "E11 : tuile de création avec le texte cherché.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerEmpty": "Aucune catégorie ne correspond. Vous pouvez la créer.",
+  "@pickerEmpty": {
+    "description": "E11 : aucun résultat."
+  },
+  "calendarTitle": "Choisir une date",
+  "@calendarTitle": {
+    "description": "Feuille calendrier (D-22, proposition) : titre."
+  },
+  "calendarPrevious": "Mois précédent",
+  "@calendarPrevious": {
+    "description": "Calendrier : libellé d'accessibilité."
+  },
+  "calendarNext": "Mois suivant",
+  "@calendarNext": {
+    "description": "Calendrier : libellé d'accessibilité."
+  },
+  "calendarTodayMark": "{date}, aujourd’hui",
+  "@calendarTodayMark": {
+    "description": "Calendrier : annonce du jour courant.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "historyExport": "Exporter en CSV",
+  "@historyExport": {
+    "description": "E06 : libellé d'accessibilité du bouton d'export (désactivé jusqu'à l'étape de l'export, proposition)."
+  },
+  "historySearch": "Rechercher",
+  "@historySearch": {
+    "description": "E06 : libellé d'accessibilité de la recherche."
+  },
+  "historySearchHint": "Rechercher (ex. taxi, loisirs)",
+  "@historySearchHint": {
+    "description": "E06 : indication de la recherche."
+  },
+  "historyFilterGroup": "Filtre",
+  "@historyFilterGroup": {
+    "description": "E06 : libellé d'accessibilité des puces de filtre."
+  },
+  "historyFilterAll": "Tout",
+  "@historyFilterAll": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyFilterExpense": "Dépenses",
+  "@historyFilterExpense": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyFilterIncome": "Revenus",
+  "@historyFilterIncome": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyCount": "{count, plural, =1{1 opération} other{{count} opérations}}",
+  "@historyCount": {
+    "description": "E06 : nombre d'opérations affichées (proposition : sans le mois, l'historique couvre toutes les dates, Q-12).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyEmptyTitle": "Votre historique est vide",
+  "@historyEmptyTitle": {
+    "description": "E06 : état vide."
+  },
+  "historyEmptyBody": "Chaque dépense et chaque revenu que vous ajoutez est conservé ici, sans limite de durée.",
+  "@historyEmptyBody": {
+    "description": "E06 : état vide."
+  },
+  "historyEmptyAction": "Ajouter une transaction",
+  "@historyEmptyAction": {
+    "description": "E06 : bouton de l'état vide."
+  },
+  "historyNoResultTitle": "Aucune transaction trouvée",
+  "@historyNoResultTitle": {
+    "description": "E06 : aucun résultat."
+  },
+  "historyNoResultBody": "Essayez un autre mot-clé ou retirez le filtre.",
+  "@historyNoResultBody": {
+    "description": "E06 : aucun résultat."
+  },
+  "historyReset": "Réinitialiser",
+  "@historyReset": {
+    "description": "E06 : vide la recherche et remet le filtre « Tout »."
+  },
+  "categoryArchivedSuffix": "{name} (archivée)",
+  "@categoryArchivedSuffix": {
+    "description": "Nom d'une catégorie archivée (E06, E07).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rowSubtitle": "{category} · {time}",
+  "@rowSubtitle": {
+    "description": "E06 : sous-titre d'une ligne : « Transport · 08:20 ».",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBack": "Retour",
+  "@detailBack": {
+    "description": "E07 : libellé d'accessibilité du bouton retour."
+  },
+  "detailTitle": "Détail",
+  "@detailTitle": {
+    "description": "E07 : titre."
+  },
+  "detailType": "Type",
+  "@detailType": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCategory": "Catégorie",
+  "@detailCategory": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailDate": "Date",
+  "@detailDate": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCurrency": "Devise",
+  "@detailCurrency": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCurrencyValue": "{suffix} ({code})",
+  "@detailCurrencyValue": {
+    "description": "E07 : devise : « FCFA (XOF) ».",
+    "placeholders": {
+      "suffix": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBudget": "Budget {category}",
+  "@detailBudget": {
+    "description": "E07 : carte budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBudgetShare": "Cette dépense compte pour {percent} % du budget mensuel ({limit}).",
+  "@detailBudgetShare": {
+    "description": "E07 : part de la dépense dans le budget mensuel : « 4,5 % … (60 000 FCFA) ».",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "detailEdit": "Modifier",
+  "@detailEdit": {
+    "description": "E07 : bouton."
+  },
+  "detailDelete": "Supprimer",
+  "@detailDelete": {
+    "description": "E07 : bouton de suppression (D-23, proposition)."
+  },
+  "deleteTitle": "Supprimer cette transaction ?",
+  "@deleteTitle": {
+    "description": "Confirmation de suppression (D-23, proposition)."
+  },
+  "deleteBody": "Elle disparaît de l’historique, du solde et des budgets. Elle reste restaurable pendant 30 jours, puis elle est effacée définitivement.",
+  "@deleteBody": {
+    "description": "Confirmation de suppression (D-23, proposition)."
+  },
+  "deleteConfirm": "Supprimer",
+  "@deleteConfirm": {
+    "description": "Confirmation de suppression : bouton."
+  },
+  "deleteCancel": "Annuler",
+  "@deleteCancel": {
+    "description": "Confirmation de suppression : lien."
+  },
+  "toastTransactionDeleted": "Transaction supprimée",
+  "@toastTransactionDeleted": {
+    "description": "Toast après une suppression (D-23)."
+  },
+  "toastDeleteFailed": "Suppression impossible. Réessayez dans un instant.",
+  "@toastDeleteFailed": {
+    "description": "Toast d'échec d'une suppression (proposition)."
+  },
+  "amountSpokenExpense": "moins {amount}",
+  "@amountSpokenExpense": {
+    "description": "Montant lu par les lecteurs d'écran pour une dépense.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountSpokenIncome": "plus {amount}",
+  "@amountSpokenIncome": {
+    "description": "Montant lu par les lecteurs d'écran pour un revenu.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

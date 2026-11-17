@@ -10,6 +10,8 @@ import 'pdg_pressable.dart';
 /// Grotesk 24/500 (« 000 » en 20) ; touche d'effacement avec l'icône de 24
 /// en `text2`.
 ///
+/// Avec [decimal] (EUR, USD), la touche « 000 » devient « , » en 24 (D-26).
+///
 /// Le pavé ne fait qu'émettre les touches : la règle de saisie (9 chiffres au
 /// plus, pas de zéro en tête) appartient à l'écran de saisie.
 class PdgAmountKeypad extends StatelessWidget {
@@ -17,11 +19,13 @@ class PdgAmountKeypad extends StatelessWidget {
     super.key,
     required this.onDigits,
     required this.onBackspace,
+    this.decimal = false,
   });
 
-  /// « 0 » à « 9 », ou « 000 ».
+  /// « 0 » à « 9 », « 000 », ou « , » avec [decimal].
   final ValueChanged<String> onDigits;
   final VoidCallback onBackspace;
+  final bool decimal;
 
   static const _keys = [
     '1',
@@ -42,12 +46,14 @@ class PdgAmountKeypad extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.pdg;
     final t = context.pdgText;
-    final erase = AppLocalizations.of(context).keyErase;
+    final l10n = AppLocalizations.of(context);
     Widget key(String k) {
       final isBack = k.isEmpty;
       return PdgPressable(
         onPressed: isBack ? onBackspace : () => onDigits(k),
-        semanticLabel: isBack ? erase : k,
+        semanticLabel: isBack
+            ? l10n.keyErase
+            : (k == ',' ? l10n.keyDecimal : k),
         child: Container(
           height: PdgSize.keypadKey,
           alignment: Alignment.center,
@@ -77,7 +83,13 @@ class PdgAmountKeypad extends StatelessWidget {
             children: [
               for (var col = 0; col < 3; col++) ...[
                 if (col > 0) const SizedBox(width: 8),
-                Expanded(child: key(_keys[row * 3 + col])),
+                Expanded(
+                  child: key(
+                    decimal && row == 3 && col == 0
+                        ? ','
+                        : _keys[row * 3 + col],
+                  ),
+                ),
               ],
             ],
           ),

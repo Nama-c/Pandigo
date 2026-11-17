@@ -93,4 +93,10 @@ void main() {
       expect(labels.periodShort(may), 'Mai 2027');
     });
   });
+
+  test('calendrier : titre du mois, initiales, date lue (D-22)', () {
+    expect(labels.monthTitle(CivilDate(2026, 11, 1)), 'Novembre 2026');
+    expect(labels.weekdayInitials, ['L', 'M', 'M', 'J', 'V', 'S', 'D']);
+    expect(labels.spoken(today), 'samedi 14 novembre 2026');
+  });
 }

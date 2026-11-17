@@ -15,7 +15,9 @@ final class DateLabels {
       _dayMonth = DateFormat('d MMM', locale),
       _dayMonthYear = DateFormat('d MMM y', locale),
       _monthYear = DateFormat('MMMM y', locale),
-      _shortMonthYear = DateFormat('MMM y', locale);
+      _shortMonthYear = DateFormat('MMM y', locale),
+      _weekdayInitial = DateFormat('EEEEE', locale),
+      _spoken = DateFormat('EEEE d MMMM y', locale);
 
   final AppLocalizations _l10n;
   final DateFormat _weekdayDayMonth;
@@ -24,6 +26,8 @@ final class DateLabels {
   final DateFormat _dayMonthYear;
   final DateFormat _monthYear;
   final DateFormat _shortMonthYear;
+  final DateFormat _weekdayInitial;
+  final DateFormat _spoken;
 
   /// En-tête de jour de l'historique : « Aujourd’hui · sam. 14 nov. »,
   /// « Hier · ven. 13 nov. », « Jeu. 12 nov. ».
@@ -77,6 +81,21 @@ final class DateLabels {
       _dayMonth.format(period.end.toLocalDateTime()),
     ),
   };
+
+  /// Titre du calendrier (D-22) : « Novembre 2026 ».
+  String monthTitle(CivilDate month) =>
+      _capitalize(_monthYear.format(month.toLocalDateTime()));
+
+  /// Initiales des jours, du lundi au dimanche : « L », « M », « M »…
+  List<String> get weekdayInitials => [
+    // Le 16 novembre 2026 est un lundi.
+    for (var i = 0; i < 7; i++)
+      _weekdayInitial.format(DateTime(2026, 11, 16 + i)).toUpperCase(),
+  ];
+
+  /// Date en toutes lettres, pour les lecteurs d'écran :
+  /// « samedi 14 novembre 2026 ».
+  String spoken(CivilDate date) => _spoken.format(date.toLocalDateTime());
 
   /// Début d'une semaine : le jour seul si elle tient dans un mois (« 9 »),
   /// sinon jour et mois (« 30 nov. », proposition : le prototype ne montre

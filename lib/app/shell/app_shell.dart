@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/pandigo_theme.dart';
 import '../../core/widgets/pdg_widgets.dart';
+import '../router/transaction_flows.dart';
 
 /// Coquille des quatre onglets (E05, E06, E12, E14) avec la barre d'onglets
 /// flottante (C01), toujours au-dessus de l'onglet affiché.
@@ -29,9 +30,7 @@ class AppShell extends StatelessWidget {
               // Toucher l'onglet actif ramène à sa racine.
               initialLocation: index == navigationShell.currentIndex,
             ),
-            // La feuille « Nouvelle transaction » (E08) arrive à l'étape 5
-            // (D-21).
-            onAdd: () {},
+            onAdd: () => addTransaction(context),
             tabs: [
               PdgTab(icon: PdgUiIcon.home, label: l10n.tabHome),
               PdgTab(icon: PdgUiIcon.list, label: l10n.tabHistory),
