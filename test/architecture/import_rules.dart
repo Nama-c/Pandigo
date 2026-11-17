@@ -4,7 +4,8 @@
 library;
 
 /// Paquets autorisés dans le domaine, qui est du Dart pur (ARCHITECTURE.md §2).
-const allowedDomainPackages = {'meta', 'collection', 'clock'};
+/// `riverpod` (Dart pur) pour déclarer les fournisseurs des interfaces (ADR-0019).
+const allowedDomainPackages = {'meta', 'collection', 'clock', 'riverpod'};
 
 /// Modules de `core/` sans Flutter ni persistance, importables par le domaine.
 const pureCoreModules = {'money', 'time', 'error'};

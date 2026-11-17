@@ -82,6 +82,16 @@ void main() {
       ('app/app.dart', 'dev/catalog_main.dart', false),
       ('dev/catalog_main.dart', 'core/widgets/pdg_widgets.dart', true),
       ('core/money/money.dart', 'package:flutter/foundation.dart', false),
+      (
+        'features/budgets/domain/budget_providers.dart',
+        'package:riverpod/riverpod.dart',
+        true,
+      ),
+      (
+        'features/budgets/domain/budget_providers.dart',
+        'package:flutter_riverpod/flutter_riverpod.dart',
+        false,
+      ),
       ('core/time/period.dart', 'dart:ui', false),
       ('core/error/result.dart', 'package:meta/meta.dart', true),
       ('core/money/money.dart', 'core/time/civil_date.dart', true),

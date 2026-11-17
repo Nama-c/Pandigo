@@ -29,6 +29,7 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-15 | 16/11/2026 | Devises de la V1 | XOF et XAF (0 décimale), EUR et USD (2 décimales). | N-03 tranchée pour la liste ; le devenir des budgets après un changement de devise reste ouvert |
 | D-16 | 16/11/2026 | Suppression d'un budget | Un budget supprimé va dans une corbeille pendant 30 jours, puis il est purgé, comme les transactions (D-02). | N-07 tranchée pour les budgets ; l'écran de corbeille reste ouvert |
 | D-17 | 16/11/2026 | Journal des révisions de budget | La table `budget_revisions` est conservée dans le schéma version 1. | N-06 : la recommandation devient une décision ; les règles de rétroactivité et de reprise restent ouvertes |
+| D-18 | 17/11/2026 | Fournisseurs Riverpod | Les fournisseurs des repositories sont déclarés dans le domaine de chaque fonctionnalité et branchés sur leurs implémentations au démarrage de l'application. | ADR-0019 |
 
 Hypothèses annoncées le 16/11/2026 et non contestées, appliquées comme propositions (pas comme décisions) : un solde initial par devise, sans date d'effet (recommandation de N-08) ; montants en EUR et en USD affichés avec 2 décimales, la règle de saisie des centimes restant à trancher à l'étape 5 (N-02).
 
