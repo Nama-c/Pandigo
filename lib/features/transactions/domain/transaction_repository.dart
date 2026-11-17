@@ -66,6 +66,15 @@ abstract interface class TransactionRepository {
   /// Sort une transaction de la corbeille.
   Future<Result<Transaction, TransactionFailure>> restore(String id);
 
+  /// Sort toutes les transactions de la corbeille (« Tout restaurer »,
+  /// D-27) ; renvoie leur nombre.
+  Future<int> restoreAll();
+
+  /// Vide la corbeille : efface définitivement, avant les 30 jours, les
+  /// transactions qui s'y trouvent (« Vider », après confirmation, D-27) ;
+  /// renvoie leur nombre. Les transactions actives ne sont jamais touchées.
+  Future<int> emptyTrash();
+
   /// Une transaction active, ou `null`.
   Stream<Transaction?> watchById(String id);
 

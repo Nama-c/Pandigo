@@ -35,13 +35,13 @@ void main() {
     expect(onDisk, files.keys.toSet(), reason: hint);
   });
 
-  test('23 icônes de catégorie et 33 icônes d\'interface', () {
+  test('23 icônes de catégorie et 35 icônes d\'interface', () {
     final files = extractIcons(
       catIconHtml: File(catIconSource).readAsStringSync(),
       prototypeHtml: File(prototypeSource).readAsStringSync(),
     );
     expect(files.keys.where((k) => k.startsWith(categoryDir)), hasLength(23));
-    expect(files.keys.where((k) => k.startsWith(uiDir)), hasLength(33));
+    expect(files.keys.where((k) => k.startsWith(uiDir)), hasLength(35));
   });
 
   test('un dessin inconnu du prototype fait échouer l\'extraction', () {

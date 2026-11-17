@@ -14,6 +14,7 @@ import '../domain/transaction_providers.dart';
 import 'category_display.dart';
 import 'history_view.dart';
 import 'transaction_labels.dart';
+import 'trash_sheets.dart';
 
 /// Historique actif des transactions réalisées : toutes les dates, par jour
 /// puis heure décroissants (ADR-0008 : les opérations planifiées n'y sont pas).
@@ -30,11 +31,15 @@ class TransactionsPage extends ConsumerStatefulWidget {
   const TransactionsPage({
     required this.onOpen,
     required this.onAdd,
+    required this.onOpenTrash,
     super.key,
   });
 
   final ValueChanged<String> onOpen;
   final VoidCallback onAdd;
+
+  /// Ouvre la corbeille (D-27).
+  final VoidCallback onOpenTrash;
 
   @override
   ConsumerState<TransactionsPage> createState() => _TransactionsPageState();
@@ -76,12 +81,22 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     final header = <Widget>[
       PdgLargeTitle(
         title: l10n.transactionsTitle,
-        // Export CSV : étape ultérieure (proposition, comme D-25).
-        trailing: PdgIconButton(
-          icon: PdgUiIcon.download,
-          semanticLabel: l10n.historyExport,
-          iconColor: c.text2,
-          onPressed: null,
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _TrashButton(
+              count: ref.watch(trashProvider).value?.length ?? 0,
+              onPressed: widget.onOpenTrash,
+            ),
+            const SizedBox(width: 8),
+            // Export CSV : étape ultérieure (proposition, comme D-25).
+            PdgIconButton(
+              icon: PdgUiIcon.download,
+              semanticLabel: l10n.historyExport,
+              iconColor: c.text2,
+              onPressed: null,
+            ),
+          ],
         ),
       ),
       PdgSearchField(
@@ -332,6 +347,63 @@ class _NoResult extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Bouton de la corbeille (D-27) : bouton icône avec, s'il y a des
+/// transactions supprimées, une pastille de compte `primary` de 18 (texte
+/// blanc 11/600) décalée de 4 dp en haut à droite.
+class _TrashButton extends StatelessWidget {
+  const _TrashButton({required this.count, required this.onPressed});
+
+  final int count;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pdg;
+    final t = context.pdgText;
+    final l10n = AppLocalizations.of(context);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        PdgIconButton(
+          icon: PdgUiIcon.trash,
+          semanticLabel: count > 0
+              ? l10n.trashOpenCount(count)
+              : l10n.trashOpen,
+          iconColor: c.text2,
+          onPressed: onPressed,
+        ),
+        if (count > 0)
+          Positioned(
+            top: -4,
+            right: -4,
+            child: IgnorePointer(
+              child: ExcludeSemantics(
+                child: Container(
+                  constraints: const BoxConstraints(minWidth: 18),
+                  height: 18,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: c.primary,
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Text(
+                    '$count',
+                    style: t.text(
+                      PdgTextSize.s11,
+                      weight: 600,
+                      color: c.onPrimary,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

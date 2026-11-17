@@ -273,33 +273,123 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('suppression : confirmation, retour à l\'historique (D-23)', (
+  Future<TransactionRow> row(WidgetTester tester, String description) async =>
+      (await tester.runAsync(
+        () => (db.select(
+          db.transactions,
+        )..where((t) => t.description.equals(description))).getSingle(),
+      ))!;
+
+  /// Met « Taxi » à la corbeille depuis son détail.
+  Future<void> trashTaxi(WidgetTester tester) async {
+    await tap(tester, find.text('Taxi'));
+    await tap(tester, find.text('Supprimer'));
+    await tap(tester, find.text('Mettre à la corbeille'));
+    // Le toast « Annuler » reste 5 s au-dessus du bas de l'écran.
+    await tester.pump(const Duration(seconds: 6));
+  }
+
+  testWidgets('suppression : confirmation du design, toast « Annuler »', (
     tester,
   ) async {
     await launch(tester);
     await tap(tester, find.text('Taxi'));
     await tap(tester, find.text('Supprimer'));
-    expect(find.text('Supprimer cette transaction ?'), findsOneWidget);
+    expect(find.text('Supprimer « Taxi » ?'), findsOneWidget);
+    expect(find.text('Transport · Sam. 14 nov. · 08:20'), findsOneWidget);
+    expect(find.textContaining('pendant 30 jours'), findsOneWidget);
 
     // « Annuler » : rien ne change.
     await tap(tester, find.text('Annuler'));
-    expect(find.text('Supprimer cette transaction ?'), findsNothing);
+    expect(find.text('Supprimer « Taxi » ?'), findsNothing);
     expect(find.byType(TransactionDetailPage), findsOneWidget);
 
     await tap(tester, find.text('Supprimer'));
-    await tap(tester, find.text('Supprimer').last);
+    await tap(tester, find.text('Mettre à la corbeille'));
     expect(find.byType(TransactionDetailPage), findsNothing);
-    expect(find.text('Transaction supprimée'), findsOneWidget);
+    expect(find.text('Transaction placée dans la corbeille'), findsOneWidget);
     expect(find.text('Taxi'), findsNothing);
     expect(find.text('2 opérations'), findsOneWidget);
+    // Suppression logique, compteur de la corbeille.
+    expect((await row(tester, 'Taxi')).deletedAt, isNotNull);
+    expect(find.bySemanticsLabel('Corbeille, 1 transaction'), findsOneWidget);
 
-    // Suppression logique : restaurable 30 jours.
-    final row = await tester.runAsync(
-      () => (db.select(
-        db.transactions,
-      )..where((t) => t.description.equals('Taxi'))).getSingle(),
+    // « Annuler » du toast : la transaction revient.
+    await tap(tester, find.text('Annuler'));
+    expect(find.text('Suppression annulée'), findsOneWidget);
+    expect(find.text('Taxi'), findsOneWidget);
+    expect((await row(tester, 'Taxi')).deletedAt, isNull);
+    await close(tester);
+  });
+
+  testWidgets('corbeille : délai, restaurer une ligne (D-27, D-28)', (
+    tester,
+  ) async {
+    await launch(tester);
+    await trashTaxi(tester);
+    await tester.pump(const Duration(seconds: 6)); // Fin du toast.
+    await tap(tester, find.bySemanticsLabel('Corbeille, 1 transaction'));
+    expect(find.text('Corbeille'), findsWidgets);
+    expect(find.text('1 TRANSACTION SUPPRIMÉE'), findsOneWidget);
+    expect(find.text('Total −3 500 FCFA'), findsOneWidget);
+    expect(find.text('Dépense · Transport · sam. 14 nov.'), findsOneWidget);
+    expect(
+      find.text('Supprimée aujourd’hui à 12:40 · effacée dans 30 jours'),
+      findsOneWidget,
     );
-    expect(row!.deletedAt, isNotNull);
+
+    expect(find.bySemanticsLabel('Restaurer Taxi'), findsOneWidget);
+    await tap(tester, find.text('Restaurer'));
+    expect(find.text('« Taxi » restaurée · 14 nov.'), findsOneWidget);
+    expect(find.text('La corbeille est vide'), findsOneWidget);
+    expect(find.text('Vider'), findsNothing);
+    expect((await row(tester, 'Taxi')).deletedAt, isNull);
+    await close(tester);
+  });
+
+  testWidgets('corbeille : « Tout restaurer », puis « Vider »', (tester) async {
+    await launch(tester);
+    await trashTaxi(tester);
+    await tap(tester, find.text('Cinéma'));
+    await tap(tester, find.text('Supprimer'));
+    await tap(tester, find.text('Mettre à la corbeille'));
+    await tester.pump(const Duration(seconds: 6));
+    await tap(tester, find.bySemanticsLabel('Corbeille, 2 transactions'));
+    expect(find.text('2 TRANSACTIONS SUPPRIMÉES'), findsOneWidget);
+
+    await tap(tester, find.text('Tout restaurer'));
+    expect(find.text('2 transactions restaurées'), findsOneWidget);
+    expect(find.text('La corbeille est vide'), findsOneWidget);
+
+    // Retour à l'historique, puis on remet les deux à la corbeille.
+    await tap(
+      tester,
+      find.byWidgetPredicate(
+        (w) => w is PdgIconButton && w.semanticLabel == 'Retour',
+      ),
+    );
+    await trashTaxi(tester);
+    await tap(tester, find.text('Cinéma'));
+    await tap(tester, find.text('Supprimer'));
+    await tap(tester, find.text('Mettre à la corbeille'));
+    await tester.pump(const Duration(seconds: 6));
+    await tap(tester, find.bySemanticsLabel('Corbeille, 2 transactions'));
+
+    await tap(tester, find.text('Vider'));
+    expect(find.text('Vider la corbeille ?'), findsOneWidget);
+    expect(
+      find.textContaining('Les 2 transactions de la corbeille seront'),
+      findsOneWidget,
+    );
+    await tap(tester, find.text('Supprimer définitivement'));
+    expect(
+      find.text('Corbeille vidée · 2 transactions supprimées définitivement'),
+      findsOneWidget,
+    );
+    expect(find.text('La corbeille est vide'), findsOneWidget);
+    final left = await tester.runAsync(() => db.select(db.transactions).get());
+    // Restent le salaire et l'opération planifiée.
+    expect(left!.map((t) => t.description), unorderedEquals([null, 'Marché']));
     await close(tester);
   });
 }

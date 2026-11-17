@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../theme/pandigo_theme.dart';
@@ -14,6 +16,15 @@ enum PdgButtonVariant {
 
   /// `.btn-t` : sans fond, texte `text3` 15/500, hauteur 48.
   text,
+
+  /// `.btn-p` sur fond `statusOver` (« Mettre à la corbeille », « Supprimer
+  /// définitivement »). Le texte prend, entre `onPrimary` et `onSpark`, la
+  /// couleur la plus contrastée : le blanc du prototype n'atteint pas 4,5:1
+  /// sur le corail du thème sombre (proposition).
+  destructive,
+
+  /// `.btn-t` en `statusOverText` (« Supprimer » du détail).
+  destructiveText,
 }
 
 /// Bouton du prototype, pleine largeur.
@@ -66,10 +77,23 @@ class PdgButton extends StatelessWidget {
         null,
         t.text(PdgTextSize.s15, weight: 500, color: c.text3),
       ),
+      PdgButtonVariant.destructive => (
+        c.statusOver,
+        _mostReadable(c.statusOver, [c.onPrimary, c.onSpark]),
+        null,
+        t.button,
+      ),
+      PdgButtonVariant.destructiveText => (
+        null,
+        c.statusOverText,
+        null,
+        t.text(PdgTextSize.s15, weight: 500, color: c.statusOverText),
+      ),
     };
-    final h =
-        height ??
-        (variant == PdgButtonVariant.text ? 48.0 : PdgSize.buttonHeight);
+    final isText =
+        variant == PdgButtonVariant.text ||
+        variant == PdgButtonVariant.destructiveText;
+    final h = height ?? (isText ? 48.0 : PdgSize.buttonHeight);
 
     final Widget content = loading
         ? PdgSpinner(size: 18, color: fg, trackColor: fg.withValues(alpha: 0.3))
@@ -110,4 +134,18 @@ class PdgButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Couleur de [candidates] la plus contrastée sur [background] (WCAG).
+Color _mostReadable(Color background, List<Color> candidates) {
+  double contrast(Color a, Color b) {
+    final la = a.computeLuminance();
+    final lb = b.computeLuminance();
+    return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+  }
+
+  return candidates.reduce(
+    (best, color) =>
+        contrast(background, color) > contrast(background, best) ? color : best,
+  );
 }

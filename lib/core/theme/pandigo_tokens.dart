@@ -68,6 +68,7 @@ abstract final class PdgMotion {
   static const Duration segmented = Duration(milliseconds: 200);
   static const Curve segmentedCurve = Curves.easeInOut;
   static const Duration toastVisible = Duration(milliseconds: 2800);
+  static const Duration toastWithAction = Duration(milliseconds: 5000);
   static const Duration pinShake = Duration(milliseconds: 420);
   static const Duration biometricScanPulse = Duration(milliseconds: 1000);
   static const Duration splashArcDraw = Duration(milliseconds: 1100);

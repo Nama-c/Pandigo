@@ -57,6 +57,8 @@ enum PdgUiIcon {
   smartphoneBlank('smartphone_blank'),
   lockCompact('lock_compact'),
   rotateCcw('rotate_ccw'),
+  trash('trash'),
+  alertTriangle('alert_triangle'),
   stop('stop'),
   alertCircle('alert_circle'),
   lock('lock'),

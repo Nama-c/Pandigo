@@ -204,6 +204,17 @@ class _CatalogPageState extends State<CatalogPage> {
           variant: PdgButtonVariant.text,
           onPressed: () {},
         ),
+        PdgButton(
+          label: 'Mettre à la corbeille',
+          variant: PdgButtonVariant.destructive,
+          onPressed: () {},
+        ),
+        PdgButton(
+          label: 'Supprimer',
+          icon: PdgUiIcon.trash,
+          variant: PdgButtonVariant.destructiveText,
+          onPressed: () {},
+        ),
         PdgButton(label: 'Réessayer', height: 48, onPressed: () {}),
         const PdgButton(label: 'Désactivé', onPressed: null),
         PdgButton(
@@ -468,6 +479,11 @@ class _CatalogPageState extends State<CatalogPage> {
           ],
         ),
         const PdgToastCard(message: 'Toast statique (aperçu)'),
+        PdgToastCard(
+          message: 'Transaction placée dans la corbeille',
+          tone: PdgToastTone.neutral,
+          action: (label: 'Annuler', onPressed: () {}),
+        ),
 
         _section(t, 'Progression à étapes'),
         PdgStepProgress(current: _step, semanticLabel: 'Configuration'),

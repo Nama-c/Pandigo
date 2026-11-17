@@ -417,7 +417,8 @@
       "curve": "easeInOut"
     },
     "toast": {
-      "visibleMs": 2800
+      "visibleMs": 2800,
+      "withActionMs": 5000
     },
     "pinShake": {
       "durationMs": 420

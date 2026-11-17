@@ -101,7 +101,8 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **Contenu** : E08, E09, E11, E06, E07 ; création, modification, recherche, filtres, totaux selon le filtre.
 - **Sortie** : parcours B et D.
 - **État** : fait le 17 novembre 2026, validé sur Galaxy S25 et iPhone 11, en deux lots (saisie, puis consultation). Décisions D-22 à D-26 : feuille calendrier « Autre date », suppression depuis E07 avec confirmation, « Dicter » désactivée, virgule en EUR et en USD. Propositions retenues : toast « Dépense planifiée au … » pour une date future ; résumé de E06 sans le mois (Q-12) et totaux par devise (N-01) ; carte budget de E07 pour une dépense du mois courant ; export, micro et création de catégorie depuis E11 désactivés jusqu'à leur étape. Reportés : aperçu d'impact et statut de budget du toast (étape 7).
-- ⛔ Corbeille et liste des opérations planifiées : non dessinées, reportées (D-24, N-05, N-07). D'ici là, la confirmation annonce une transaction « restaurable pendant 30 jours » qu'aucun écran ne permet encore de restaurer.
+- **Corbeille des transactions** (`feature/trash`, après l'étape 5) : faite le 17 novembre 2026 d'après le design fourni par le Product Owner (D-27), validée sur Galaxy S25 et iPhone 11. Confirmation « Mettre à la corbeille », toast de 5 s avec « Annuler », écran Corbeille depuis l'historique (restaurer, tout restaurer, vider), conservation de 30 jours maintenue et affichée (D-28). L'accès par les Paramètres viendra avec l'écran Paramètres.
+- ⛔ Liste des opérations planifiées et corbeille des budgets : non dessinées (D-24, N-05, N-07).
 
 ### Étape 6 — `feature/categories`
 - **Contenu** : E16, E17, E18 ; archivage, restauration, anti-doublon, création depuis une saisie.

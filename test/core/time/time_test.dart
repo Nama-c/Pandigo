@@ -1,6 +1,7 @@
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandigo/core/time/period.dart';
+import 'package:pandigo/core/time/retention.dart';
 
 void main() {
   // Jour de référence du prototype : samedi 14 novembre 2026.
@@ -181,5 +182,14 @@ void main() {
         isNot(Period.containing(PeriodKind.monthly, CivilDate(2026, 11, 2))),
       );
     });
+  });
+
+  test('corbeille : jours restants avant l\'effacement (D-28)', () {
+    final deleted = DateTime(2026, 11, 14, 9, 41);
+    expect(trashRetention, const Duration(days: 30));
+    expect(trashDaysLeft(deleted, saturday), 30);
+    expect(trashDaysLeft(deleted, CivilDate(2026, 12, 13)), 1);
+    expect(trashDaysLeft(deleted, CivilDate(2026, 12, 14)), 0);
+    expect(trashDaysLeft(deleted, CivilDate(2027, 1, 5)), 0);
   });
 }
