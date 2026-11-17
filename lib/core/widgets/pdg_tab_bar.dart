@@ -1,8 +1,17 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/pandigo_theme.dart';
 import 'pdg_icon.dart';
 import 'pdg_pressable.dart';
+
+/// Hauteur, écart au-dessus de la zone sûre et marges latérales d'une
+/// [PdgTabBar].
+typedef PdgTabBarGeometry = ({
+  double height,
+  double bottomOffset,
+  double sideMargin,
+});
 
 /// Onglet d'une [PdgTabBar].
 class PdgTab {
@@ -17,6 +26,9 @@ class PdgTab {
 /// cinq colonnes : deux onglets, le bouton d'ajout lime de 50 × 50 (rayon 16,
 /// « + » `onSpark` de 2,5), deux onglets. Onglet actif en `accent` 600,
 /// inactif `text4` 500 ; icône de 22, libellé de 10, écart de 4.
+///
+/// Sur iOS seulement (D-29, exception à l'identité unique demandée par le
+/// Product Owner) : bas à 10 dp + zone sûre, hauteur 72, marges de 12.
 ///
 /// À placer dans [PdgScaffold.overlay] avec `withTabBar: true`.
 class PdgTabBar extends StatelessWidget {
@@ -41,24 +53,40 @@ class PdgTabBar extends StatelessWidget {
   /// Nom de la navigation (« Navigation principale »).
   final String semanticLabel;
 
-  static const double height = 66;
-  static const double bottomOffset = 26;
+  /// Géométrie du prototype (Android).
+  static const PdgTabBarGeometry standard = (
+    height: 66,
+    bottomOffset: 26,
+    sideMargin: 16,
+  );
+
+  /// Géométrie iOS : plus basse et plus grande (D-29).
+  static const PdgTabBarGeometry ios = (
+    height: 72,
+    bottomOffset: 10,
+    sideMargin: 12,
+  );
+
+  /// Géométrie de la plateforme de l'appareil.
+  static PdgTabBarGeometry geometryOf(BuildContext context) =>
+      defaultTargetPlatform == TargetPlatform.iOS ? ios : standard;
 
   @override
   Widget build(BuildContext context) {
     final c = context.pdg;
-    final bottom = MediaQuery.paddingOf(context).bottom + bottomOffset;
-    Widget tab(int i) => Expanded(child: _tab(context, i));
+    final g = geometryOf(context);
+    final bottom = MediaQuery.paddingOf(context).bottom + g.bottomOffset;
+    Widget tab(int i) => Expanded(child: _tab(context, i, g.height));
     return Positioned(
-      left: 16,
-      right: 16,
+      left: g.sideMargin,
+      right: g.sideMargin,
       bottom: bottom,
       child: Semantics(
         label: semanticLabel,
         container: true,
         explicitChildNodes: true,
         child: Container(
-          height: height,
+          height: g.height,
           decoration: BoxDecoration(
             color: c.surface,
             borderRadius: BorderRadius.circular(PdgRadius.tabBar),
@@ -101,7 +129,7 @@ class PdgTabBar extends StatelessWidget {
     );
   }
 
-  Widget _tab(BuildContext context, int i) {
+  Widget _tab(BuildContext context, int i, double height) {
     final c = context.pdg;
     final t = context.pdgText;
     final active = i == currentIndex;
