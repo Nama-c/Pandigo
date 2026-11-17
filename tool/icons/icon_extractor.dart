@@ -51,6 +51,10 @@ const uiIconNames = <String, String>{
   '<rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path>':
       'lock_compact',
   '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"></path>': 'rotate_ccw',
+  '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>':
+      'trash',
+  '<path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17v.5"></path>':
+      'alert_triangle',
   '<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"></rect>':
       'stop',
   '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path>':
