@@ -135,6 +135,34 @@ void main() {
     expect(find.text('Bienvenue sur Pandigo'), findsNothing);
   });
 
+  testWidgets('un toucher hors du champ ferme le clavier', (tester) async {
+    // Le pavé numérique d'iOS n'a pas de touche de validation.
+    await pumpPdg(
+      tester,
+      const Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          PdgTextField(
+            semanticLabel: 'Limite',
+            amount: true,
+            keyboardType: TextInputType.number,
+          ),
+          SizedBox(height: 200),
+        ],
+      ),
+    );
+    await tester.tap(find.byType(EditableText));
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pump();
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus,
+      isFalse,
+    );
+    expect(tester.testTextInput.isVisible, isFalse);
+  });
+
   test('l\'entrée du clavier reste numérique', () {
     expect(const PdgDigitsFormatter(), isA<TextInputFormatter>());
   });

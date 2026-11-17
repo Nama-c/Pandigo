@@ -10,6 +10,9 @@ import '../theme/pandigo_theme.dart';
 ///
 /// Le `TextField` Flutter ne sert qu'au moteur d'édition : aucune décoration
 /// Material n'est visible.
+///
+/// Un toucher hors du champ le quitte et ferme le clavier : le pavé numérique
+/// d'iOS n'a pas de touche de validation.
 class PdgTextField extends StatefulWidget {
   const PdgTextField({
     super.key,
@@ -155,6 +158,7 @@ class _PdgTextFieldState extends State<PdgTextField> {
           autofocus: widget.autofocus,
           onChanged: widget.onChanged,
           onSubmitted: widget.onSubmitted,
+          onTapOutside: (_) => _focus.unfocus(),
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
           inputFormatters: [
