@@ -18,6 +18,7 @@ export 'pdg_pin.dart';
 export 'pdg_pressable.dart';
 export 'pdg_radio_list.dart';
 export 'pdg_scaffold.dart';
+export 'pdg_search_field.dart';
 export 'pdg_segmented.dart';
 export 'pdg_settings_row.dart';
 export 'pdg_shake.dart';

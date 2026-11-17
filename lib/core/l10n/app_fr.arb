@@ -518,5 +518,206 @@
         "type": "String"
       }
     }
+  },
+  "keyDecimal": "Virgule",
+  "@keyDecimal": {
+    "description": "Libellé d'accessibilité de la touche « , » du pavé en EUR et en USD (D-26)."
+  },
+  "entryTitle": "Nouvelle transaction",
+  "@entryTitle": {
+    "description": "E08 : titre de la feuille."
+  },
+  "entryVoice": "Dicter",
+  "@entryVoice": {
+    "description": "E08 : tuile de la saisie vocale."
+  },
+  "entryVoiceHint": "Parlez naturellement",
+  "@entryVoiceHint": {
+    "description": "E08 : sous-titre de la tuile vocale."
+  },
+  "entryVoiceUnavailable": "Bientôt disponible",
+  "@entryVoiceUnavailable": {
+    "description": "E08 : annonce de la tuile vocale désactivée avant l'étape de la voix (D-25, proposition)."
+  },
+  "entryManual": "Saisir",
+  "@entryManual": {
+    "description": "E08 : tuile de la saisie manuelle."
+  },
+  "entryManualHint": "Montant et catégorie",
+  "@entryManualHint": {
+    "description": "E08 : sous-titre de la tuile manuelle."
+  },
+  "entryCancel": "Annuler",
+  "@entryCancel": {
+    "description": "E08 : lien qui ferme la feuille."
+  },
+  "formClose": "Fermer",
+  "@formClose": {
+    "description": "E09 : libellé d'accessibilité du bouton X."
+  },
+  "formTypeGroup": "Type de transaction",
+  "@formTypeGroup": {
+    "description": "E09 : libellé d'accessibilité du sélecteur Dépense / Revenu."
+  },
+  "typeExpense": "Dépense",
+  "@typeExpense": {
+    "description": "Type de transaction : dépense."
+  },
+  "typeIncome": "Revenu",
+  "@typeIncome": {
+    "description": "Type de transaction : revenu."
+  },
+  "formToVoice": "Passer à la saisie vocale",
+  "@formToVoice": {
+    "description": "E09 : libellé d'accessibilité du bouton micro."
+  },
+  "formAmount": "Montant",
+  "@formAmount": {
+    "description": "E09 : libellé d'accessibilité du montant affiché."
+  },
+  "formAmountMissing": "Saisissez un montant supérieur à 0",
+  "@formAmountMissing": {
+    "description": "E09 : erreur du montant nul."
+  },
+  "formEditing": "Modification de « {title} »",
+  "@formEditing": {
+    "description": "E09 : indice du montant en modification.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "formCategories": "Catégorie",
+  "@formCategories": {
+    "description": "E09 : libellé d'accessibilité de la rangée des catégories."
+  },
+  "formAllCategories": "Toutes",
+  "@formAllCategories": {
+    "description": "E09 : tuile qui ouvre le sélecteur de catégorie (E11)."
+  },
+  "formDescription": "Description",
+  "@formDescription": {
+    "description": "E09 : libellé d'accessibilité du champ de description."
+  },
+  "formDescriptionHint": "Description (facultatif)",
+  "@formDescriptionHint": {
+    "description": "E09 : indication du champ de description."
+  },
+  "formToday": "Auj.",
+  "@formToday": {
+    "description": "E09 : puce de date du jour."
+  },
+  "formYesterday": "Hier",
+  "@formYesterday": {
+    "description": "E09 : puce de date de la veille."
+  },
+  "formOtherDate": "Autre date",
+  "@formOtherDate": {
+    "description": "E09 : puce qui ouvre le calendrier (D-22)."
+  },
+  "formDateGroup": "Date",
+  "@formDateGroup": {
+    "description": "E09 : libellé d'accessibilité des puces de date."
+  },
+  "formSaveExpense": "Enregistrer la dépense",
+  "@formSaveExpense": {
+    "description": "E09 : bouton en création d'une dépense."
+  },
+  "formSaveIncome": "Enregistrer le revenu",
+  "@formSaveIncome": {
+    "description": "E09 : bouton en création d'un revenu."
+  },
+  "formSaveChanges": "Enregistrer les modifications",
+  "@formSaveChanges": {
+    "description": "E09 : bouton en modification."
+  },
+  "formSaveFailed": "Enregistrement impossible. Réessayez dans un instant.",
+  "@formSaveFailed": {
+    "description": "E09 : erreur inattendue à l'enregistrement (proposition)."
+  },
+  "toastExpenseSaved": "Dépense enregistrée",
+  "@toastExpenseSaved": {
+    "description": "Toast après l'enregistrement d'une dépense (§3.2)."
+  },
+  "toastIncomeSaved": "Revenu enregistré",
+  "@toastIncomeSaved": {
+    "description": "Toast après l'enregistrement d'un revenu (§3.2)."
+  },
+  "toastTransactionUpdated": "Transaction modifiée",
+  "@toastTransactionUpdated": {
+    "description": "Toast après une modification (§3.3)."
+  },
+  "toastExpensePlanned": "Dépense planifiée au {date}",
+  "@toastExpensePlanned": {
+    "description": "Toast après l'enregistrement d'une dépense datée dans le futur (D-22, proposition) : « Dépense planifiée au 20 nov. ».",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toastIncomePlanned": "Revenu planifié au {date}",
+  "@toastIncomePlanned": {
+    "description": "Toast après l'enregistrement d'un revenu daté dans le futur (D-22, proposition).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerTitle": "Choisir une catégorie",
+  "@pickerTitle": {
+    "description": "E11 : titre."
+  },
+  "pickerKindExpense": "Dépenses",
+  "@pickerKindExpense": {
+    "description": "E11 : badge du type."
+  },
+  "pickerKindIncome": "Revenus",
+  "@pickerKindIncome": {
+    "description": "E11 : badge du type."
+  },
+  "pickerSearch": "Rechercher une catégorie",
+  "@pickerSearch": {
+    "description": "E11 : champ de recherche."
+  },
+  "pickerNew": "Nouvelle",
+  "@pickerNew": {
+    "description": "E11 : tuile de création (E17, étape 6)."
+  },
+  "pickerCreate": "Créer « {name} »",
+  "@pickerCreate": {
+    "description": "E11 : tuile de création avec le texte cherché.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerEmpty": "Aucune catégorie ne correspond. Vous pouvez la créer.",
+  "@pickerEmpty": {
+    "description": "E11 : aucun résultat."
+  },
+  "calendarTitle": "Choisir une date",
+  "@calendarTitle": {
+    "description": "Feuille calendrier (D-22, proposition) : titre."
+  },
+  "calendarPrevious": "Mois précédent",
+  "@calendarPrevious": {
+    "description": "Calendrier : libellé d'accessibilité."
+  },
+  "calendarNext": "Mois suivant",
+  "@calendarNext": {
+    "description": "Calendrier : libellé d'accessibilité."
+  },
+  "calendarTodayMark": "{date}, aujourd’hui",
+  "@calendarTodayMark": {
+    "description": "Calendrier : annonce du jour courant.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

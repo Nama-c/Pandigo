@@ -338,6 +338,15 @@ class _CatalogPageState extends State<CatalogPage> {
           keyboardType: TextInputType.number,
           inputFormatters: [PdgDigitsFormatter()],
         ),
+        const PdgSearchField(
+          hint: 'Rechercher (ex. taxi, loisirs)',
+          semanticLabel: 'Rechercher',
+        ),
+        const PdgSearchField(
+          hint: 'Rechercher une catégorie',
+          semanticLabel: 'Rechercher une catégorie',
+          filled: true,
+        ),
 
         _section(t, 'Logo et décors'),
         Row(
@@ -510,6 +519,8 @@ class _CatalogPageState extends State<CatalogPage> {
             }
           }),
         ),
+        // Variante EUR / USD : « , » à la place de « 000 » (D-26).
+        PdgAmountKeypad(decimal: true, onDigits: (_) {}, onBackspace: () {}),
         PdgButton(
           label: 'Enregistrer la dépense',
           onPressed: () => setState(() {

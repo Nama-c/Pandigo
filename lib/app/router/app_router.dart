@@ -13,6 +13,7 @@ import '../../features/onboarding/presentation/setup_page.dart';
 import '../../features/onboarding/presentation/splash_page.dart';
 import '../../features/settings/domain/settings_providers.dart';
 import '../../features/statistics/presentation/statistics_page.dart';
+import '../../features/transactions/presentation/transaction_form_page.dart';
 import '../../features/transactions/presentation/transactions_page.dart';
 import '../shell/app_shell.dart';
 import 'sheet_page.dart';
@@ -26,6 +27,12 @@ abstract final class AppRoutes {
   static const transactions = '/transactions';
   static const budgets = '/budgets';
   static const stats = '/stats';
+
+  /// Formulaire de transaction (E09), en création.
+  static const newTransaction = '/transaction/new';
+
+  /// Formulaire de transaction (E09), en modification.
+  static String editTransaction(String id) => '/transaction/$id/edit';
 }
 
 /// Routeur de Pandigo : une coquille à quatre branches, chaque onglet gardant
@@ -57,6 +64,22 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
             onFinished: (message) =>
                 _enterHome(context, rootNavigator, message),
           ),
+        ),
+      ),
+      // Le formulaire se ferme avec le message du toast, affiché par l'écran
+      // d'origine.
+      GoRoute(
+        path: AppRoutes.newTransaction,
+        pageBuilder: (context, state) => PdgSheetPage<String>(
+          key: state.pageKey,
+          child: const TransactionFormPage(),
+        ),
+      ),
+      GoRoute(
+        path: '/transaction/:id/edit',
+        pageBuilder: (context, state) => PdgSheetPage<String>(
+          key: state.pageKey,
+          child: TransactionFormPage(editId: state.pathParameters['id']),
         ),
       ),
       StatefulShellRoute.indexedStack(

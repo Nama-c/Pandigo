@@ -5,6 +5,8 @@ import 'pdg_pressable.dart';
 
 /// Puce de filtre du prototype (`.chip`) : hauteur 36, rayon 10, marges 14,
 /// `surface` / `text2` 13/500 ; active : `chipBg` / `chipFg` en 600.
+/// [height] et [horizontalPadding] servent aux puces de date de E09 (46 et
+/// 10).
 class PdgChip extends StatelessWidget {
   const PdgChip({
     super.key,
@@ -12,7 +14,12 @@ class PdgChip extends StatelessWidget {
     required this.onPressed,
     this.selected = false,
     this.leading,
+    this.height = PdgSize.chipHeight,
+    this.horizontalPadding = 14,
   });
+
+  final double height;
+  final double horizontalPadding;
 
   final String label;
   final VoidCallback? onPressed;
@@ -37,8 +44,8 @@ class PdgChip extends StatelessWidget {
           child: AnimatedContainer(
             duration: PdgMotion.segmented,
             curve: PdgMotion.segmentedCurve,
-            height: PdgSize.chipHeight,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+            height: height,
+            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
             decoration: BoxDecoration(
               color: selected ? c.chipBg : c.surface,
               borderRadius: PdgRadius.chip,
