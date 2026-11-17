@@ -152,6 +152,22 @@ final class DriftTransactionRepository implements TransactionRepository {
           .map(_toDomainList);
 
   @override
+  Stream<Map<String, int>> watchCountsByCategory() {
+    final count = _t.id.count();
+    return (_db.selectOnly(_t)
+          ..addColumns([_t.categoryId, count])
+          ..where(_t.isActive)
+          ..groupBy([_t.categoryId]))
+        .watch()
+        .map(
+          (rows) => {
+            for (final row in rows)
+              row.read(_t.categoryId)!: row.read(count) ?? 0,
+          },
+        );
+  }
+
+  @override
   Stream<List<Transaction>> watchPlanned({required CivilDate today}) =>
       (_db.select(_t)
             ..where((t) => t.isPlanned(today))

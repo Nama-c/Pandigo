@@ -7,17 +7,22 @@ import 'package:go_router/go_router.dart';
 import '../../core/widgets/pdg_widgets.dart';
 
 import '../../features/budgets/presentation/budgets_page.dart';
+import '../../features/categories/domain/category.dart';
+import '../../features/categories/presentation/categories_page.dart';
+import '../../features/categories/presentation/category_edit_page.dart';
 import '../../features/dashboard/presentation/dashboard_page.dart';
 import '../../features/onboarding/presentation/intro_page.dart';
 import '../../features/onboarding/presentation/setup_page.dart';
 import '../../features/onboarding/presentation/splash_page.dart';
 import '../../features/settings/domain/settings_providers.dart';
+import '../../features/settings/presentation/settings_page.dart';
 import '../../features/statistics/presentation/statistics_page.dart';
 import '../../features/transactions/presentation/transaction_detail_page.dart';
 import '../../features/transactions/presentation/transaction_form_page.dart';
 import '../../features/transactions/presentation/transactions_page.dart';
 import '../../features/transactions/presentation/trash_page.dart';
 import '../shell/app_shell.dart';
+import 'category_flows.dart';
 import 'sheet_page.dart';
 import 'transaction_flows.dart';
 
@@ -36,6 +41,14 @@ abstract final class AppRoutes {
 
   /// Corbeille (D-27).
   static const trash = '/trash';
+
+  /// Paramètres (E15) et gestion des catégories (E16).
+  static const settings = '/settings';
+  static const categories = '/settings/categories';
+
+  /// Créer ou modifier une catégorie (E17).
+  static const newCategory = '/category/new';
+  static String editCategory(String id) => '/category/$id/edit';
 
   /// Détail d'une transaction (E07).
   static String transaction(String id) => '/transaction/$id';
@@ -81,19 +94,64 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
         path: AppRoutes.newTransaction,
         pageBuilder: (context, state) => PdgSheetPage<String>(
           key: state.pageKey,
-          child: const TransactionFormPage(),
+          child: TransactionFormPage(
+            onCreateCategory: (type, name) =>
+                createCategoryFromEntry(context, type, name),
+          ),
         ),
       ),
       GoRoute(
         path: '/transaction/:id/edit',
         pageBuilder: (context, state) => PdgSheetPage<String>(
           key: state.pageKey,
-          child: TransactionFormPage(editId: state.pathParameters['id']),
+          child: TransactionFormPage(
+            editId: state.pathParameters['id'],
+            onCreateCategory: (type, name) =>
+                createCategoryFromEntry(context, type, name),
+          ),
         ),
       ),
       GoRoute(
         path: AppRoutes.trash,
         builder: (context, state) => const TrashPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => SettingsPage(
+          onOpenCategories: () => context.push(AppRoutes.categories),
+          onOpenTrash: () => context.push(AppRoutes.trash),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.categories,
+        builder: (context, state) => CategoriesPage(
+          openEditor: ({required type, editId}) =>
+              openCategoryEditor(context, type: type, editId: editId),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.newCategory,
+        pageBuilder: (context, state) {
+          final query = state.uri.queryParameters;
+          return PdgSheetPage<CategoryEditOutcome>(
+            key: state.pageKey,
+            child: CategoryEditPage(
+              type: FlowType.fromStorage(query['type'] ?? 'expense'),
+              fromEntry: query['entry'] == '1',
+              initialName: query['name'] ?? '',
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/category/:id/edit',
+        pageBuilder: (context, state) => PdgSheetPage<CategoryEditOutcome>(
+          key: state.pageKey,
+          child: CategoryEditPage(
+            type: FlowType.expense,
+            editId: state.pathParameters['id'],
+          ),
+        ),
       ),
       // Après « new » : sinon « new » serait lu comme un identifiant.
       GoRoute(
@@ -109,7 +167,12 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         branches: [
-          _branch(AppRoutes.home, (_) => const DashboardPage()),
+          _branch(
+            AppRoutes.home,
+            (context) => DashboardPage(
+              onOpenSettings: () => context.push(AppRoutes.settings),
+            ),
+          ),
           _branch(
             AppRoutes.transactions,
             (context) => TransactionsPage(

@@ -9,13 +9,31 @@ import '../../categories/domain/category_name.dart';
 import '../../categories/domain/category_providers.dart';
 import 'category_display.dart';
 
+/// Choix fait dans le sélecteur (E11).
+sealed class CategoryPick {
+  const CategoryPick();
+}
+
+/// Une catégorie existante.
+final class PickedCategory extends CategoryPick {
+  const PickedCategory(this.id);
+  final String id;
+}
+
+/// « + Nouvelle » ou « Créer « texte » » : créer une catégorie (E17) du
+/// type de la transaction, nommée [name] (le texte cherché).
+final class NewCategoryRequested extends CategoryPick {
+  const NewCategoryRequested(this.name);
+  final String name;
+}
+
 /// Ouvre le sélecteur de catégorie (E11) pour une transaction de [type] ;
-/// renvoie l'identifiant choisi, ou `null` si la feuille est fermée.
-Future<String?> showCategoryPicker(
+/// `null` si la feuille est fermée.
+Future<CategoryPick?> showCategoryPicker(
   BuildContext context, {
   required FlowType type,
   String? selectedId,
-}) => showPdgSheet<String>(
+}) => showPdgSheet<CategoryPick>(
   context,
   builder: (context) =>
       _CategoryPickerSheet(type: type, selectedId: selectedId),
@@ -25,8 +43,6 @@ Future<String?> showCategoryPicker(
 /// insensible à la casse et aux accents, grille de 4 colonnes des catégories
 /// actives du type (favorites d'abord) et tuile de création **[V]**.
 ///
-/// La création (E17) arrive à l'étape 6 : d'ici là, la tuile est désactivée
-/// (proposition, comme « Dicter », D-25).
 class _CategoryPickerSheet extends ConsumerStatefulWidget {
   const _CategoryPickerSheet({required this.type, this.selectedId});
 
@@ -107,7 +123,8 @@ class _CategoryPickerSheetState extends ConsumerState<_CategoryPickerSheet> {
                   color: category.color(c),
                   label: category.label(l10n),
                   selected: category.id == widget.selectedId,
-                  onPressed: () => Navigator.of(context).pop(category.id),
+                  onPressed: () =>
+                      Navigator.of(context).pop(PickedCategory(category.id)),
                 ),
               ),
             SizedBox(
@@ -119,8 +136,8 @@ class _CategoryPickerSheetState extends ConsumerState<_CategoryPickerSheet> {
                     : l10n.pickerCreate(trimmed),
                 uiIcon: PdgUiIcon.plus,
                 emphasized: true,
-                // Création depuis une saisie : étape 6 (E17).
-                onPressed: null,
+                onPressed: () =>
+                    Navigator.of(context).pop(NewCategoryRequested(trimmed)),
               ),
             ),
           ],

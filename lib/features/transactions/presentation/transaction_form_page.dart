@@ -19,14 +19,30 @@ import 'category_picker_sheet.dart';
 import 'date_picker_sheet.dart';
 import 'transaction_form_controller.dart';
 
+/// Création d'une catégorie depuis une saisie (E11 → E17).
+typedef CreateCategoryFromEntry =
+    Future<({String categoryId, String message})?> Function(
+      FlowType type,
+      String name,
+    );
+
 /// Formulaire de transaction (E09), en création ou en modification
 /// ([editId]). Se ferme avec le message du toast à afficher par l'écran
 /// d'origine, ou `null` (bouton Fermer, retour).
 class TransactionFormPage extends ConsumerStatefulWidget {
-  const TransactionFormPage({this.editId, super.key});
+  const TransactionFormPage({
+    required this.onCreateCategory,
+    this.editId,
+    super.key,
+  });
 
   /// Transaction à modifier ; `null` pour une nouvelle saisie.
   final String? editId;
+
+  /// Crée une catégorie depuis la saisie (E17, type imposé, nom prérempli) ;
+  /// renvoie la catégorie à sélectionner et le message du toast, ou `null`
+  /// si E17 est fermé.
+  final CreateCategoryFromEntry onCreateCategory;
 
   @override
   ConsumerState<TransactionFormPage> createState() =>
@@ -98,12 +114,34 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
   });
 
   Future<void> _pickCategory(TransactionFormState form, String? current) async {
-    final id = await showCategoryPicker(
+    final pick = await showCategoryPicker(
       context,
       type: form.type,
       selectedId: current,
     );
-    if (id == null || !mounted) return;
+    if (!mounted) return;
+    switch (pick) {
+      case null:
+        return;
+      case PickedCategory(:final id):
+        await _select(id);
+      case NewCategoryRequested(:final name):
+        final created = await widget.onCreateCategory(form.type, name);
+        if (!mounted) return;
+        if (created == null) {
+          // E17 fermé : retour au sélecteur, comme le prototype.
+          final latest = ref.read(transactionFormControllerProvider);
+          if (latest != null) await _pickCategory(latest, current);
+          return;
+        }
+        await _select(created.categoryId);
+        if (created.message.isNotEmpty && mounted) {
+          PdgToast.show(context, created.message, aboveTabBar: false);
+        }
+    }
+  }
+
+  Future<void> _select(String id) async {
     _controller.selectCategory(id);
     // La catégorie choisie passe en tête de la rangée : on y revient.
     if (_categoryScroll.hasClients) {

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/preset_category_names.dart';
+import '../../../core/theme/category_visuals.dart';
 import '../../../core/theme/pandigo_icons.dart';
 import '../../../core/theme/pandigo_theme.dart';
 import '../../categories/domain/category.dart';
@@ -12,11 +13,7 @@ extension CategoryDisplay on Category {
   String label(AppLocalizations l10n) =>
       (presetKey == null ? null : presetCategoryName(l10n, presetKey!)) ?? name;
 
-  PdgCategoryIcon get icon =>
-      PdgCategoryIcon.values.asNameMap()[iconKey] ?? PdgCategoryIcon.other;
+  PdgCategoryIcon get icon => categoryIconOf(iconKey);
 
-  Color color(PdgColors c) {
-    final key = PdgCategoryColor.values.asNameMap()[colorKey];
-    return key == null ? c.categoryRest : c.category(key);
-  }
+  Color color(PdgColors c) => categoryColorOf(c, colorKey);
 }
