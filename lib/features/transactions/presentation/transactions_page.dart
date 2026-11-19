@@ -167,9 +167,9 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
             style: t.body,
             child: ListView.separated(
               padding: EdgeInsets.fromLTRB(
-                PdgSpace.screenGutter,
+                context.pdgGutter,
                 10,
-                PdgSpace.screenGutter,
+                context.pdgGutter,
                 insets.bottom + PdgScaffold.bottomWithTabBar,
               ),
               itemCount: items.length,
