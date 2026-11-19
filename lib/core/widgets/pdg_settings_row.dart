@@ -90,6 +90,10 @@ class PdgSettingsRow extends StatelessWidget {
       semanticLabel: [label, ?subtitle, ?value].join(', '),
       child: Container(
         constraints: BoxConstraints(minHeight: minHeight),
+        // Le prototype n'a pas de marge (`padding: 0`) : ses textes tiennent
+        // toujours en 54 dp. 8 dp gardent cette hauteur et laissent de l'air
+        // à un sous-libellé qui passe à la ligne.
+        padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: divider
             ? BoxDecoration(
                 border: Border(bottom: BorderSide(color: c.line)),
