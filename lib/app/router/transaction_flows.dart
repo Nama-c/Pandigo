@@ -11,9 +11,9 @@ import 'app_router.dart';
 Future<void> addTransaction(BuildContext context) async {
   final mode = await showEntrySheet(context);
   if (mode != EntryMode.manual || !context.mounted) return;
-  final message = await context.push<String>(AppRoutes.newTransaction);
+  final message = await context.push<PdgToastMessage>(AppRoutes.newTransaction);
   if (message == null || !context.mounted) return;
-  PdgToast.show(context, message);
+  PdgToast.show(context, message.text, tone: message.tone);
 }
 
 /// Détail d'une transaction (E07) ; après une suppression, le toast

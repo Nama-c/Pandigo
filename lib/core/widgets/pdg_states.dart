@@ -25,6 +25,7 @@ class PdgEmptyState extends StatelessWidget {
     this.compact = false,
     this.secondaryLabel,
     this.onSecondary,
+    this.illustration,
   });
 
   final PdgUiIcon icon;
@@ -39,6 +40,9 @@ class PdgEmptyState extends StatelessWidget {
   final String? secondaryLabel;
   final VoidCallback? onSecondary;
 
+  /// Remplace la pastille et son icône (budgets : [PdgBudgetEmptyGlyph]).
+  final Widget? illustration;
+
   @override
   Widget build(BuildContext context) {
     final c = context.pdg;
@@ -46,16 +50,17 @@ class PdgEmptyState extends StatelessWidget {
     final content = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: compact ? 48 : 56,
-          height: compact ? 48 : 56,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: c.chipBg,
-            borderRadius: BorderRadius.circular(compact ? 16 : 18),
-          ),
-          child: PdgIcon(icon, size: compact ? 22 : 26, color: c.chipFg),
-        ),
+        illustration ??
+            Container(
+              width: compact ? 48 : 56,
+              height: compact ? 48 : 56,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: c.chipBg,
+                borderRadius: BorderRadius.circular(compact ? 16 : 18),
+              ),
+              child: PdgIcon(icon, size: compact ? 22 : 26, color: c.chipFg),
+            ),
         SizedBox(height: compact ? 10 : 12),
         Semantics(
           header: true,

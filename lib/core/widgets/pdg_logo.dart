@@ -147,6 +147,47 @@ class _LogoPainter extends CustomPainter {
   bool shouldRepaint(_LogoPainter old) => old.arc != arc || old.dot != dot;
 }
 
+/// Pictogramme de l'état vide des budgets (E12) : l'arc du logo en `track`
+/// (épaisseur 9 dans la grille 100 × 100) et son point lime, 56 dp.
+class PdgBudgetEmptyGlyph extends StatelessWidget {
+  const PdgBudgetEmptyGlyph({super.key});
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox.square(
+      dimension: 56,
+      child: CustomPaint(painter: _EmptyGlyphPainter(context.pdg.track)),
+    ),
+  );
+}
+
+class _EmptyGlyphPainter extends CustomPainter {
+  const _EmptyGlyphPainter(this.track);
+
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 100);
+    canvas.drawPath(
+      pdgLogoArcPath(),
+      Paint()
+        ..color = track
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 9
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(
+      const Offset(47.5, 57.7),
+      5,
+      Paint()..color = PdgBrand.lime,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_EmptyGlyphPainter old) => old.track != track;
+}
+
 /// Anneaux décoratifs de la marque, très discrets : deux arcs du logo agrandis
 /// (`deco1` et `deco2` sur le splash, `line2` et `line` sur la présentation).
 class PdgBrandArcs extends StatelessWidget {

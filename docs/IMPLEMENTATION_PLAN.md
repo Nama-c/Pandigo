@@ -113,14 +113,16 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **Contenu** : import de transactions depuis un fichier (design `ImportGallery.dc.html`) ; schéma version 2 et première migration avec copie de sécurité (ADR-0020, ADR-0014).
 - **Lot 1** : CSV et Excel .xlsx ; accès depuis les Paramètres et l'historique vide ; correspondance des colonnes ; vérification (à classer, doublons, erreurs) ; import annulable ; « Source » dans E07 ; modèle CSV.
 - **Lot 2** : PDF texte avec `pdfrx` ; erreur des PDF scannés.
-- **État** : fait le 17 novembre 2026, les deux lots validés sur Galaxy S25 et iPhone 11, migration 1 → 2 vérifiée sur les deux appareils. Correction en cours de validation : la catégorie déduite prend la meilleure correspondance, pas la première (« Courses du marché » ne part plus en Éducation). Propositions retenues : mots-clés des catégories, sens d'après le signe sans colonne de sens, messages pour .xls, fichier illisible et PDF sans opération, modèle CSV, analyse des relevés PDF (date en début de ligne, colonnes Débit / Crédit / Solde). `pdfrx` 2.4.8, dernière version compatible avec Dart 3.12.
+- **État** : fait le 17 novembre 2026, les deux lots validés sur Galaxy S25 et iPhone 11, migration 1 → 2 vérifiée sur les deux appareils. Correction validée : la catégorie déduite prend la meilleure correspondance, pas la première (« Courses du marché » ne part plus en Éducation). Propositions retenues : mots-clés des catégories, sens d'après le signe sans colonne de sens, messages pour .xls, fichier illisible et PDF sans opération, modèle CSV, analyse des relevés PDF (date en début de ligne, colonnes Débit / Crédit / Solde). `pdfrx` 2.4.8, dernière version compatible avec Dart 3.12.
 - ⛔ Annulation d'un import après l'écran de fin : non dessinée (la base le permet, D-33).
 - ⛔ Écran d'échec d'ouverture de la base (migration ratée) : toujours non dessiné ; la base d'origine est rétablie et l'échec journalisé.
 
 ### Étape 7 — `feature/budgets`
 - **Contenu** : E12, E13 ; statuts, repère du jour, aperçu d'impact dans le formulaire, toast de statut.
 - **Sortie** : parcours F.
+- **État** : fait le 19 novembre 2026, en attente de validation sur Galaxy S25 et iPhone 11. Décisions D-35 à D-38 : budget mensuel sinon hebdomadaire pour l'aperçu, la carte de E07 et le toast (Q-29) ; rien hors de la période en cours ni pour une opération planifiée ; virgule et pas de raccourcis en EUR et en USD dans E13 ; « Dernier jour ». Propositions retenues : le résumé de E12 ne compte que la devise principale et signale les budgets d'une autre devise (N-01) ; les budgets suspendus n'apparaissent pas dans E12 (aucun écran ne permet encore d'en suspendre) ; message « Cette catégorie a déjà un budget sur cette période » si elle est prise entre-temps. Parcours F : `test/app/journey_f_test.dart`.
 - ⛔ Modification, suspension, suppression : logique livrée, écrans non dessinés. Règles de rétroactivité : N-06.
+- ⛔ Ligne budget et alertes du tableau de bord (E05), réglage « Alertes de budget » : étapes 8 et 10.
 
 ### Étape 8 — `feature/dashboard`
 - **Contenu** : E05 complet, états vide, chargement, erreur.

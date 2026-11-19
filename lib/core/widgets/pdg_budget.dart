@@ -32,6 +32,9 @@ extension PdgBudgetStatusColors on PdgColors {
 ///   de 3 dp (4 dp pour le résumé) au-dessus et au-dessous ; masqué si null.
 /// - [priorRatio] : part déjà dépensée avant l'opération, à 50 % d'opacité
 ///   (aperçu d'impact d'une saisie).
+/// - [hatchOverflow] faux : la barre s'arrête pleine à 100 %, sans hachures
+///   (résumé de E12, aperçus de E09 et E13, comme le prototype) ; le
+///   dépassement y est dit en toutes lettres.
 class PdgBudgetBar extends StatelessWidget {
   const PdgBudgetBar({
     super.key,
@@ -43,6 +46,7 @@ class PdgBudgetBar extends StatelessWidget {
     this.height,
     this.separatorColor,
     this.semanticLabel,
+    this.hatchOverflow = true,
   });
 
   /// Dépensé / limite (1 = limite atteinte).
@@ -60,6 +64,7 @@ class PdgBudgetBar extends StatelessWidget {
   /// Couleur du trait de séparation ; `surface` (fond de carte) par défaut.
   final Color? separatorColor;
   final String? semanticLabel;
+  final bool hatchOverflow;
 
   @override
   Widget build(BuildContext context) {
@@ -75,6 +80,7 @@ class PdgBudgetBar extends StatelessWidget {
           size: Size.infinite,
           painter: _BudgetBarPainter(
             ratio: ratio,
+            hatchOverflow: hatchOverflow,
             prior: priorRatio,
             color: c.budgetStatus(status),
             track: c.track,
@@ -96,6 +102,7 @@ class PdgBudgetBar extends StatelessWidget {
 class _BudgetBarPainter extends CustomPainter {
   _BudgetBarPainter({
     required this.ratio,
+    required this.hatchOverflow,
     required this.prior,
     required this.color,
     required this.track,
@@ -110,6 +117,7 @@ class _BudgetBarPainter extends CustomPainter {
   });
 
   final double ratio;
+  final bool hatchOverflow;
   final double? prior;
   final Color color;
   final Color track;
@@ -135,7 +143,7 @@ class _BudgetBarPainter extends CustomPainter {
       ..drawRect(bar, Paint()..color = track);
 
     final paint = Paint();
-    if (ratio >= 1) {
+    if (ratio >= 1 && hatchOverflow) {
       // Partie pleine = limite / dépensé, séparation de 2, surplus hachuré.
       final solid = w / ratio;
       canvas.drawRect(
@@ -217,7 +225,8 @@ class _BudgetBarPainter extends CustomPainter {
       old.track != track ||
       old.today != today ||
       old.separator != separator ||
-      old.barHeight != barHeight;
+      old.barHeight != barHeight ||
+      old.hatchOverflow != hatchOverflow;
 }
 
 /// Carte de budget du prototype (E12) : carte de marges 16, écart de 12,
