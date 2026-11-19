@@ -939,8 +939,12 @@ class _CatalogPageState extends State<CatalogPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Où va votre argent', style: t.titleMedium),
-              const SizedBox(height: 14),
+              PdgSectionHeader(
+                title: 'Où va votre argent',
+                actionLabel: 'Analyser',
+                onAction: () {},
+              ),
+              const SizedBox(height: 2),
               PdgStackedBar(
                 segments: [
                   (41000, c.category(PdgCategoryColor.orange)),

@@ -142,3 +142,11 @@ List<BudgetUsage> sortByConsumption(List<BudgetUsage> usages) {
     });
   return [for (final (_, u) in indexed) u];
 }
+
+/// Alertes du tableau de bord **[V]** (§2, E05) : au plus [max] budgets
+/// actifs de la période à 80 % ou plus, par part consommée décroissante.
+List<BudgetUsage> budgetAlerts(List<BudgetUsage> usages, {int max = 2}) =>
+    sortByConsumption([
+      for (final u in usages)
+        if (!u.budget.isSuspended && u.status != BudgetStatus.ok) u,
+    ]).take(max).toList();

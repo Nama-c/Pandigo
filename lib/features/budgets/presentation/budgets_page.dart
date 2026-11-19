@@ -15,6 +15,7 @@ import '../domain/budget.dart';
 import '../domain/budget_insights.dart';
 import '../domain/budget_providers.dart';
 import 'budget_labels.dart';
+import 'budget_overview.dart';
 import 'new_budget_page.dart';
 
 /// Catégories de dépense, archivées comprises : un budget garde sa catégorie
@@ -48,22 +49,23 @@ class BudgetsPage extends ConsumerStatefulWidget {
 }
 
 class _BudgetsPageState extends ConsumerState<BudgetsPage> {
-  PeriodKind _period = PeriodKind.monthly;
+  PeriodKind get _period => ref.read(budgetsTabPeriodProvider);
 
   Future<void> _create() async {
     final outcome = await widget.onCreate(_period);
     if (outcome == null || !mounted) return;
     // Retour sur la période du budget créé **[V]** (§2, E13).
-    setState(() => _period = outcome.period);
+    ref.read(budgetsTabPeriodProvider.notifier).show(outcome.period);
     PdgToast.show(context, outcome.message);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final period = ref.watch(budgetsTabPeriodProvider);
     final today = ref.watch(todayProvider).value;
     final currency = ref.watch(mainCurrencyProvider).value;
-    final usages = ref.watch(budgetUsageProvider(_period)).value;
+    final usages = ref.watch(budgetUsageProvider(period)).value;
     final categories = ref.watch(_expenseCategoriesProvider).value;
 
     final header = <Widget>[
@@ -79,8 +81,8 @@ class _BudgetsPageState extends ConsumerState<BudgetsPage> {
       ),
       PdgSegmented<PeriodKind>(
         semanticLabel: l10n.budgetsPeriodGroup,
-        selected: _period,
-        onChanged: (period) => setState(() => _period = period),
+        selected: period,
+        onChanged: ref.read(budgetsTabPeriodProvider.notifier).show,
         segments: [
           PdgSegment(value: PeriodKind.weekly, label: l10n.budgetsWeekly),
           PdgSegment(value: PeriodKind.monthly, label: l10n.budgetsMonthly),
@@ -109,7 +111,7 @@ class _BudgetsPageState extends ConsumerState<BudgetsPage> {
           PdgEmptyState(
             icon: PdgUiIcon.pieChart,
             illustration: const PdgBudgetEmptyGlyph(),
-            title: _period == PeriodKind.weekly
+            title: period == PeriodKind.weekly
                 ? l10n.budgetsEmptyWeekly
                 : l10n.budgetsEmptyMonthly,
             body: l10n.budgetsEmptyBody,
@@ -120,8 +122,7 @@ class _BudgetsPageState extends ConsumerState<BudgetsPage> {
       );
     }
 
-    final period = running.first.period;
-    final todayFraction = period.elapsedFraction(today);
+    final todayFraction = running.first.period.elapsedFraction(today);
     final summary = summarizeBudgets(running, currency);
     // Les autres devises ne s'additionnent pas au résumé (ADR-0007, N-01).
     final others = {

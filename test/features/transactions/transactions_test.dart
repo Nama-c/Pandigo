@@ -345,5 +345,43 @@ void main() {
         expect(totals[Currency.eur]!.income, const Money.zero(Currency.eur));
       },
     );
+
+    test('dépenses d\'une période par catégorie et par devise (E05)', () async {
+      final week = Period.containing(PeriodKind.weekly, today);
+      await create(draft(amount: 8200));
+      await create(draft(amount: 1800, on: CivilDate(2026, 11, 9)));
+      await create(draft(category: 'transport', amount: 3500));
+      await create(
+        draft(type: FlowType.income, category: 'salary', amount: 250000),
+      );
+      await create(draft(amount: 1250, currency: Currency.eur));
+      await create(draft(amount: 999, on: CivilDate(2026, 11, 8)));
+      await create(draft(amount: 777, on: CivilDate(2026, 11, 15)));
+      final deleted = await create(draft(amount: 555));
+      await repo.delete(deleted.id);
+
+      final byCategory = await repo
+          .watchExpensesByCategory(week, today: today)
+          .first;
+      expect(byCategory[Currency.xof], {
+        presetId('food'): const Money(10000, Currency.xof),
+        presetId('transport'): const Money(3500, Currency.xof),
+      });
+      expect(byCategory[Currency.eur], {
+        presetId('food'): const Money(1250, Currency.eur),
+      });
+    });
+
+    test('historique limité aux plus récentes (E05)', () async {
+      await create(draft(description: 'A', on: CivilDate(2026, 11, 10)));
+      await create(draft(description: 'B', on: CivilDate(2026, 11, 14)));
+      await create(draft(description: 'C', on: CivilDate(2026, 11, 12)));
+      await create(
+        draft(description: 'Planifiée', on: CivilDate(2026, 11, 20)),
+      );
+      final recent = await repo.watchHistory(today: today, limit: 2).first;
+      expect(recent.map((t) => t.description), ['B', 'C']);
+      expect(await repo.watchHistory(today: today).first, hasLength(3));
+    });
   });
 }

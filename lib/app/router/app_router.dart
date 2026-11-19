@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/time/period.dart';
 import '../../core/widgets/pdg_widgets.dart';
 
+import '../../features/budgets/presentation/budget_overview.dart';
 import '../../features/budgets/presentation/budgets_page.dart';
 import '../../features/budgets/presentation/new_budget_page.dart';
 import '../../features/categories/domain/category.dart';
@@ -20,11 +21,13 @@ import '../../features/onboarding/presentation/splash_page.dart';
 import '../../features/settings/domain/settings_providers.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import '../../features/statistics/presentation/statistics_page.dart';
+import '../../features/transactions/presentation/dashboard_cards.dart';
 import '../../features/transactions/presentation/transaction_detail_page.dart';
 import '../../features/transactions/presentation/transaction_form_page.dart';
 import '../../features/transactions/presentation/transactions_page.dart';
 import '../../features/transactions/presentation/trash_page.dart';
 import '../shell/app_shell.dart';
+import 'budget_flows.dart';
 import 'category_flows.dart';
 import 'sheet_page.dart';
 import 'transaction_flows.dart';
@@ -209,6 +212,24 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
             AppRoutes.home,
             (context) => DashboardPage(
               onOpenSettings: () => context.push(AppRoutes.settings),
+              budgetLine: (period) => BudgetSummaryLine(
+                period: period,
+                onOpen: () => openBudgets(context, period),
+                onCreate: () => createBudgetFromDashboard(context, period),
+              ),
+              budgetAlerts: (period) => BudgetAlertsCard(
+                period: period,
+                onOpen: () => openBudgets(context, period),
+              ),
+              spendingSplit: (period) => SpendingSplitCard(
+                period: period,
+                onAnalyse: () => context.go(AppRoutes.stats),
+              ),
+              recentTransactions: RecentTransactionsCard(
+                onOpen: (id) => openTransaction(context, id),
+                onSeeAll: () => context.go(AppRoutes.transactions),
+                onAdd: () => addTransaction(context),
+              ),
             ),
           ),
           _branch(
