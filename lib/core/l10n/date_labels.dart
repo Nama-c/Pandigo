@@ -88,6 +88,10 @@ final class DateLabels {
         date.toLocalDateTime(),
       );
 
+  /// Jour, mois et année : « 14 nov. 2026 » (sous-titre du solde de E05).
+  String dayMonthYear(CivilDate date) =>
+      _dayMonthYear.format(date.toLocalDateTime());
+
   /// Jour avec son jour de la semaine : « Sam. 14 nov. » (année ajoutée hors
   /// de l'année courante) ; [lowercase] pour le milieu d'une phrase
   /// (« sam. 14 nov. »).

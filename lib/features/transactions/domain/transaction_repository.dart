@@ -101,9 +101,13 @@ abstract interface class TransactionRepository {
 
   /// Historique actif : transactions réalisées, par jour puis heure
   /// décroissants ; [type] filtre dépenses ou revenus (§7.8, règle 16).
+  ///
+  /// [limit] : les plus récentes seulement (« Dernières transactions » de
+  /// E05).
   Stream<List<Transaction>> watchHistory({
     required CivilDate today,
     FlowType? type,
+    int? limit,
   });
 
   /// Nombre de transactions actives (réalisées et planifiées) par
@@ -121,6 +125,13 @@ abstract interface class TransactionRepository {
   /// Revenus et dépenses réalisés de [period], par devise, jamais additionnés
   /// entre devises **[V]**.
   Stream<Map<Currency, FlowTotals>> watchPeriodTotals(
+    Period period, {
+    required CivilDate today,
+  });
+
+  /// Dépenses réalisées de [period] par catégorie, par devise : la
+  /// répartition « Où va votre argent » de E05.
+  Stream<Map<Currency, Map<String, Money>>> watchExpensesByCategory(
     Period period, {
     required CivilDate today,
   });

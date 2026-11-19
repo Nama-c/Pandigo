@@ -2470,5 +2470,190 @@
         "type": "String"
       }
     }
+  },
+  "dashboardPeriodGroup": "Période du tableau de bord",
+  "@dashboardPeriodGroup": {
+    "description": "E05 : sélecteur Semaine / Mois (accessibilité)."
+  },
+  "dashboardWeek": "Semaine",
+  "@dashboardWeek": {
+    "description": "E05 : sélecteur de période."
+  },
+  "dashboardMonth": "Mois",
+  "@dashboardMonth": {
+    "description": "E05 : sélecteur de période."
+  },
+  "dashboardBalance": "Solde du compte",
+  "@dashboardBalance": {
+    "description": "E05 : surtitre de la carte principale."
+  },
+  "dashboardBalanceAsOf": "Au {date} · revenus moins dépenses enregistrés",
+  "@dashboardBalanceAsOf": {
+    "description": "E05 : sous-titre du solde : « Au 14 nov. 2026 · … ».",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardBalanceEmpty": "Ajoutez un revenu ou une dépense pour le calculer",
+  "@dashboardBalanceEmpty": {
+    "description": "E05 : sous-titre du solde sans transaction."
+  },
+  "dashboardIncome": "Revenus · {period, select, weekly{cette semaine} other{ce mois}}",
+  "@dashboardIncome": {
+    "description": "E05 : tuile des revenus de la période.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardExpense": "Dépenses · {period, select, weekly{cette semaine} other{ce mois}}",
+  "@dashboardExpense": {
+    "description": "E05 : tuile des dépenses de la période.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardOtherCurrencies": "Les opérations en {currencies} ne sont pas comptées ici.",
+  "@dashboardOtherCurrencies": {
+    "description": "E05 : transactions dans une autre devise que la devise principale (N-01, proposition).",
+    "placeholders": {
+      "currencies": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardRemaining": "Reste à dépenser",
+  "@dashboardRemaining": {
+    "description": "E05 : ligne budget, dans la limite."
+  },
+  "dashboardOverBudgets": "Budgets dépassés de",
+  "@dashboardOverBudgets": {
+    "description": "E05 : ligne budget, en dépassement."
+  },
+  "dashboardBudgetSub": "sur {limit} budgétés · {days}",
+  "@dashboardBudgetSub": {
+    "description": "E05 : « sur 125 000 budgétés · 16 jours restants ».",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardBudgetLine": "{label} {amount}, {sub}, {percent} % consommés. Ouvrir les budgets",
+  "@dashboardBudgetLine": {
+    "description": "E05 : ligne budget (accessibilité).",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "sub": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "alertOverTitle": "{category} dépasse son budget",
+  "@alertOverTitle": {
+    "description": "E05 : alerte d'un budget dépassé.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "alertOverSub": "+{amount} au-delà de {limit}",
+  "@alertOverSub": {
+    "description": "E05 : « +1 300 FCFA au-delà de 10 000 ».",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "alertWarnTitle": "{category} à {percent} %",
+  "@alertWarnTitle": {
+    "description": "E05 : alerte d'un budget à 80 % ou plus.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardSplitTitle": "Où va votre argent",
+  "@dashboardSplitTitle": {
+    "description": "E05 : titre de la répartition."
+  },
+  "dashboardAnalyse": "Analyser",
+  "@dashboardAnalyse": {
+    "description": "E05 : lien vers les statistiques (E14)."
+  },
+  "dashboardSplitOthers": "Autres ({count})",
+  "@dashboardSplitOthers": {
+    "description": "E05 : regroupement des catégories au-delà des 4 premières.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardSplitEmpty": "La répartition apparaîtra dès votre première dépense.",
+  "@dashboardSplitEmpty": {
+    "description": "E05 : répartition sans dépense."
+  },
+  "dashboardSplitBar": "Répartition des dépenses : {parts}",
+  "@dashboardSplitBar": {
+    "description": "E05 : barre empilée (accessibilité).",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardRecent": "Dernières transactions",
+  "@dashboardRecent": {
+    "description": "E05 : titre."
+  },
+  "dashboardSeeAll": "Tout voir",
+  "@dashboardSeeAll": {
+    "description": "E05 : lien vers l'historique (E06)."
+  },
+  "dashboardRecentEmpty": "Aucune transaction pour l’instant. Commencez par votre dépense du jour.",
+  "@dashboardRecentEmpty": {
+    "description": "E05 : dernières transactions vides."
+  },
+  "dashboardAddExpense": "Ajouter une dépense",
+  "@dashboardAddExpense": {
+    "description": "E05 : bouton des dernières transactions vides (→ E08)."
+  },
+  "dashboardErrorTitle": "Impossible de charger vos données",
+  "@dashboardErrorTitle": {
+    "description": "E05 : état d'erreur."
+  },
+  "dashboardErrorBody": "Vos transactions sont intactes sur l’appareil. Réessayez dans un instant.",
+  "@dashboardErrorBody": {
+    "description": "E05 : état d'erreur."
+  },
+  "dashboardRetry": "Réessayer",
+  "@dashboardRetry": {
+    "description": "E05 : relance le chargement."
   }
 }

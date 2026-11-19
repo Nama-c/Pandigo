@@ -223,6 +223,7 @@ final class DriftTransactionRepository implements TransactionRepository {
   Stream<List<Transaction>> watchHistory({
     required CivilDate today,
     FlowType? type,
+    int? limit,
   }) =>
       (_db.select(_t)
             ..where(
@@ -236,7 +237,8 @@ final class DriftTransactionRepository implements TransactionRepository {
               (t) => OrderingTerm.desc(t.occurredOn),
               (t) => OrderingTerm.desc(t.occurredTime),
               (t) => OrderingTerm.desc(t.createdAt),
-            ]))
+            ])
+            ..limit(limit ?? -1))
           .watch()
           .map(_toDomainList);
 
@@ -303,6 +305,33 @@ final class DriftTransactionRepository implements TransactionRepository {
         };
       }
       return totals;
+    });
+  }
+
+  @override
+  Stream<Map<Currency, Map<String, Money>>> watchExpensesByCategory(
+    Period period, {
+    required CivilDate today,
+  }) {
+    final sum = _t.amountMinor.sum();
+    final query = _db.selectOnly(_t)
+      ..addColumns([_t.currencyCode, _t.categoryId, sum])
+      ..where(
+        _t.isRealised(today) &
+            _t.type.equals(FlowType.expense.storageKey) &
+            _t.isBetween(period.start, period.end),
+      )
+      ..groupBy([_t.currencyCode, _t.categoryId]);
+    return query.watch().map((rows) {
+      final result = <Currency, Map<String, Money>>{};
+      for (final row in rows) {
+        final currency = Currency.fromCode(row.read(_t.currencyCode)!);
+        (result[currency] ??= {})[row.read(_t.categoryId)!] = Money(
+          row.read(sum) ?? 0,
+          currency,
+        );
+      }
+      return result;
     });
   }
 

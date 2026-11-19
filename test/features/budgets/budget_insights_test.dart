@@ -181,4 +181,22 @@ void main() {
       expect(sortByConsumption([a, b, c, d]), [b, c, a, d]);
     });
   });
+
+  group('alertes de E05', () {
+    test('≥ 80 %, actives, par part décroissante, 2 au plus', () {
+      final ok = usage('ok', limit: xof(100), spent: xof(79));
+      final warn = usage('warn', limit: xof(100), spent: xof(82));
+      final over = usage('over', limit: xof(100), spent: xof(113));
+      final full = usage('full', limit: xof(100), spent: xof(100));
+      final suspended = usage(
+        'susp',
+        limit: xof(100),
+        spent: xof(200),
+        suspended: true,
+      );
+      expect(budgetAlerts([ok, warn, over, full, suspended]), [over, full]);
+      expect(budgetAlerts([ok, warn]), [warn]);
+      expect(budgetAlerts([ok]), isEmpty);
+    });
+  });
 }
