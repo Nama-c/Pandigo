@@ -2,7 +2,8 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/pandigo_theme.dart';
 
-/// Page standard du prototype (`.scr`) : fond `bg`, marges horizontales de 20,
+/// Page standard du prototype (`.scr`) : fond `bg`, marges horizontales de 20
+/// (16 sur iOS, D-40 : [PdgThemeContext.pdgGutter]),
 /// haut = zone sûre + 10 (la zone sûre reste hors du défilement) ; en bas,
 /// 120 dp réservés quand la barre d'onglets flottante est visible, 36 sinon.
 /// Contenu en colonne, écart [gap].
@@ -13,7 +14,7 @@ class PdgScaffold extends StatelessWidget {
     this.withTabBar = false,
     this.scrollable = true,
     this.gap = PdgSpace.md,
-    this.horizontalPadding = PdgSpace.screenGutter,
+    this.horizontalPadding,
     this.crossAxisAlignment = CrossAxisAlignment.stretch,
     this.overlay,
   });
@@ -22,7 +23,9 @@ class PdgScaffold extends StatelessWidget {
   final bool withTabBar;
   final bool scrollable;
   final double gap;
-  final double horizontalPadding;
+
+  /// Marge latérale imposée ; par défaut celle de la plateforme.
+  final double? horizontalPadding;
   final CrossAxisAlignment crossAxisAlignment;
 
   /// Élément superposé au contenu (barre d'onglets, bouton fixe).
@@ -37,10 +40,11 @@ class PdgScaffold extends StatelessWidget {
     final insets = MediaQuery.paddingOf(context);
     // La zone sûre du haut reste hors du défilement : le contenu ne passe
     // jamais sous la barre d'état.
+    final side = horizontalPadding ?? context.pdgGutter;
     final padding = EdgeInsets.fromLTRB(
-      horizontalPadding,
+      side,
       _topExtra,
-      horizontalPadding,
+      side,
       insets.bottom + (withTabBar ? bottomWithTabBar : bottomPlain),
     );
     final column = Column(

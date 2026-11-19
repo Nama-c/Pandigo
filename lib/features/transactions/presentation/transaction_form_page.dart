@@ -342,7 +342,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
         child: ListView(
           controller: _categoryScroll,
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(0, 2, PdgSpace.screenGutter, 2),
+          padding: EdgeInsets.fromLTRB(0, 2, context.pdgGutter, 2),
           children: [
             for (final category in tiles) ...[
               PdgCategoryTile(
@@ -450,8 +450,8 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
           if (i > 0) const SizedBox(height: 16),
           Padding(
             padding: EdgeInsets.only(
-              left: PdgSpace.screenGutter,
-              right: identical(child, categoryRow) ? 0 : PdgSpace.screenGutter,
+              left: context.pdgGutter,
+              right: identical(child, categoryRow) ? 0 : context.pdgGutter,
             ),
             child: child,
           ),

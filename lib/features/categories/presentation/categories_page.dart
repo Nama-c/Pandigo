@@ -235,9 +235,9 @@ class _CategoriesPageState extends ConsumerState<CategoriesPage> {
         style: t.body,
         child: ListView.separated(
           padding: EdgeInsets.fromLTRB(
-            PdgSpace.screenGutter,
+            context.pdgGutter,
             insets.top + 10,
-            PdgSpace.screenGutter,
+            context.pdgGutter,
             insets.bottom + 40,
           ),
           itemCount: items.length,

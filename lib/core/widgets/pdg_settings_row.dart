@@ -22,6 +22,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.divider = true,
     this.minHeight = 54,
     this.trailingIcon,
+    this.destructive = false,
   }) : toggleValue = null,
        info = false;
 
@@ -35,6 +36,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.minHeight = 54,
   }) : toggleValue = null,
        info = true,
+       destructive = false,
        chevron = false,
        trailingIcon = null,
        onPressed = null;
@@ -49,6 +51,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.minHeight = 54,
   }) : toggleValue = value,
        info = false,
+       destructive = false,
        trailingIcon = null,
        value = null,
        chevron = false,
@@ -70,6 +73,10 @@ class PdgSettingsRow extends StatelessWidget {
   /// (« Importer des transactions »).
   final PdgUiIcon? trailingIcon;
 
+  /// Action destructive (« Effacer toutes les données ») : libellé en
+  /// `statusOverText`.
+  final bool destructive;
+
   @override
   Widget build(BuildContext context) {
     final c = context.pdg;
@@ -83,6 +90,10 @@ class PdgSettingsRow extends StatelessWidget {
       semanticLabel: [label, ?subtitle, ?value].join(', '),
       child: Container(
         constraints: BoxConstraints(minHeight: minHeight),
+        // Le prototype n'a pas de marge (`padding: 0`) : ses textes tiennent
+        // toujours en 54 dp. 8 dp gardent cette hauteur et laissent de l'air
+        // à un sous-libellé qui passe à la ligne.
+        padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: divider
             ? BoxDecoration(
                 border: Border(bottom: BorderSide(color: c.line)),
@@ -95,7 +106,13 @@ class PdgSettingsRow extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label, style: t.text(PdgTextSize.s15)),
+                  Text(
+                    label,
+                    style: t.text(
+                      PdgTextSize.s15,
+                      color: destructive ? c.statusOverText : null,
+                    ),
+                  ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 2),
                     Text(subtitle!, style: t.subtle),

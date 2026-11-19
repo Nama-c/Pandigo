@@ -2,6 +2,7 @@ import 'package:riverpod/riverpod.dart';
 
 import '../error/diagnostics_providers.dart';
 import '../time/time_providers.dart';
+import 'data_reset.dart';
 import 'pandigo_database.dart';
 import 'trash_purge.dart';
 
@@ -19,4 +20,10 @@ final trashPurgeProvider = Provider<TrashPurge>(
     clock: ref.watch(clockProvider),
     log: ref.watch(diagnosticsLogProvider),
   ),
+);
+
+/// « Effacer toutes les données » des paramètres (D-39).
+final dataResetProvider = Provider<DataReset>(
+  (ref) =>
+      DataReset(ref.watch(databaseProvider), ref.watch(diagnosticsLogProvider)),
 );

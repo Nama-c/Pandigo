@@ -6,6 +6,7 @@
 // `context.pdgText`. Les valeurs viennent de `pandigo_tokens.dart`, généré
 // depuis design/design-tokens.json.
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'pandigo_tokens.dart';
@@ -96,4 +97,14 @@ class PdgPageTransitionsBuilder extends PageTransitionsBuilder {
 extension PdgThemeContext on BuildContext {
   PdgColors get pdg => Theme.of(this).extension<PdgColors>()!;
   PdgTextStyles get pdgText => Theme.of(this).extension<PdgTextStyles>()!;
+
+  /// Marge latérale des écrans : [PdgSpace.screenGutter] (20, prototype),
+  /// [iosScreenGutter] sur iPhone, plus près de la barre d'onglets iOS
+  /// (D-40, après D-29).
+  double get pdgGutter => defaultTargetPlatform == TargetPlatform.iOS
+      ? iosScreenGutter
+      : PdgSpace.screenGutter;
 }
+
+/// Marge latérale des écrans sur iOS (D-40).
+const double iosScreenGutter = 16;

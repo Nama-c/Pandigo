@@ -2655,5 +2655,42 @@
   "dashboardRetry": "Réessayer",
   "@dashboardRetry": {
     "description": "E05 : relance le chargement."
+  },
+  "settingsErase": "Effacer toutes les données",
+  "@settingsErase": {
+    "description": "E15 : ligne de réinitialisation (D-39)."
+  },
+  "settingsEraseSub": "Revenir à Pandigo comme au premier lancement",
+  "@settingsEraseSub": {
+    "description": "E15 : sous-libellé de la réinitialisation."
+  },
+  "eraseTitle": "Effacer toutes les données ?",
+  "@eraseTitle": {
+    "description": "Feuille de réinitialisation (D-39) : titre."
+  },
+  "eraseBody": "Vos transactions, la corbeille, vos budgets, vos catégories personnalisées, vos imports et vos réglages seront supprimés de cet appareil. Cette action est définitive : rien ne pourra être récupéré.",
+  "@eraseBody": {
+    "description": "Feuille de réinitialisation : ce qui sera effacé."
+  },
+  "eraseWord": "EFFACER",
+  "@eraseWord": {
+    "description": "Mot à taper pour confirmer la réinitialisation."
+  },
+  "eraseTypeHint": "Tapez {word} pour confirmer",
+  "@eraseTypeHint": {
+    "description": "Feuille de réinitialisation : consigne du champ.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "eraseConfirm": "Tout effacer",
+  "@eraseConfirm": {
+    "description": "Feuille de réinitialisation : bouton destructif."
+  },
+  "eraseFailed": "Effacement impossible. Vos données sont inchangées. Réessayez dans un instant.",
+  "@eraseFailed": {
+    "description": "Feuille de réinitialisation : échec (proposition)."
   }
 }

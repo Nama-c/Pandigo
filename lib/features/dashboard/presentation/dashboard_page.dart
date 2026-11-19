@@ -215,24 +215,28 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
             ),
           ),
           const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: _FlowTile(
-                  income: true,
-                  label: l10n.dashboardIncome(_period.name),
-                  amount: '+${formatAmount(period.income).number}',
+          // Tuiles de même hauteur, même si un seul libellé passe à la ligne.
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _FlowTile(
+                    income: true,
+                    label: l10n.dashboardIncome(_period.name),
+                    amount: '+${formatAmount(period.income).number}',
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _FlowTile(
-                  income: false,
-                  label: l10n.dashboardExpense(_period.name),
-                  amount: '$minusSign${formatAmount(period.expense).number}',
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _FlowTile(
+                    income: false,
+                    label: l10n.dashboardExpense(_period.name),
+                    amount: '$minusSign${formatAmount(period.expense).number}',
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: 16),
           widget.budgetLine(_period),
@@ -287,23 +291,22 @@ class _FlowTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Sur un écran étroit, « Revenus · cette semaine » passe à la
+            // ligne, comme dans le prototype, au lieu d'être coupé.
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                PdgIcon(
-                  income ? PdgUiIcon.arrowDownRight : PdgUiIcon.arrowUpLeft,
-                  size: 16,
-                  color: color,
-                  strokeWidth: 2.4,
-                ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: t.subtle,
+                Padding(
+                  padding: const EdgeInsets.only(top: 1),
+                  child: PdgIcon(
+                    income ? PdgUiIcon.arrowDownRight : PdgUiIcon.arrowUpLeft,
+                    size: 16,
+                    color: color,
+                    strokeWidth: 2.4,
                   ),
                 ),
+                const SizedBox(width: 6),
+                Expanded(child: Text(label, style: t.subtle)),
               ],
             ),
             const SizedBox(height: 6),

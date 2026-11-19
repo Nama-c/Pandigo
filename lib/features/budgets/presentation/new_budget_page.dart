@@ -263,9 +263,9 @@ class _NewBudgetPageState extends ConsumerState<NewBudgetPage> {
         child: LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
-              PdgSpace.screenGutter,
+              context.pdgGutter,
               insets.top + 10,
-              PdgSpace.screenGutter,
+              context.pdgGutter,
               insets.bottom + 32,
             ),
             child: ConstrainedBox(

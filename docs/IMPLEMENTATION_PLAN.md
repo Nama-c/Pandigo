@@ -130,6 +130,10 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **État** : fait le 19 novembre 2026, validé sur Galaxy S25 et iPhone 11. Sans décision sur N-01, la règle par défaut s'applique : solde, tuiles, ligne budget, alertes et répartition dans la devise principale, et la phrase « Les opérations en EUR ne sont pas comptées ici. » signale les autres devises ; les dernières transactions montrent toutes les devises. Propositions retenues : le squelette s'affiche pendant la lecture réelle des données, sans délai imposé de 750 ms ; la carte d'erreur apparaît si la lecture du solde, des totaux ou de la devise échoue, et « Réessayer » relance la lecture ; « Analyser » ouvre l'onglet Statistiques, encore réduit à son titre (étape 9). Une ligne budget, une alerte ou « Créer un budget » mènent à E12 ou E13 sur la période choisie. Parcours : `test/app/journey_dashboard_test.dart`.
 - ⛔ Carte « Paiement détecté » : avec la détection Android (étape ultérieure).
 
+### Hors étape — `feature/data-reset` (D-39)
+- **Contenu** : « Effacer toutes les données » dans les Paramètres, confirmation en tapant « EFFACER », retour à la présentation ; `DataReset` (`lib/core/database/data_reset.dart`) vide la base dans une transaction, recrée les catégories prédéfinies et vide le journal de diagnostic.
+- **État** : fait le 19 novembre 2026, validé sur Galaxy S25 et iPhone 11. Parcours : `test/app/journey_erase_test.dart`. Avec la même branche : marge de 16 points sur iOS (D-40), marge verticale des lignes de réglage, libellés des tuiles de E05 qui passent à la ligne.
+
 ### Étape 9 — `feature/statistics`
 - **Contenu** : E14, cinq graphiques, comparaisons.
 - **Sortie** : parcours G, sur données réelles et non sur l'historique fictif du prototype.

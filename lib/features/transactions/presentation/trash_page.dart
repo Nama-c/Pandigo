@@ -195,9 +195,9 @@ class TrashPage extends ConsumerWidget {
         style: t.body,
         child: ListView.separated(
           padding: EdgeInsets.fromLTRB(
-            PdgSpace.screenGutter,
+            context.pdgGutter,
             insets.top + 10,
-            PdgSpace.screenGutter,
+            context.pdgGutter,
             insets.bottom + 40,
           ),
           itemCount: items.length,

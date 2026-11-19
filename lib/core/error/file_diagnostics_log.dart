@@ -48,6 +48,18 @@ final class RotatingFileDiagnosticsLog implements DiagnosticsLog {
     return buffer.toString();
   }
 
+  @override
+  Future<void> clear() {
+    _pending = _pending
+        .then((_) async {
+          for (final file in [_previous, _current]) {
+            if (file.existsSync()) await file.delete();
+          }
+        })
+        .catchError((Object _) {});
+    return _pending;
+  }
+
   Future<void> _append(String line) async {
     await directory.create(recursive: true);
     final current = _current;
@@ -75,4 +87,10 @@ final class MemoryDiagnosticsLog implements DiagnosticsLog {
 
   @override
   Future<String> read() async => _lines.isEmpty ? '' : '${_lines.join('\n')}\n';
+
+  @override
+  Future<void> clear() async {
+    events.clear();
+    _lines.clear();
+  }
 }
