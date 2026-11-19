@@ -132,7 +132,7 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 
 ### Hors étape — `feature/data-reset` (D-39)
 - **Contenu** : « Effacer toutes les données » dans les Paramètres, confirmation en tapant « EFFACER », retour à la présentation ; `DataReset` (`lib/core/database/data_reset.dart`) vide la base dans une transaction, recrée les catégories prédéfinies et vide le journal de diagnostic.
-- **État** : fait le 19 novembre 2026, en attente de validation sur Galaxy S25 et iPhone 11. Parcours : `test/app/journey_erase_test.dart`.
+- **État** : fait le 19 novembre 2026, validé sur Galaxy S25 et iPhone 11. Parcours : `test/app/journey_erase_test.dart`. Avec la même branche : marge de 16 points sur iOS (D-40), marge verticale des lignes de réglage, libellés des tuiles de E05 qui passent à la ligne.
 
 ### Étape 9 — `feature/statistics`
 - **Contenu** : E14, cinq graphiques, comparaisons.
