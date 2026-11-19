@@ -22,6 +22,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.divider = true,
     this.minHeight = 54,
     this.trailingIcon,
+    this.destructive = false,
   }) : toggleValue = null,
        info = false;
 
@@ -35,6 +36,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.minHeight = 54,
   }) : toggleValue = null,
        info = true,
+       destructive = false,
        chevron = false,
        trailingIcon = null,
        onPressed = null;
@@ -49,6 +51,7 @@ class PdgSettingsRow extends StatelessWidget {
     this.minHeight = 54,
   }) : toggleValue = value,
        info = false,
+       destructive = false,
        trailingIcon = null,
        value = null,
        chevron = false,
@@ -69,6 +72,10 @@ class PdgSettingsRow extends StatelessWidget {
   /// Icône d'action à droite, en `accent`, à la place du chevron
   /// (« Importer des transactions »).
   final PdgUiIcon? trailingIcon;
+
+  /// Action destructive (« Effacer toutes les données ») : libellé en
+  /// `statusOverText`.
+  final bool destructive;
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +102,13 @@ class PdgSettingsRow extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label, style: t.text(PdgTextSize.s15)),
+                  Text(
+                    label,
+                    style: t.text(
+                      PdgTextSize.s15,
+                      color: destructive ? c.statusOverText : null,
+                    ),
+                  ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 2),
                     Text(subtitle!, style: t.subtle),

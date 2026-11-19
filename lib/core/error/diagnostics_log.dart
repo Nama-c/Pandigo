@@ -155,4 +155,7 @@ abstract interface class DiagnosticsLog {
 
   /// Contenu du journal, du plus ancien au plus récent, pour l'export.
   Future<String> read();
+
+  /// Vide le journal (« Effacer toutes les données », D-39).
+  Future<void> clear();
 }

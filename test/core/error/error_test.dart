@@ -194,5 +194,28 @@ void main() {
       expect(log.events.single.name, 'app.start');
       expect(await log.read(), '2026-11-14T11:40:00.000Z INFO app.start\n');
     });
+
+    test('vider le journal efface les deux fichiers (D-39)', () async {
+      final log = RotatingFileDiagnosticsLog(
+        directory: directory,
+        clock: fixed,
+        maxBytes: 200,
+      );
+      for (var i = 0; i < 40; i++) {
+        log.record(DiagnosticEvent('tick', data: {'i': i}));
+      }
+      await log.clear();
+      expect(directory.listSync().whereType<File>(), isEmpty);
+      expect(await log.read(), isEmpty);
+      // Le journal reste utilisable.
+      log.record(DiagnosticEvent('app.start'));
+      expect(await log.read(), contains('app.start'));
+
+      final memory = MemoryDiagnosticsLog(clock: fixed)
+        ..record(DiagnosticEvent('app.start'));
+      await memory.clear();
+      expect(memory.events, isEmpty);
+      expect(await memory.read(), isEmpty);
+    });
   });
 }

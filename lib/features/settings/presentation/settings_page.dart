@@ -12,6 +12,7 @@ import '../../transactions/domain/transaction.dart';
 import '../../transactions/domain/transaction_providers.dart';
 import '../domain/settings_providers.dart';
 import '../domain/settings_repository.dart';
+import 'erase_data_sheet.dart';
 
 final _currencyProvider = StreamProvider.autoDispose<Currency>(
   (ref) => ref.watch(settingsRepositoryProvider).watchMainCurrency(),
@@ -37,6 +38,7 @@ class SettingsPage extends ConsumerWidget {
     required this.onOpenCategories,
     required this.onOpenTrash,
     required this.onOpenImport,
+    required this.onDataErased,
     super.key,
   });
 
@@ -45,6 +47,9 @@ class SettingsPage extends ConsumerWidget {
 
   /// Import de transactions depuis un fichier (ADR-0020).
   final VoidCallback onOpenImport;
+
+  /// Après « Effacer toutes les données » : retour à la présentation (D-39).
+  final VoidCallback onDataErased;
 
   static String currencyLabel(AppLocalizations l10n, Currency currency) =>
       switch (currency.code) {
@@ -154,6 +159,20 @@ class SettingsPage extends ConsumerWidget {
           subtitle: l10n.settingsStorageSub,
           value: l10n.settingsStorageValue,
           divider: false,
+        ),
+      ]),
+      // Dernière ligne des paramètres, à part, en corail (D-39).
+      card([
+        PdgSettingsRow(
+          label: l10n.settingsErase,
+          subtitle: l10n.settingsEraseSub,
+          destructive: true,
+          chevron: false,
+          divider: false,
+          onPressed: () async {
+            final erased = await showEraseDataSheet(context);
+            if (erased == true) onDataErased();
+          },
         ),
       ]),
     ];

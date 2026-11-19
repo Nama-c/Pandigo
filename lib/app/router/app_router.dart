@@ -148,6 +148,15 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           onOpenCategories: () => context.push(AppRoutes.categories),
           onOpenTrash: () => context.push(AppRoutes.trash),
           onOpenImport: () => context.push(AppRoutes.import),
+          // Tout est effacé : l'application repart comme au premier
+          // lancement, sur la présentation (D-39).
+          onDataErased: () {
+            ProviderScope.containerOf(
+              context,
+              listen: false,
+            ).invalidate(budgetsTabPeriodProvider);
+            context.go(AppRoutes.onboarding);
+          },
         ),
       ),
       GoRoute(

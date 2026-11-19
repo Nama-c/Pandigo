@@ -73,6 +73,28 @@ final class PandigoDatabase extends _$PandigoDatabase {
     },
   );
 
+  /// Efface toutes les données (D-39) : transactions et corbeille, lots
+  /// d'import, budgets et leur journal, soldes initiaux, suggestions de
+  /// paiement, catégories et réglages, dans une seule transaction ; puis les
+  /// catégories prédéfinies sont recréées, comme à la création de la base.
+  /// Le schéma ne change pas.
+  Future<void> eraseAllData() => transaction(() async {
+    // Les tables qui en référencent d'autres d'abord (clés étrangères).
+    for (final TableInfo<Table, Object?> table in [
+      budgetRevisions,
+      budgets,
+      paymentSuggestions,
+      transactions,
+      importBatches,
+      openingBalanceRevisions,
+      settings,
+      categories,
+    ]) {
+      await delete(table).go();
+    }
+    await _insertPresetCategories();
+  });
+
   Future<void> _insertPresetCategories() async {
     final timestamp = now();
     await batch((batch) {
