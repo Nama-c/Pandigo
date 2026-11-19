@@ -4,10 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/date_labels.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/money/amount_format.dart';
 import '../../../core/theme/pandigo_theme.dart';
-import '../../../core/time/civil_date.dart';
+import '../../../core/time/period.dart';
 import '../../../core/time/time_providers.dart';
 import '../../../core/widgets/pdg_widgets.dart';
+import '../../budgets/domain/budget.dart';
+import '../../budgets/domain/budget_insights.dart';
+import '../../budgets/domain/budget_providers.dart';
 import '../../categories/domain/category.dart';
 import '../../categories/domain/category_providers.dart';
 import '../../settings/domain/settings_providers.dart';
@@ -28,7 +32,8 @@ typedef CreateCategoryFromEntry =
 
 /// Formulaire de transaction (E09), en création ou en modification
 /// ([editId]). Se ferme avec le message du toast à afficher par l'écran
-/// d'origine, ou `null` (bouton Fermer, retour).
+/// d'origine, complété du statut du budget (§3.2), ou `null` (bouton
+/// Fermer, retour).
 class TransactionFormPage extends ConsumerStatefulWidget {
   const TransactionFormPage({
     required this.onCreateCategory,
@@ -163,14 +168,68 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
     if (date != null) _controller.setDate(date);
   }
 
-  Future<void> _save(String? categoryId) async {
+  /// Effet de la saisie sur le budget de sa catégorie (D-35, D-36) ; `null`
+  /// pour un revenu ou sans budget concerné.
+  BudgetImpact? _impact(TransactionFormState form, String? categoryId) {
+    if (categoryId == null || form.type != FlowType.expense) return null;
+    final usage = budgetForExpense(
+      monthly: ref.watch(budgetUsageProvider(PeriodKind.monthly)).value ?? [],
+      weekly: ref.watch(budgetUsageProvider(PeriodKind.weekly)).value ?? [],
+      categoryId: categoryId,
+      currency: form.entry.currency,
+      date: form.date,
+      today: _today,
+    );
+    if (usage == null) return null;
+    final edited = form.editing?.transaction;
+    return BudgetImpact.of(
+      usage,
+      form.entry.amount,
+      today: _today,
+      replaced: edited == null || edited.type != FlowType.expense
+          ? null
+          : (
+              categoryId: edited.categoryId,
+              amount: edited.amount,
+              date: edited.occurredOn,
+            ),
+    );
+  }
+
+  Future<void> _save(
+    String? categoryId,
+    BudgetImpact? impact,
+    String categoryName,
+  ) async {
     if (categoryId == null) return;
     final l10n = AppLocalizations.of(context);
     final labels = DateLabels(l10n);
     final editing = ref.read(transactionFormControllerProvider)!.isEditing;
     final saved = await _controller.save(categoryId: categoryId);
     if (saved == null || !mounted) return;
-    Navigator.of(context).pop(_toastFor(saved, editing, l10n, labels));
+    final text = _toastFor(saved, editing, l10n, labels);
+    // Statut du budget à partir de 80 % (§3.2) ; l'impact a été calculé
+    // sur ce qui vient d'être enregistré.
+    final PdgToastMessage message = switch (impact?.statusAfter) {
+      BudgetStatus.warn => (
+        text: l10n.toastWithBudgetWarn(
+          text,
+          categoryName,
+          '${impact!.percentAfter}',
+        ),
+        tone: PdgToastTone.warn,
+      ),
+      BudgetStatus.over => (
+        text: l10n.toastWithBudgetOver(
+          text,
+          categoryName,
+          '${impact!.percentAfter}',
+        ),
+        tone: PdgToastTone.over,
+      ),
+      _ => (text: text, tone: PdgToastTone.ok),
+    };
+    Navigator.of(context).pop(message);
   }
 
   String _toastFor(
@@ -354,11 +413,21 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
       ],
     );
 
+    final impact = _impact(form, categoryId);
+    final categoryName = selected?.label(l10n) ?? '';
+
     final saveLabel = form.isEditing
         ? l10n.formSaveChanges
         : (isExpense ? l10n.formSaveExpense : l10n.formSaveIncome);
 
-    final content = <Widget>[header, amount, categoryRow, dateRow];
+    final content = <Widget>[
+      header,
+      amount,
+      categoryRow,
+      dateRow,
+      if (impact != null)
+        _BudgetImpactPreview(impact: impact, category: categoryName),
+    ];
     final bottom = <Widget>[
       PdgAmountKeypad(
         decimal: form.entry.hasDecimalKey,
@@ -368,7 +437,9 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
       PdgButton(
         label: saveLabel,
         loading: form.saving,
-        onPressed: categoryId == null ? null : () => _save(categoryId),
+        onPressed: categoryId == null
+            ? null
+            : () => _save(categoryId, impact, categoryName),
       ),
     ];
 
@@ -447,4 +518,95 @@ class _DateChip extends StatelessWidget {
     horizontalPadding: 10,
     onPressed: onPressed,
   );
+}
+
+/// Aperçu de l'effet sur le budget (E09) : fond `surface`, ambre à 80 % ou
+/// corail à 100 %, rayon 12, marges 10 / 12 ; barre de 6 (la part déjà
+/// dépensée à 50 % d'opacité, puis la saisie) et « Alimentation : 62 % →
+/// 86 % » 12 dans la couleur du statut ; en dépassement, « Dépassement de
+/// … Vous pouvez quand même enregistrer. ».
+class _BudgetImpactPreview extends StatelessWidget {
+  const _BudgetImpactPreview({required this.impact, required this.category});
+
+  final BudgetImpact impact;
+  final String category;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pdg;
+    final t = context.pdgText;
+    final l10n = AppLocalizations.of(context);
+    final status = switch (impact.statusAfter) {
+      BudgetStatus.ok => PdgBudgetStatus.ok,
+      BudgetStatus.warn => PdgBudgetStatus.warn,
+      BudgetStatus.over => PdgBudgetStatus.over,
+    };
+    final color = c.budgetStatus(status);
+    final text = l10n.formImpact(
+      category,
+      '${impact.percentBefore}',
+      '${impact.percentAfter}',
+    );
+    final over = status == PdgBudgetStatus.over
+        ? l10n.formImpactOver(formatAmount(impact.overBy).text)
+        : null;
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: [text, ?over].join('. '),
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: switch (status) {
+              PdgBudgetStatus.over => c.statusOverBg,
+              PdgBudgetStatus.warn => c.statusWarnBg,
+              PdgBudgetStatus.ok => c.surface,
+            },
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: PdgBudgetBar(
+                      ratio: impact.ratioAfter,
+                      hatchOverflow: false,
+                      priorRatio: impact.ratioBefore.clamp(0, 1),
+                      status: status,
+                      height: 6,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  // Un nom long se coupe avant d'écraser la barre.
+                  Flexible(
+                    flex: 3,
+                    child: Text(
+                      text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: t.text(
+                        PdgTextSize.s12,
+                        tabular: true,
+                        color: color,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (over != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  over,
+                  style: t.text(PdgTextSize.s12, color: c.statusOverText),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

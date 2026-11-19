@@ -46,6 +46,10 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-32 | 17/11/2026 | Lecture des PDF | `pdfrx` (PDFium, licence libre) plutôt que Syncfusion (licence commerciale). | ADR-0020 |
 | D-33 | 17/11/2026 | Origine des transactions importées | Schéma version 2 : source « import », nom du fichier et lot d'import enregistrés ; ligne « Source » dans E07 ; « Annuler cet import » met le lot à la corbeille, même plus tard. | ADR-0020, ADR-0014 |
 | D-34 | 17/11/2026 | Doublon probable à l'import | Même jour, même montant, même sens et même devise qu'une transaction active : ligne décochée, importable si on la coche. | Q-07 tranchée pour l'import ; reste ouverte pour la détection Android |
+| D-35 | 19/11/2026 | Budget mensuel et hebdomadaire sur une même catégorie | L'aperçu de E09, la carte budget de E07 et le statut du toast suivent le budget mensuel de la catégorie ; sans budget mensuel, ils suivent l'hebdomadaire. | Q-29 tranchée ; `feature/budgets` |
+| D-36 | 19/11/2026 | Aperçu et toast hors de la période en cours | L'aperçu de E09, la carte de E07 et le statut du toast n'apparaissent que si la dépense compte dans la période en cours de son budget : rien pour une date d'une période passée ni pour une opération planifiée (ADR-0008). | `feature/budgets` |
+| D-37 | 19/11/2026 | Limite d'un budget en EUR ou en USD (E13) | La limite accepte une virgule et 2 décimales (comme D-26) ; les raccourcis 10 000 / 25 000 / 50 000 / 75 000 sont masqués. En XOF et en XAF, E13 reste celui du design. | N-02 étendue à E13 |
+| D-38 | 19/11/2026 | Dernier jour d'une période (E12) | Le résumé affiche « Dernier jour » au lieu de « 0 jour restant ». | `feature/budgets` |
 
 Hypothèses annoncées le 16/11/2026 et non contestées, appliquées comme propositions (pas comme décisions) : un solde initial par devise, sans date d'effet (recommandation de N-08) ; montants en EUR et en USD affichés avec 2 décimales (saisie des centimes : D-26).
 

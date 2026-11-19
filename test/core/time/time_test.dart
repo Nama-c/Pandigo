@@ -172,6 +172,17 @@ void main() {
       expect(week.daysRemaining(week.start.addDays(-1)), 7);
     });
 
+    test('repère du jour : part écoulée à la fin du jour (E12)', () {
+      final month = Period.containing(PeriodKind.monthly, saturday);
+      final week = Period.containing(PeriodKind.weekly, saturday);
+      expect(month.elapsedFraction(saturday), closeTo(0.467, 0.001));
+      expect(week.elapsedFraction(saturday), closeTo(0.857, 0.001));
+      expect(week.elapsedFraction(week.start), closeTo(1 / 7, 1e-9));
+      expect(week.elapsedFraction(week.end), 1);
+      expect(week.elapsedFraction(week.start.addDays(-1)), 0);
+      expect(week.elapsedFraction(week.end.addDays(1)), 1);
+    });
+
     test('égalité', () {
       expect(
         Period.containing(PeriodKind.weekly, saturday),

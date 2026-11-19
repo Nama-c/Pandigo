@@ -12,6 +12,10 @@ enum PdgToastTone { ok, warn, over, neutral }
 /// [PdgMotion.toastWithAction] à l'écran.
 typedef PdgToastAction = ({String label, VoidCallback onPressed});
 
+/// Message d'un toast et son ton : ce qu'un écran plein écran renvoie à
+/// son écran d'origine, qui l'affiche (formulaire de transaction, E13).
+typedef PdgToastMessage = ({String text, PdgToastTone tone});
+
 /// Toast du prototype (`.toast`) : `toastBg` / `toastFg`, rayon 14, marges
 /// 12 / 14, point de 10, texte 14/500, ombre de toast ; à 20 dp des bords,
 /// 106 dp au-dessus du bas avec la barre d'onglets (100 sans), zone sûre en

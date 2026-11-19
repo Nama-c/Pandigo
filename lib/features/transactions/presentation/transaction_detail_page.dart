@@ -10,6 +10,7 @@ import '../../../core/time/period.dart';
 import '../../../core/time/time_providers.dart';
 import '../../../core/widgets/pdg_widgets.dart';
 import '../../budgets/domain/budget.dart';
+import '../../budgets/domain/budget_insights.dart';
 import '../../budgets/domain/budget_providers.dart';
 import '../../categories/domain/category.dart';
 import '../domain/import_batch.dart';
@@ -30,17 +31,6 @@ final _transactionProvider = StreamProvider.autoDispose
       (ref, id) => ref.watch(transactionRepositoryProvider).watchById(id),
     );
 
-/// Budgets mensuels et leur consommation du mois courant.
-final _monthlyUsageProvider = StreamProvider.autoDispose<List<BudgetUsage>>((
-  ref,
-) {
-  final today = ref.watch(todayProvider).value;
-  if (today == null) return const Stream.empty();
-  return ref
-      .watch(budgetRepositoryProvider)
-      .watchUsage(PeriodKind.monthly, today: today);
-});
-
 /// Détail d'une transaction (E07). [onEdit] ouvre le formulaire en
 /// modification et renvoie le message du toast ; après une mise à la
 /// corbeille confirmée, la page se ferme (D-27).
@@ -52,12 +42,17 @@ class TransactionDetailPage extends ConsumerWidget {
   });
 
   final String id;
-  final Future<String?> Function() onEdit;
+  final Future<PdgToastMessage?> Function() onEdit;
 
   Future<void> _edit(BuildContext context) async {
     final message = await onEdit();
     if (message != null && context.mounted) {
-      PdgToast.show(context, message, aboveTabBar: false);
+      PdgToast.show(
+        context,
+        message.text,
+        tone: message.tone,
+        aboveTabBar: false,
+      );
     }
   }
 
@@ -403,12 +398,13 @@ class _Badge extends StatelessWidget {
   }
 }
 
-/// Carte budget de E07 : si la dépense compte dans le budget **mensuel**
-/// actif de sa catégorie, « Budget {Cat} N % », la barre (le reste du budget
-/// en clair, la part de cette dépense en plein) et sa part du budget.
+/// Carte budget de E07 : si la dépense compte dans le budget de sa
+/// catégorie (le mensuel, sinon l'hebdomadaire, D-35), « Budget {Cat} N % »,
+/// la barre (le reste du budget en clair, la part de cette dépense en plein)
+/// et sa part du budget.
 ///
-/// Proposition : la carte n'apparaît que pour une dépense du mois courant, la
-/// seule période dont la consommation est connue ici.
+/// La carte n'apparaît que pour une dépense de la période en cours, la seule
+/// dont la consommation est connue ici (D-36).
 class _BudgetShare extends ConsumerWidget {
   const _BudgetShare({required this.transaction, required this.category});
 
@@ -417,16 +413,18 @@ class _BudgetShare extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final usages = ref.watch(_monthlyUsageProvider).value ?? const [];
-    final usage = usages
-        .where(
-          (u) =>
-              u.budget.categoryId == transaction.categoryId &&
-              !u.budget.isSuspended &&
-              u.budget.limit.currency == transaction.amount.currency &&
-              u.period.contains(transaction.occurredOn),
-        )
-        .firstOrNull;
+    final today = ref.watch(todayProvider).value;
+    if (today == null || transaction.type != FlowType.expense) {
+      return const SizedBox.shrink();
+    }
+    final usage = budgetForExpense(
+      monthly: ref.watch(budgetUsageProvider(PeriodKind.monthly)).value ?? [],
+      weekly: ref.watch(budgetUsageProvider(PeriodKind.weekly)).value ?? [],
+      categoryId: transaction.categoryId,
+      currency: transaction.amount.currency,
+      date: transaction.occurredOn,
+      today: today,
+    );
     if (usage == null) return const SizedBox.shrink();
 
     final c = context.pdg;
@@ -461,7 +459,9 @@ class _BudgetShare extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  '${(ratio * 100).round()} %',
+                  l10n.budgetPercent(
+                    '${budgetPercent(usage.spent, usage.budget.limit)}',
+                  ),
                   style: t.text(
                     PdgTextSize.s13,
                     tabular: true,
@@ -477,7 +477,14 @@ class _BudgetShare extends ConsumerWidget {
               status: status,
             ),
             const SizedBox(height: 10),
-            Text(l10n.detailBudgetShare(shareText, limitText), style: t.subtle),
+            Text(
+              l10n.detailBudgetShare(
+                shareText,
+                usage.budget.period.name,
+                limitText,
+              ),
+              style: t.subtle,
+            ),
           ],
         ),
       ),

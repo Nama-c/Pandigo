@@ -512,6 +512,15 @@ class _CatalogPageState extends State<CatalogPage> {
           onSecondary: () {},
         ),
         PdgEmptyState(
+          icon: PdgUiIcon.pieChart,
+          illustration: const PdgBudgetEmptyGlyph(),
+          title: 'Aucun budget mensuel',
+          body:
+              'Fixez une limite par catégorie. Pandigo vous prévient à 80 % sans jamais bloquer une saisie.',
+          actionLabel: 'Créer un budget',
+          onAction: () {},
+        ),
+        PdgEmptyState(
           compact: true,
           icon: PdgUiIcon.plus,
           title: 'Aucune catégorie personnalisée',

@@ -77,7 +77,7 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 | Q-25 | Phrases ambiguës, plusieurs transactions dans une phrase | Règles du parseur | B |
 | Q-26 | Même nom de catégorie en dépense et en revenu | Aucune : l'unicité par type l'autorise déjà | C |
 | Q-27 | Budget d'une catégorie archivée | Une règle de requête | B |
-| Q-29 | Budget hebdomadaire et mensuel sur la même catégorie : lequel afficher ? | Règle d'affichage | B |
+| Q-29 | ~~Budget hebdomadaire et mensuel sur la même catégorie : lequel afficher ?~~ (tranchée : le mensuel, sinon l’hebdomadaire, D-35) | Règle d'affichage | B |
 | Q-30 | Accès à la gestion des catégories | Navigation | C |
 | Q-35 | Mémoriser la période choisie | Une clé de réglage | C |
 | Q-28, Q-31 à Q-34, Q-36 à Q-38 | Langues, personas, réordonnancement, haptique, masquage dans le sélecteur d'applications, profil, intégrations, tablettes | Aucun en V1 | C |

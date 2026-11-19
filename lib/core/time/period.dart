@@ -68,6 +68,16 @@ final class Period {
     return today.daysUntil(end);
   }
 
+  /// Position du repère « Aujourd'hui » (E12) : part de la période écoulée à
+  /// la fin de [today], entre 0 et 1. Le samedi 14 novembre 2026 : 14/30
+  /// pour le mois, 6/7 pour la semaine, comme le prototype (46,7 % et
+  /// 85,7 %).
+  double elapsedFraction(CivilDate today) {
+    if (today < start) return 0;
+    if (today > end) return 1;
+    return (start.daysUntil(today) + 1) / lengthInDays;
+  }
+
   @override
   bool operator ==(Object other) =>
       other is Period && other.kind == kind && other.start == start;

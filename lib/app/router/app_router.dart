@@ -4,9 +4,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/time/period.dart';
 import '../../core/widgets/pdg_widgets.dart';
 
 import '../../features/budgets/presentation/budgets_page.dart';
+import '../../features/budgets/presentation/new_budget_page.dart';
 import '../../features/categories/domain/category.dart';
 import '../../features/categories/presentation/categories_page.dart';
 import '../../features/categories/presentation/category_edit_page.dart';
@@ -39,6 +41,12 @@ abstract final class AppRoutes {
 
   /// Formulaire de transaction (E09), en création.
   static const newTransaction = '/transaction/new';
+
+  /// Nouveau budget (E13), sur une période (`?period=weekly|monthly`).
+  static String newBudget(PeriodKind period) => Uri(
+    path: '/budget/new',
+    queryParameters: {'period': period.name},
+  ).toString();
 
   /// Corbeille (D-27).
   static const trash = '/trash';
@@ -96,7 +104,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       // d'origine.
       GoRoute(
         path: AppRoutes.newTransaction,
-        pageBuilder: (context, state) => PdgSheetPage<String>(
+        pageBuilder: (context, state) => PdgSheetPage<PdgToastMessage>(
           key: state.pageKey,
           child: TransactionFormPage(
             onCreateCategory: (type, name) =>
@@ -106,12 +114,24 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       ),
       GoRoute(
         path: '/transaction/:id/edit',
-        pageBuilder: (context, state) => PdgSheetPage<String>(
+        pageBuilder: (context, state) => PdgSheetPage<PdgToastMessage>(
           key: state.pageKey,
           child: TransactionFormPage(
             editId: state.pathParameters['id'],
             onCreateCategory: (type, name) =>
                 createCategoryFromEntry(context, type, name),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/budget/new',
+        pageBuilder: (context, state) => PdgSheetPage<NewBudgetOutcome>(
+          key: state.pageKey,
+          child: NewBudgetPage(
+            period:
+                PeriodKind.values
+                    .asNameMap()[state.uri.queryParameters['period']] ??
+                PeriodKind.monthly,
           ),
         ),
       ),
@@ -177,7 +197,8 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           final id = state.pathParameters['id']!;
           return TransactionDetailPage(
             id: id,
-            onEdit: () => context.push<String>(AppRoutes.editTransaction(id)),
+            onEdit: () =>
+                context.push<PdgToastMessage>(AppRoutes.editTransaction(id)),
           );
         },
       ),
@@ -199,7 +220,13 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               onImport: () => context.push(AppRoutes.import),
             ),
           ),
-          _branch(AppRoutes.budgets, (_) => const BudgetsPage()),
+          _branch(
+            AppRoutes.budgets,
+            (context) => BudgetsPage(
+              onCreate: (period) =>
+                  context.push<NewBudgetOutcome>(AppRoutes.newBudget(period)),
+            ),
+          ),
           _branch(AppRoutes.stats, (_) => const StatisticsPage()),
         ],
       ),
