@@ -309,6 +309,40 @@ final class DriftTransactionRepository implements TransactionRepository {
   }
 
   @override
+  Stream<Map<Currency, Map<CivilDate, FlowTotals>>> watchDailyTotals(
+    CivilDate from,
+    CivilDate to, {
+    required CivilDate today,
+  }) {
+    final sum = _t.amountMinor.sum();
+    final query = _db.selectOnly(_t)
+      ..addColumns([_t.currencyCode, _t.occurredOn, _t.type, sum])
+      ..where(_t.isRealised(today) & _t.isBetween(from, to))
+      ..groupBy([_t.currencyCode, _t.occurredOn, _t.type]);
+    return query.watch().map((rows) {
+      final result = <Currency, Map<CivilDate, FlowTotals>>{};
+      for (final row in rows) {
+        final currency = Currency.fromCode(row.read(_t.currencyCode)!);
+        final day = CivilDate.parse(row.read(_t.occurredOn)!);
+        final amount = Money(row.read(sum) ?? 0, currency);
+        final days = result[currency] ??= {};
+        final current = days[day] ?? FlowTotals.zero(currency);
+        days[day] = switch (FlowType.fromStorage(row.read(_t.type)!)) {
+          FlowType.income => FlowTotals(
+            income: amount,
+            expense: current.expense,
+          ),
+          FlowType.expense => FlowTotals(
+            income: current.income,
+            expense: amount,
+          ),
+        };
+      }
+      return result;
+    });
+  }
+
+  @override
   Stream<Map<Currency, Map<String, Money>>> watchExpensesByCategory(
     Period period, {
     required CivilDate today,

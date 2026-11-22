@@ -2692,5 +2692,143 @@
   "eraseFailed": "Effacement impossible. Vos données sont inchangées. Réessayez dans un instant.",
   "@eraseFailed": {
     "description": "Feuille de réinitialisation : échec (proposition)."
+  },
+  "statsPeriodGroup": "Période des statistiques",
+  "@statsPeriodGroup": {
+    "description": "E14 : sélecteur Semaine / Mois (accessibilité)."
+  },
+  "statsWeek": "Semaine",
+  "@statsWeek": {
+    "description": "E14 : sélecteur de période."
+  },
+  "statsMonth": "Mois",
+  "@statsMonth": {
+    "description": "E14 : sélecteur de période."
+  },
+  "statsFlowTitle": "Revenus vs dépenses",
+  "@statsFlowTitle": {
+    "description": "E14 : titre de la carte des barres appariées."
+  },
+  "statsNet": "{period, select, weekly{Solde de la semaine} other{Solde du mois}}",
+  "@statsNet": {
+    "description": "E14 : sous-titre du solde de la période.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "statsIncome": "Revenus",
+  "@statsIncome": {
+    "description": "E14 : légende des barres de revenus."
+  },
+  "statsExpense": "Dépenses",
+  "@statsExpense": {
+    "description": "E14 : légende des barres de dépenses."
+  },
+  "statsBarDetail": "{label} : revenus {income}, dépenses {expense}",
+  "@statsBarDetail": {
+    "description": "E14 : une paire de barres, pour les lecteurs d'écran.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "statsBarsSemantics": "{period, select, weekly{Revenus et dépenses de la semaine, par jour} other{Revenus et dépenses des six derniers mois}}. {details}.",
+  "@statsBarsSemantics": {
+    "description": "E14 : résumé des barres pour les lecteurs d'écran.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "statsSplitTitle": "Répartition des dépenses",
+  "@statsSplitTitle": {
+    "description": "E14 : titre de la carte de répartition."
+  },
+  "statsTotal": "Total",
+  "@statsTotal": {
+    "description": "E14 : surtitre au centre de l'anneau."
+  },
+  "statsSplitEmpty": "Pas encore de dépenses sur cette période.",
+  "@statsSplitEmpty": {
+    "description": "E14 : répartition sans dépense."
+  },
+  "statsTrendTitle": "Évolution des dépenses",
+  "@statsTrendTitle": {
+    "description": "E14 (Mois) : titre de la carte de comparaison."
+  },
+  "statsTrendSubtitle": "Cumul au {day} vs {previousMonth}",
+  "@statsTrendSubtitle": {
+    "description": "E14 (Mois) : « Cumul au 14 nov. vs octobre ».",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "previousMonth": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTrendSemantics": "Cumul des dépenses du mois comparé au mois précédent",
+  "@statsTrendSemantics": {
+    "description": "E14 (Mois) : courbe cumulée, pour les lecteurs d'écran."
+  },
+  "statsMonthToDate": "{month} (au {day})",
+  "@statsMonthToDate": {
+    "description": "E14 (Mois) : tuile « Novembre (au 14) ».",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "statsWeekTitle": "Comparaison hebdomadaire",
+  "@statsWeekTitle": {
+    "description": "E14 (Semaine) : titre de la carte de comparaison."
+  },
+  "statsWeekSubtitle": "Dépenses vs semaine précédente",
+  "@statsWeekSubtitle": {
+    "description": "E14 (Semaine) : sous-titre de la carte de comparaison."
+  },
+  "statsThisWeek": "Cette semaine",
+  "@statsThisWeek": {
+    "description": "E14 (Semaine) : tuile de la semaine en cours."
+  },
+  "statsPreviousWeek": "Semaine précédente",
+  "@statsPreviousWeek": {
+    "description": "E14 (Semaine) : tuile de la semaine précédente."
+  },
+  "statsChangeSemantics": "{change} de dépenses par rapport à la période précédente",
+  "@statsChangeSemantics": {
+    "description": "E14 : badge d'évolution, pour les lecteurs d'écran.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "statsOtherCurrencies": "Les opérations en {currencies} ne sont pas comptées ici.",
+  "@statsOtherCurrencies": {
+    "description": "E14 : transactions dans une autre devise que la devise principale (N-01, proposition).",
+    "placeholders": {
+      "currencies": {
+        "type": "String"
+      }
+    }
   }
 }

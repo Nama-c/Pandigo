@@ -372,6 +372,41 @@ void main() {
       });
     });
 
+    test('totaux par jour et par devise, réalisés seulement (E14)', () async {
+      await create(draft(amount: 8200));
+      await create(draft(amount: 1800));
+      await create(
+        draft(type: FlowType.income, category: 'salary', amount: 250000),
+      );
+      await create(draft(amount: 3500, on: CivilDate(2026, 11, 9)));
+      await create(draft(amount: 1250, currency: Currency.eur));
+      await create(draft(amount: 999, on: CivilDate(2026, 5, 31)));
+      await create(draft(amount: 777, on: CivilDate(2026, 11, 20)));
+      final deleted = await create(draft(amount: 555));
+      await repo.delete(deleted.id);
+
+      final daily = await repo
+          .watchDailyTotals(CivilDate(2026, 6, 1), today, today: today)
+          .first;
+      expect(daily.keys, unorderedEquals([Currency.xof, Currency.eur]));
+      expect(daily[Currency.xof], {
+        today: const FlowTotals(
+          income: Money(250000, Currency.xof),
+          expense: Money(10000, Currency.xof),
+        ),
+        CivilDate(2026, 11, 9): const FlowTotals(
+          income: Money.zero(Currency.xof),
+          expense: Money(3500, Currency.xof),
+        ),
+      });
+      expect(daily[Currency.eur], {
+        today: const FlowTotals(
+          income: Money.zero(Currency.eur),
+          expense: Money(1250, Currency.eur),
+        ),
+      });
+    });
+
     test('historique limité aux plus récentes (E05)', () async {
       await create(draft(description: 'A', on: CivilDate(2026, 11, 10)));
       await create(draft(description: 'B', on: CivilDate(2026, 11, 14)));
