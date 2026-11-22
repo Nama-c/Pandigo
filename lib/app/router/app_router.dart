@@ -14,6 +14,8 @@ import '../../features/categories/domain/category.dart';
 import '../../features/categories/presentation/categories_page.dart';
 import '../../features/categories/presentation/category_edit_page.dart';
 import '../../features/dashboard/presentation/dashboard_page.dart';
+import '../../features/data_portability/presentation/backup_page.dart';
+import '../../features/data_portability/presentation/restore_page.dart';
 import '../../features/import/presentation/import_page.dart';
 import '../../features/onboarding/presentation/intro_page.dart';
 import '../../features/onboarding/presentation/setup_page.dart';
@@ -32,6 +34,7 @@ import '../../features/transactions/presentation/transaction_form_page.dart';
 import '../../features/transactions/presentation/transactions_page.dart';
 import '../../features/transactions/presentation/trash_page.dart';
 import '../shell/app_shell.dart';
+import 'backup_flows.dart';
 import 'budget_flows.dart';
 import 'category_flows.dart';
 import 'export_flows.dart';
@@ -67,6 +70,16 @@ abstract final class AppRoutes {
   /// Paramètres (E15) et gestion des catégories (E16).
   static const settings = '/settings';
   static const categories = '/settings/categories';
+
+  /// Sauvegarde chiffrée (ADR-0013) ; `?safety=1` avant une restauration
+  /// (D-49).
+  static String backup({bool safety = false}) => Uri(
+    path: '/backup',
+    queryParameters: {if (safety) 'safety': '1'},
+  ).toString();
+
+  /// Restauration d'une sauvegarde (ADR-0013, D-48).
+  static const restore = '/restore';
 
   /// Confidentialité et sécurité (E19).
   static const security = '/settings/security';
@@ -111,8 +124,10 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       ),
       GoRoute(
         path: AppRoutes.onboarding,
-        builder: (context, state) =>
-            IntroPage(onFinished: () => context.push(AppRoutes.setup)),
+        builder: (context, state) => IntroPage(
+          onFinished: () => context.push(AppRoutes.setup),
+          onRestore: () => openRestore(context),
+        ),
       ),
       GoRoute(
         path: AppRoutes.setup,
@@ -174,6 +189,8 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           onExportHistory: () => exportHistory(context),
           onExportDiagnostics: () => exportDiagnostics(context),
           onOpenSecurity: () => context.push(AppRoutes.security),
+          onBackup: () => openBackup(context),
+          onRestore: () => openRestore(context),
           // Tout est effacé : l'application repart comme au premier
           // lancement, sur la présentation (D-39).
           onDataErased: () {
@@ -183,6 +200,23 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
             ).invalidate(budgetsTabPeriodProvider);
             context.go(AppRoutes.onboarding);
           },
+        ),
+      ),
+      GoRoute(
+        path: '/backup',
+        pageBuilder: (context, state) => PdgSheetPage<PdgToastMessage>(
+          key: state.pageKey,
+          child: BackupPage(safety: state.uri.queryParameters['safety'] == '1'),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.restore,
+        pageBuilder: (context, state) => PdgSheetPage<PdgToastMessage>(
+          key: state.pageKey,
+          child: RestorePage(
+            onSafetyBackup: () =>
+                context.push<PdgToastMessage>(AppRoutes.backup(safety: true)),
+          ),
         ),
       ),
       GoRoute(

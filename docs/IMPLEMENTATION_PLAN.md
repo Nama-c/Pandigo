@@ -157,7 +157,8 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **Contenu** : codec de sauvegarde, chiffrement, restauration par remplacement, sauvegarde de sécurité préalable.
 - **Sortie** : tests du codec (aller-retour, altération, mauvaise phrase, version trop récente) ; test de restauration atomique.
 - **Dépend de** : essai E-2 ; approbation d'ADR-0013 ; N-10.
-- ⛔ Tous les écrans de sauvegarde et de restauration : non dessinés.
+- **État** : fait le 22 novembre 2026, validé sur Galaxy S25 et iPhone 11. Essai E-2 (D-51) : Argon2id 64 Mio, t=3, p=4 retenu (374 ms sur Galaxy S25, 532 ms sur iPhone 11 ; PBKDF2 600 000 : 4,3 s sur iPhone, non délégué) ; aucun téléphone d'entrée de gamme mesuré. Fichier `pandigo_sauvegarde_AAAA-MM-JJ.pandigo` : signature, en-tête JSON en clair authentifié, JSON compressé chiffré en AES-256-GCM. Export logique des tables (DATA_MODEL.md §8) ; validation complète par un remplacement à blanc annulé, puis remplacement dans une seule transaction ; purge de la corbeille après ; PIN et réglages liés à l'appareil gardés. Phrase de 12 caractères au moins (D-47), restauration depuis la présentation (D-48), sauvegarde de sécurité proposée (D-49), écrans faits avec les composants (D-50). Les écrans du système ouverts par Pandigo (partage, sélecteur, code du téléphone) ne verrouillent pas : `core/platform/system_screen_guard.dart`. Tests : `test/features/data_portability/backup_test.dart`, parcours `test/app/journey_backup_test.dart`.
+- ⚠️ Durée d'Argon2id sur un téléphone d'entrée de gamme : à mesurer avec `lib/dev/kdf_bench_main.dart`.
 
 ### Étape 13 — `feature/voice-entry`
 - **Contenu** : parseur et son corpus, machine d'états, adaptateur de reconnaissance locale, éléments vocaux du design system (handoff §15.4, D-10), E10, permissions.

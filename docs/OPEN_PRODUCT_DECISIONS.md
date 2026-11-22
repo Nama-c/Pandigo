@@ -46,7 +46,7 @@ Priorité : **A** bloque le modèle de données ou une étape proche · **B** bl
 | N-07 | B | Corbeille : quel écran ? (tranchée pour les transactions : design fourni, D-27 ; la corbeille des budgets reste sans écran) ~~Un budget supprimé est-il lui aussi restaurable pendant 30 jours ?~~ (oui, D-16) La sauvegarde contient-elle la corbeille ? | La politique des 30 jours n'est validée que pour les transactions | Recommandation : la sauvegarde contient la corbeille |
 | N-08 | A | Solde initial : un seul, ou un par devise ? Apparaît-il dans l'historique ? Que signifie-t-il si l'utilisateur saisit ensuite des transactions antérieures ? | Conséquence directe de « devise d'origine » et de « dates passées » | Recommandation : un solde de départ par devise, sans date d'effet |
 | N-09 | A | Dictée sur Android 8 à 11 : la reconnaissance strictement locale n'y est pas garantie. Masquer « Dicter », ou accepter le moteur du système avec une information à l'utilisateur ? | Constat vérifié dans le plugin ; la décision validée interdit tout cloud non consenti | Recommandation : masquer « Dicter » quand la reconnaissance locale du français n'est pas confirmée |
-| N-10 | B | Phrase secrète : longueur ou règles minimales ? La restauration est-elle proposée dès la première utilisation, sur un nouvel appareil ? | Une phrase faible affaiblit le chiffrement ; « restaurable sur un nouvel appareil » suppose un point d'entrée | Recommandation : proposer la restauration dès l'écran de bienvenue |
+| N-10 | B | ~~Phrase secrète : longueur ou règles minimales ? La restauration est-elle proposée dès la première utilisation, sur un nouvel appareil ?~~ (tranchée : D-47, D-48) | Une phrase faible affaiblit le chiffrement ; « restaurable sur un nouvel appareil » suppose un point d'entrée | Recommandation : proposer la restauration dès l'écran de bienvenue |
 | N-11 | ✅ Tranchée | Faut-il exclure les données de Pandigo des sauvegardes du système (iCloud, sauvegarde automatique d'Android) ? | Par défaut, ces mécanismes copient la base hors du téléphone, ce qui contredit « données uniquement sur l'appareil » | **Tranchée le 15/11/2026 (D-04)** : exclues ; la sauvegarde chiffrée de Pandigo est la méthode de référence |
 | N-12 | ✅ Tranchée | Versions minimales à figer : iOS 15 et Android 8.0 ? | Hypothèses de travail compatibles avec tous les composants vérifiés | **Tranchée le 15/11/2026 (D-05)** : iOS 15 et API 26 |
 | N-13 | A | Écrans à dessiner pour les décisions v1.1 et v1.2 (voir §4.2). Les icônes ne sont plus un manque : leur source est dans le canevas (§4.1) | Bloque l'interface de neuf fonctions validées, pas leur logique | — |
@@ -130,7 +130,7 @@ Lien : `https://claude.ai/code/artifact/74a1c999-fd1a-42a4-a83e-957e0bcbbc7a`. I
 | Dates passées et futures | Sélecteur de date, liste des opérations planifiées |
 | Cycle de vie des budgets | Détail, modification, suspension, suppression |
 | PIN oublié | Parcours de récupération |
-| Sauvegarde et restauration | Création, phrase secrète, choix du fichier, confirmation du remplacement |
+| Sauvegarde et restauration | ~~Création, phrase secrète, choix du fichier, confirmation du remplacement~~ (avec les composants existants, D-50) |
 | Diagnostics | ~~Entrée « Exporter un rapport de diagnostic »~~ (placée dans Données, D-42) |
 | Permission micro refusée | Écran de refus (Q-22) |
 

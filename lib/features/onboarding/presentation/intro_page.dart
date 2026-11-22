@@ -10,9 +10,13 @@ import 'intro_illustrations.dart';
 /// bouton de la page 3 ouvrent la configuration ([onFinished]). Le retour du
 /// système revient à la page précédente.
 class IntroPage extends StatefulWidget {
-  const IntroPage({required this.onFinished, super.key});
+  const IntroPage({required this.onFinished, this.onRestore, super.key});
 
   final VoidCallback onFinished;
+
+  /// « Restaurer une sauvegarde » : retrouver ses données sur un nouveau
+  /// téléphone sans refaire la configuration (D-48).
+  final VoidCallback? onRestore;
 
   @override
   State<IntroPage> createState() => _IntroPageState();
@@ -136,6 +140,15 @@ class _IntroPageState extends State<IntroPage> {
                     padding: const EdgeInsets.only(top: 20),
                     child: PdgButton(label: cta, onPressed: _next),
                   ),
+                  if (widget.onRestore != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: PdgButton(
+                        variant: PdgButtonVariant.text,
+                        label: l10n.introRestore,
+                        onPressed: widget.onRestore,
+                      ),
+                    ),
                 ],
               ),
             ),

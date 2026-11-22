@@ -406,10 +406,18 @@ void main() {
       )..where((s) => s.key.equals('theme_mode'))).getSingleOrNull(),
     );
     expect(theme?.value, 'light');
+    await tester.dragUntilVisible(
+      find.text('Corbeille'),
+      find.byType(ListView).last,
+      const Offset(0, -200),
+    );
+    await tester.pump(const Duration(seconds: 1));
     await tapText(tester, 'Corbeille');
     expect(find.text('La corbeille est vide'), findsOneWidget);
     await tap(tester, backButton());
-    expect(find.text('Début de semaine'), findsOneWidget);
+    // De retour sur les paramètres, à l'endroit quitté.
+    expect(find.text('Corbeille'), findsOneWidget);
+    expect(find.text('La corbeille est vide'), findsNothing);
     await close(tester);
   });
 }

@@ -6,6 +6,7 @@ import 'package:meta/meta.dart';
 
 import '../../../core/error/result.dart';
 import '../../../core/money/money.dart';
+import '../../../core/platform/system_screen_guard.dart';
 import '../../../core/time/time_providers.dart';
 import '../../categories/domain/category.dart';
 import '../../categories/domain/category_providers.dart';
@@ -170,7 +171,10 @@ class ImportController extends Notifier<ImportPhase> {
 
   /// Sélecteur du système, puis lecture du fichier.
   Future<void> pick() async {
-    final file = await ref.read(importFilePickerProvider).pick();
+    // Le sélecteur est un écran du système : y aller ne verrouille pas.
+    final file = await ref
+        .read(systemScreenGuardProvider)
+        .run(() => ref.read(importFilePickerProvider).pick());
     if (file == null || !ref.mounted) return;
     await read(file);
   }

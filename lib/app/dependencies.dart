@@ -12,6 +12,10 @@ import '../features/budgets/data/drift_budget_repository.dart';
 import '../features/budgets/domain/budget_providers.dart';
 import '../features/categories/data/drift_category_repository.dart';
 import '../features/categories/domain/category_providers.dart';
+import '../features/data_portability/data/backup_codec.dart';
+import '../features/data_portability/data/drift_backup_repository.dart';
+import '../features/data_portability/domain/backup_providers.dart';
+import '../features/data_portability/presentation/export_actions.dart';
 import '../features/security/data/local_device_auth.dart';
 import '../features/security/data/pin_hasher.dart';
 import '../features/security/data/secret_store.dart';
@@ -27,13 +31,15 @@ import '../features/transactions/domain/transaction_providers.dart';
 /// implémentations (ADR-0019). Une fonctionnalité nouvelle ajoute ici le sien.
 ///
 /// [secrets], [deviceAuth] et [hasher] remplacent le trousseau,
-/// `local_auth` et le hash de 150 000 itérations dans les tests.
+/// `local_auth` et le hash de 150 000 itérations dans les tests ;
+/// [backupCodec], l'Argon2id de 64 Mio.
 List<Override> pandigoOverrides({
   required PandigoDatabase database,
   required DiagnosticsLog log,
   SecretStore secrets = const SystemSecretStore(),
   DeviceAuth? deviceAuth,
   PinHasher hasher = const PinHasher(),
+  BackupCodec backupCodec = const BackupCodec(),
 }) => [
   databaseProvider.overrideWithValue(database),
   diagnosticsLogProvider.overrideWithValue(log),
@@ -82,6 +88,14 @@ List<Override> pandigoOverrides({
       ref.watch(databaseProvider),
       ref.watch(diagnosticsLogProvider),
       also: [ref.watch(securityRepositoryProvider).eraseSecrets],
+    ),
+  ),
+  backupRepositoryProvider.overrideWith(
+    (ref) => DriftBackupRepository(
+      ref.watch(databaseProvider),
+      clock: ref.watch(clockProvider),
+      appInfo: ref.watch(appInfoReaderProvider),
+      codec: backupCodec,
     ),
   ),
 ];

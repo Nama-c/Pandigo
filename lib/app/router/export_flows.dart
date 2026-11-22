@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/platform/system_screen_guard.dart';
 import '../../core/widgets/pdg_widgets.dart';
 import '../../features/data_portability/presentation/export_actions.dart';
-import '../../features/security/presentation/lock_controller.dart';
 
 /// Un seul export à la fois : un second appui pendant l'export est ignoré.
 bool _exporting = false;
@@ -30,8 +30,8 @@ Future<void> _run(
     // La feuille de partage est un écran du système : y aller ne verrouille
     // pas Pandigo.
     final message = await container
-        .read(lockControllerProvider.notifier)
-        .external(() => action(container, l10n));
+        .read(systemScreenGuardProvider)
+        .run(() => action(container, l10n));
     if (!context.mounted) return;
     PdgToast.show(context, message.text, tone: message.tone);
   } finally {

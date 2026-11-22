@@ -136,6 +136,13 @@ void main() {
   /// Accueil → Paramètres → Importer des transactions.
   Future<void> openImport(WidgetTester tester) async {
     await tap(tester, find.bySemanticsLabel('Paramètres'));
+    // Plus bas dans les paramètres : la liste est construite à la demande.
+    await tester.dragUntilVisible(
+      find.text('Importer des transactions'),
+      find.byType(ListView).last,
+      const Offset(0, -200),
+    );
+    await tester.pump(const Duration(seconds: 1));
     await tapText(tester, 'Importer des transactions');
     expect(find.byType(ImportPage), findsOneWidget);
   }

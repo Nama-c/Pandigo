@@ -9,6 +9,7 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/preset_category_names.dart';
 import '../../../core/money/amount_format.dart';
 import '../../../core/money/money.dart';
+import '../../../core/platform/system_screen_guard.dart';
 import '../../../core/theme/category_visuals.dart';
 import '../../../core/theme/pandigo_theme.dart';
 import '../../../core/time/civil_date.dart';
@@ -320,8 +321,12 @@ class ImportPage extends ConsumerWidget {
       ...utf8.encode(importTemplateCsv),
     ]);
     final saved = await ref
-        .read(importFilePickerProvider)
-        .save(importTemplateName, bytes);
+        .read(systemScreenGuardProvider)
+        .run(
+          () => ref
+              .read(importFilePickerProvider)
+              .save(importTemplateName, bytes),
+        );
     if (!saved || !context.mounted) return;
     PdgToast.show(
       context,

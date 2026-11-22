@@ -36,6 +36,7 @@ class PdgTextField extends StatefulWidget {
     this.amount = false,
     this.suffix,
     this.counter,
+    this.obscureText = false,
   });
 
   final TextEditingController? controller;
@@ -57,6 +58,10 @@ class PdgTextField extends StatefulWidget {
   final int? maxLength;
   final bool enabled;
   final bool autofocus;
+
+  /// Texte masqué (phrase secrète de la sauvegarde) ; ni correction ni
+  /// suggestions du clavier.
+  final bool obscureText;
 
   /// Variante 52 dp et texte 16 (nom de catégorie).
   final bool large;
@@ -166,6 +171,9 @@ class _PdgTextFieldState extends State<PdgTextField> {
           onTapOutside: (_) => _focus.unfocus(),
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
+          obscureText: widget.obscureText,
+          autocorrect: !widget.obscureText,
+          enableSuggestions: !widget.obscureText,
           inputFormatters: [
             ...?widget.inputFormatters,
             if (widget.maxLength != null)
