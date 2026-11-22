@@ -93,11 +93,16 @@ class PdgPinPad extends StatelessWidget {
     required this.onDigit,
     required this.onBackspace,
     this.biometric,
+    this.enabled = true,
   });
 
   final ValueChanged<String> onDigit;
   final VoidCallback onBackspace;
   final PdgPinBiometric? biometric;
+
+  /// Faux pendant un blocage après trop d'essais : pavé grisé
+  /// ([PdgState.disabledOpacity]) et inactif.
+  final bool enabled;
 
   static const double _key = 72;
 
@@ -162,7 +167,7 @@ class PdgPinPad extends StatelessWidget {
       [digit('7'), digit('8'), digit('9')],
       [bottomLeft, digit('0'), back],
     ];
-    return Column(
+    final pad = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         for (final (i, row) in rows.indexed) ...[
@@ -178,6 +183,10 @@ class PdgPinPad extends StatelessWidget {
           ),
         ],
       ],
+    );
+    if (enabled) return pad;
+    return IgnorePointer(
+      child: Opacity(opacity: PdgState.disabledOpacity, child: pad),
     );
   }
 }

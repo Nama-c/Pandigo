@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,6 +10,8 @@ import '../../../core/time/time_providers.dart';
 import '../../../core/widgets/pdg_widgets.dart';
 import '../../categories/domain/category.dart';
 import '../../categories/domain/category_providers.dart';
+import '../../security/domain/security_providers.dart';
+import '../../security/domain/security_repository.dart';
 import '../../transactions/domain/transaction.dart';
 import '../../transactions/domain/transaction_providers.dart';
 import '../domain/settings_providers.dart';
@@ -39,10 +43,10 @@ final _trashProvider = StreamProvider.autoDispose<List<Transaction>>(
 );
 
 /// Paramètres (E15) : Général (devise, catégories, début de semaine),
-/// Apparence, Préférences (alertes de budget), Données (export CSV, import,
-/// corbeille, stockage, rapport de diagnostic) et « Effacer toutes les
-/// données ». Confidentialité et détection Android arrivent à leurs étapes
-/// (11, 14).
+/// Apparence, Confidentialité (E19), Préférences (alertes de budget),
+/// Données (export CSV, import, corbeille, stockage, rapport de diagnostic)
+/// et « Effacer toutes les données ». La détection Android arrive à son
+/// étape (14).
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({
     required this.onOpenCategories,
@@ -50,6 +54,7 @@ class SettingsPage extends ConsumerWidget {
     required this.onOpenImport,
     required this.onExportHistory,
     required this.onExportDiagnostics,
+    required this.onOpenSecurity,
     required this.onDataErased,
     super.key,
   });
@@ -65,6 +70,9 @@ class SettingsPage extends ConsumerWidget {
 
   /// « Exporter un rapport de diagnostic » (ADR-0015, D-42).
   final VoidCallback onExportDiagnostics;
+
+  /// Confidentialité et sécurité (E19).
+  final VoidCallback onOpenSecurity;
 
   /// Après « Effacer toutes les données » : retour à la présentation (D-39).
   final VoidCallback onDataErased;
@@ -88,6 +96,20 @@ class SettingsPage extends ConsumerWidget {
     final trash = ref.watch(_trashProvider).value ?? const [];
     final activeCount = ref.watch(_activeCountProvider).value ?? 0;
     final budgetAlerts = ref.watch(_budgetAlertsProvider).value;
+    final security = ref.watch(securityStateProvider).value;
+    final bio = ref.watch(deviceSecurityProvider).value?.biometric;
+    // Libellé biométrique (Q-21, proposition) : Face ID ou Touch ID sur iOS,
+    // « Empreinte digitale » sur Android.
+    final bioKey = bio == BiometricKind.face
+        ? 'face'
+        : defaultTargetPlatform == TargetPlatform.iOS
+        ? 'touch'
+        : 'fingerprint';
+    final securitySub = security == null || !security.pinEnabled
+        ? l10n.settingsSecurityOff
+        : security.biometricEnabled && bio != null
+        ? l10n.settingsSecurityOnBio(bioKey)
+        : l10n.settingsSecurityOn;
     final theme = ref.watch(themePreferenceProvider).value;
     final active = categories.where((cat) => !cat.isArchived);
 
@@ -161,6 +183,15 @@ class SettingsPage extends ConsumerWidget {
           ],
         ),
       ),
+      overline(l10n.settingsPrivacy),
+      card([
+        PdgSettingsRow(
+          label: l10n.settingsSecurity,
+          subtitle: securitySub,
+          divider: false,
+          onPressed: onOpenSecurity,
+        ),
+      ]),
       overline(l10n.settingsPreferences),
       card([
         PdgSettingsRow.toggle(

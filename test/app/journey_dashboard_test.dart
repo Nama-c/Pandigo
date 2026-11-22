@@ -21,6 +21,9 @@ import 'package:pandigo/features/budgets/presentation/new_budget_page.dart';
 import 'package:pandigo/features/categories/data/drift_category_repository.dart';
 import 'package:pandigo/features/categories/domain/category.dart';
 import 'package:pandigo/features/categories/domain/category_providers.dart';
+import 'package:pandigo/features/security/data/secret_store.dart';
+import 'package:pandigo/features/security/data/stored_security_repository.dart';
+import 'package:pandigo/features/security/domain/security_providers.dart';
 import 'package:pandigo/features/settings/data/drift_settings_repository.dart';
 import 'package:pandigo/features/settings/domain/settings_providers.dart';
 import 'package:pandigo/features/transactions/data/drift_transaction_repository.dart';
@@ -312,6 +315,9 @@ void main() {
           DriftSettingsRepository(db, clock: clock),
         ),
         balanceRepositoryProvider.overrideWithValue(balance),
+        securityRepositoryProvider.overrideWithValue(
+          StoredSecurityRepository(const SystemSecretStore(), db, clock: clock),
+        ),
       ],
     );
     expect(find.text('Impossible de charger vos données'), findsOneWidget);

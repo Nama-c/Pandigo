@@ -150,7 +150,8 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **Contenu** : E19 à E23, E04, verrouillage automatique, biométrie, essais et blocage, récupération du PIN.
 - **Sortie** : parcours I et J.
 - **Dépend de** : essai E-3 ; Q-18, Q-19, N-04.
-- ⛔ Parcours « PIN oublié » : non dessiné.
+- **État** : fait le 22 novembre 2026, validé sur Galaxy S25 et iPhone 11. Décisions : blocage 30 s, 1, 5, 15 min (D-43), « Après 1 minute » par défaut (D-44), biométrie lancée à l'ouverture (D-45), code oublié par l'authentification de l'appareil, sinon effacement des données (D-46). Code haché (PBKDF2-HMAC-SHA256, 150 000 itérations, sel de 16 octets) avec sa longueur et le compteur d'essais dans le trousseau ou le Keystore ; délai et biométrie dans `settings`. Verrouillage en surcouche au-dessus du routeur (ADR-0003), au démarrage à froid, après le délai et par « Verrouiller maintenant » ; un écran du système ouvert par Pandigo (partage, code du téléphone) ne verrouille pas. Android : `FlutterFragmentActivity` et thèmes AppCompat exigés par `local_auth`. Propositions retenues : libellés « Face ID » ou « Touch ID » sur iOS, « Empreinte digitale » sur Android (Q-21) ; textes de la feuille « Aucun verrouillage sur ce téléphone » ; pas de masquage dans le sélecteur d'applications (Q-34, hors V1). Parcours : `test/app/journey_i_j_test.dart`.
+- ⚠️ Essai E-3 (code de l'appareil sur Android 8 à 10) non fait : aucun appareil disponible.
 
 ### Étape 12 — `feature/backup-restore`
 - **Contenu** : codec de sauvegarde, chiffrement, restauration par remplacement, sauvegarde de sécurité préalable.

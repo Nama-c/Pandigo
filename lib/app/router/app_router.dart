@@ -18,6 +18,11 @@ import '../../features/import/presentation/import_page.dart';
 import '../../features/onboarding/presentation/intro_page.dart';
 import '../../features/onboarding/presentation/setup_page.dart';
 import '../../features/onboarding/presentation/splash_page.dart';
+import '../../features/security/domain/security_providers.dart';
+import '../../features/security/presentation/biometric_enroll_page.dart';
+import '../../features/security/presentation/lock_controller.dart';
+import '../../features/security/presentation/pin_flow_page.dart';
+import '../../features/security/presentation/security_page.dart';
 import '../../features/settings/domain/settings_providers.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import '../../features/statistics/presentation/statistics_page.dart';
@@ -30,6 +35,7 @@ import '../shell/app_shell.dart';
 import 'budget_flows.dart';
 import 'category_flows.dart';
 import 'export_flows.dart';
+import 'security_flows.dart';
 import 'sheet_page.dart';
 import 'transaction_flows.dart';
 
@@ -61,6 +67,22 @@ abstract final class AppRoutes {
   /// Paramètres (E15) et gestion des catégories (E16).
   static const settings = '/settings';
   static const categories = '/settings/categories';
+
+  /// Confidentialité et sécurité (E19).
+  static const security = '/settings/security';
+
+  /// Code d'accès (E20), selon `?mode=setup|change|disable`.
+  static String pin(PinFlowMode mode) => Uri(
+    path: '/security/pin',
+    queryParameters: {'mode': mode.name},
+  ).toString();
+
+  /// Activation de la biométrie (E21) ; `?setup=1` juste après la création
+  /// du code.
+  static String biometric({required bool afterSetup}) => Uri(
+    path: '/security/biometric',
+    queryParameters: {if (afterSetup) 'setup': '1'},
+  ).toString();
 
   /// Créer ou modifier une catégorie (E17).
   static const newCategory = '/category/new';
@@ -151,6 +173,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           onOpenImport: () => context.push(AppRoutes.import),
           onExportHistory: () => exportHistory(context),
           onExportDiagnostics: () => exportDiagnostics(context),
+          onOpenSecurity: () => context.push(AppRoutes.security),
           // Tout est effacé : l'application repart comme au premier
           // lancement, sur la présentation (D-39).
           onDataErased: () {
@@ -160,6 +183,35 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
             ).invalidate(budgetsTabPeriodProvider);
             context.go(AppRoutes.onboarding);
           },
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.security,
+        builder: (context, state) => SecurityPage(
+          openPin: (mode) => openPinFlow(context, mode),
+          openBiometric: ({required afterSetup}) =>
+              openBiometricEnroll(context, afterSetup: afterSetup),
+        ),
+      ),
+      GoRoute(
+        path: '/security/pin',
+        pageBuilder: (context, state) => PdgSheetPage<PinFlowResult>(
+          key: state.pageKey,
+          child: PinFlowPage(
+            mode: PinFlowMode.values.firstWhere(
+              (m) => m.name == state.uri.queryParameters['mode'],
+              orElse: () => PinFlowMode.setup,
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/security/biometric',
+        pageBuilder: (context, state) => PdgSheetPage<bool>(
+          key: state.pageKey,
+          child: BiometricEnrollPage(
+            afterSetup: state.uri.queryParameters['setup'] == '1',
+          ),
         ),
       ),
       GoRoute(
@@ -309,6 +361,15 @@ class _SplashGate extends ConsumerWidget {
           .read(settingsRepositoryProvider)
           .watchOnboardingCompleted()
           .first;
+      final security = ref.read(securityRepositoryProvider);
+      if (!completed) {
+        // Base neuve : un code laissé par une installation précédente (le
+        // trousseau iOS survit à la désinstallation) est effacé (ADR-0012).
+        await security.eraseSecrets();
+      } else if ((await security.read()).pinEnabled) {
+        // Démarrage à froid avec un code : verrouillé avant l'accueil (§3.17).
+        ref.read(lockControllerProvider.notifier).lock(pinEnabled: true);
+      }
       if (!context.mounted) return;
       context.go(completed ? AppRoutes.home : AppRoutes.onboarding);
     },

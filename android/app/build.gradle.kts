@@ -41,3 +41,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Thèmes Theme.AppCompat.* de la fenêtre, exigés par local_auth (ADR-0012).
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}
