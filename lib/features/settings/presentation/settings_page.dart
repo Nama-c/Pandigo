@@ -55,6 +55,8 @@ class SettingsPage extends ConsumerWidget {
     required this.onExportHistory,
     required this.onExportDiagnostics,
     required this.onOpenSecurity,
+    required this.onBackup,
+    required this.onRestore,
     required this.onDataErased,
     super.key,
   });
@@ -73,6 +75,10 @@ class SettingsPage extends ConsumerWidget {
 
   /// Confidentialité et sécurité (E19).
   final VoidCallback onOpenSecurity;
+
+  /// Sauvegarde chiffrée et restauration (ADR-0013, D-50).
+  final VoidCallback onBackup;
+  final VoidCallback onRestore;
 
   /// Après « Effacer toutes les données » : retour à la présentation (D-39).
   final VoidCallback onDataErased;
@@ -208,6 +214,18 @@ class SettingsPage extends ConsumerWidget {
       ]),
       overline(l10n.settingsData),
       card([
+        PdgSettingsRow(
+          label: l10n.settingsBackup,
+          subtitle: l10n.settingsBackupSub,
+          trailingIcon: PdgUiIcon.download,
+          onPressed: onBackup,
+        ),
+        PdgSettingsRow(
+          label: l10n.settingsRestore,
+          subtitle: l10n.settingsRestoreSub,
+          trailingIcon: PdgUiIcon.upload,
+          onPressed: onRestore,
+        ),
         PdgSettingsRow(
           label: l10n.settingsExport,
           subtitle: l10n.settingsExportSub(activeCount),

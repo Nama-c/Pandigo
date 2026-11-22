@@ -3328,5 +3328,212 @@
   "forgotClose": "Fermer",
   "@forgotClose": {
     "description": "D-46 : fermer la feuille."
+  },
+  "settingsBackup": "Sauvegarder mes données",
+  "@settingsBackup": {
+    "description": "E15 : sauvegarde chiffrée (D-50, proposition)"
+  },
+  "settingsBackupSub": "Fichier chiffré, à garder hors du téléphone",
+  "@settingsBackupSub": {
+    "description": "E15 : sous-titre de la sauvegarde (D-50, proposition)"
+  },
+  "settingsRestore": "Restaurer une sauvegarde",
+  "@settingsRestore": {
+    "description": "E15 : restauration (D-50, proposition)"
+  },
+  "settingsRestoreSub": "Remplace les données de ce téléphone",
+  "@settingsRestoreSub": {
+    "description": "E15 : sous-titre de la restauration (D-50, proposition)"
+  },
+  "introRestore": "Restaurer une sauvegarde",
+  "@introRestore": {
+    "description": "E02 : lien de restauration à la première ouverture (D-48) (D-50, proposition)"
+  },
+  "backupClose": "Fermer",
+  "@backupClose": {
+    "description": "Sauvegarde et restauration : fermer (D-50, proposition)"
+  },
+  "backupTitle": "Sauvegarder mes données",
+  "@backupTitle": {
+    "description": "Sauvegarde : titre (D-50, proposition)"
+  },
+  "backupSafetyTitle": "Sauvegarder d’abord mes données actuelles",
+  "@backupSafetyTitle": {
+    "description": "Sauvegarde de sécurité avant une restauration : titre (D-49) (D-50, proposition)"
+  },
+  "backupBody": "Pandigo crée un fichier chiffré de toutes vos données : transactions, catégories, budgets et préférences. Gardez-le hors du téléphone (e-mail, cloud, ordinateur) pour pouvoir le restaurer sur un autre appareil.",
+  "@backupBody": {
+    "description": "Sauvegarde : texte (D-50, proposition)"
+  },
+  "backupDeviceNote": "Le code d’accès et les réglages de verrouillage restent propres à ce téléphone : ils ne sont pas sauvegardés.",
+  "@backupDeviceNote": {
+    "description": "Sauvegarde : ce qui n'est pas sauvegardé (D-50, proposition)"
+  },
+  "backupWarningTitle": "Retenez bien votre phrase secrète",
+  "@backupWarningTitle": {
+    "description": "Sauvegarde : avertissement (D-50, proposition)"
+  },
+  "backupWarningBody": "Sans elle, la sauvegarde ne peut pas être ouverte. Pandigo ne la conserve pas et ne peut pas la retrouver.",
+  "@backupWarningBody": {
+    "description": "Sauvegarde : aucune récupération possible (ADR-0013) (D-50, proposition)"
+  },
+  "backupPassphrase": "Phrase secrète",
+  "@backupPassphrase": {
+    "description": "Champ de la phrase secrète (D-50, proposition)"
+  },
+  "backupPassphraseHint": "12 caractères au moins",
+  "@backupPassphraseHint": {
+    "description": "Indice de la phrase secrète (D-47) (D-50, proposition)"
+  },
+  "backupPassphraseConfirm": "Confirmez la phrase secrète",
+  "@backupPassphraseConfirm": {
+    "description": "Second champ de la phrase secrète (D-50, proposition)"
+  },
+  "backupPassphraseTooShort": "Au moins 12 caractères. Une phrase de quelques mots est facile à retenir.",
+  "@backupPassphraseTooShort": {
+    "description": "Phrase trop courte (D-47) (D-50, proposition)"
+  },
+  "backupPassphraseMismatch": "Les deux phrases sont différentes.",
+  "@backupPassphraseMismatch": {
+    "description": "Phrases différentes (D-50, proposition)"
+  },
+  "backupCreate": "Créer la sauvegarde",
+  "@backupCreate": {
+    "description": "Sauvegarde : bouton (D-50, proposition)"
+  },
+  "backupCreated": "Sauvegarde créée · {count, plural, =0{aucune transaction} =1{1 transaction} other{{count} transactions}}",
+  "@backupCreated": {
+    "description": "Toast après une sauvegarde (D-50, proposition)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupFailed": "La sauvegarde a échoué. Réessayez.",
+  "@backupFailed": {
+    "description": "Toast d'échec d'une sauvegarde (D-50, proposition)"
+  },
+  "restoreTitle": "Restaurer une sauvegarde",
+  "@restoreTitle": {
+    "description": "Restauration : titre (D-50, proposition)"
+  },
+  "restoreBody": "Choisissez un fichier .pandigo créé par Pandigo. Les données de ce téléphone seront remplacées par celles de la sauvegarde, sans fusion.",
+  "@restoreBody": {
+    "description": "Restauration : texte (D-50, proposition)"
+  },
+  "restoreChoose": "Choisir le fichier",
+  "@restoreChoose": {
+    "description": "Restauration : choisir un fichier (D-50, proposition)"
+  },
+  "restoreNotPandigo": "Ce fichier n’est pas une sauvegarde Pandigo.",
+  "@restoreNotPandigo": {
+    "description": "Restauration : fichier étranger (D-50, proposition)"
+  },
+  "restoreTooNew": "Cette sauvegarde vient d’une version plus récente de Pandigo. Mettez l’application à jour, puis réessayez.",
+  "@restoreTooNew": {
+    "description": "Restauration : version trop récente (D-50, proposition)"
+  },
+  "restoreFileDate": "Créée le {date}",
+  "@restoreFileDate": {
+    "description": "Restauration : date de la sauvegarde choisie (D-50, proposition)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreOtherFile": "Choisir un autre fichier",
+  "@restoreOtherFile": {
+    "description": "Restauration : changer de fichier (D-50, proposition)"
+  },
+  "restoreDecrypt": "Ouvrir la sauvegarde",
+  "@restoreDecrypt": {
+    "description": "Restauration : déchiffrer (D-50, proposition)"
+  },
+  "restoreWrongPassphrase": "Phrase secrète incorrecte ou fichier altéré.",
+  "@restoreWrongPassphrase": {
+    "description": "Restauration : échec du déchiffrement (ADR-0013 : sans distinction) (D-50, proposition)"
+  },
+  "restoreInvalid": "Le contenu de cette sauvegarde est incohérent. Rien n’a été modifié.",
+  "@restoreInvalid": {
+    "description": "Restauration : contenu refusé (D-50, proposition)"
+  },
+  "restoreSummaryTitle": "Sauvegarde du {date}",
+  "@restoreSummaryTitle": {
+    "description": "Restauration : titre du résumé (D-50, proposition)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreSummary": "{transactions, plural, =0{Aucune transaction} =1{1 transaction} other{{transactions} transactions}} · {categories, plural, =0{aucune catégorie personnalisée} =1{1 catégorie personnalisée} other{{categories} catégories personnalisées}} · {budgets, plural, =0{aucun budget} =1{1 budget} other{{budgets} budgets}}",
+  "@restoreSummary": {
+    "description": "Restauration : contenu de la sauvegarde (D-50, proposition)",
+    "placeholders": {
+      "transactions": {
+        "type": "int"
+      },
+      "categories": {
+        "type": "int"
+      },
+      "budgets": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreReplaceWarning": "Vos données actuelles seront remplacées par celles de la sauvegarde. Ce remplacement ne peut pas être annulé.",
+  "@restoreReplaceWarning": {
+    "description": "Restauration : avertissement (D-50, proposition)"
+  },
+  "restoreSafetyDone": "Données actuelles sauvegardées",
+  "@restoreSafetyDone": {
+    "description": "Restauration : sauvegarde de sécurité faite (D-49) (D-50, proposition)"
+  },
+  "restoreSaveFirst": "Sauvegarder d’abord mes données actuelles",
+  "@restoreSaveFirst": {
+    "description": "Restauration : sauvegarde de sécurité (D-49) (D-50, proposition)"
+  },
+  "restoreReplace": "Remplacer mes données",
+  "@restoreReplace": {
+    "description": "Restauration : remplacer (D-50, proposition)"
+  },
+  "restoreReplaceWithoutBackup": "Remplacer sans sauvegarder",
+  "@restoreReplaceWithoutBackup": {
+    "description": "Restauration : remplacer sans sauvegarde de sécurité (D-49) (D-50, proposition)"
+  },
+  "restoreStart": "Restaurer",
+  "@restoreStart": {
+    "description": "Restauration sans données à perdre (D-50, proposition)"
+  },
+  "restoreConfirmTitle": "Remplacer sans sauvegarder ?",
+  "@restoreConfirmTitle": {
+    "description": "Restauration : confirmation sans sauvegarde de sécurité (D-50, proposition)"
+  },
+  "restoreConfirmBody": "Les transactions, catégories et budgets de ce téléphone seront définitivement remplacés. Le code d’accès est conservé.",
+  "@restoreConfirmBody": {
+    "description": "Restauration : texte de confirmation (D-50, proposition)"
+  },
+  "restoreCancel": "Annuler",
+  "@restoreCancel": {
+    "description": "Restauration : annuler (D-50, proposition)"
+  },
+  "restoreDone": "Sauvegarde restaurée · {count, plural, =0{aucune transaction} =1{1 transaction} other{{count} transactions}}",
+  "@restoreDone": {
+    "description": "Toast après une restauration (D-50, proposition)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreFailed": "La restauration a échoué. Vos données sont inchangées.",
+  "@restoreFailed": {
+    "description": "Restauration : échec du remplacement (D-50, proposition)"
+  },
+  "restoreWorking": "Restauration…",
+  "@restoreWorking": {
+    "description": "Restauration en cours (accessibilité) (D-50, proposition)"
   }
 }

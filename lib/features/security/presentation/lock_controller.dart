@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/platform/system_screen_guard.dart';
+
 import '../domain/security.dart';
 import '../domain/security_providers.dart';
 
@@ -37,7 +39,8 @@ final lockControllerProvider = NotifierProvider<LockController, LockState>(
 
 class LockController extends Notifier<LockState> {
   DateTime? _leftAt;
-  int _external = 0;
+
+  SystemScreenGuard get _guard => ref.read(systemScreenGuardProvider);
 
   @override
   LockState build() {
@@ -67,18 +70,11 @@ class LockController extends Notifier<LockState> {
 
   /// Écran du système ouvert par Pandigo (feuille de partage, code du
   /// téléphone) : quitter l'application pour lui ne la verrouille pas.
-  Future<T> external<T>(Future<T> Function() body) async {
-    _external++;
-    try {
-      return await body();
-    } finally {
-      _external--;
-    }
-  }
+  Future<T> external<T>(Future<T> Function() body) => _guard.run(body);
 
   /// L'application passe en arrière-plan à [now].
   void appLeft(DateTime now) {
-    if (_external > 0 || state.locked) return;
+    if (_guard.active || state.locked) return;
     _leftAt = now;
     final security = _security;
     if (security != null &&
@@ -93,7 +89,7 @@ class LockController extends Notifier<LockState> {
   void appReturned(DateTime now) {
     final left = _leftAt;
     _leftAt = null;
-    if (_external > 0 || state.locked || left == null) return;
+    if (_guard.active || state.locked || left == null) return;
     final security = _security;
     if (security == null || !security.pinEnabled) return;
     if (security.autoLock.locksAfter(now.difference(left))) {
