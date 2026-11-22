@@ -2912,5 +2912,421 @@
   "diagnosticEmptyLog": "(vide)",
   "@diagnosticEmptyLog": {
     "description": "Rapport de diagnostic : journal vide."
+  },
+  "settingsPrivacy": "Confidentialité",
+  "@settingsPrivacy": {
+    "description": "E15 : titre de la section Confidentialité."
+  },
+  "settingsSecurity": "Confidentialité et sécurité",
+  "@settingsSecurity": {
+    "description": "E15 : ligne vers E19."
+  },
+  "settingsSecurityOn": "Code activé",
+  "@settingsSecurityOn": {
+    "description": "E15 : code activé, sans biométrie."
+  },
+  "settingsSecurityOnBio": "Code activé · {bio, select, face{Face ID} touch{Touch ID} other{Empreinte digitale}}",
+  "@settingsSecurityOnBio": {
+    "description": "E15 : code et biométrie activés (bio : face, touch ou fingerprint).",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSecurityOff": "Aucun code d’accès",
+  "@settingsSecurityOff": {
+    "description": "E15 : aucun code."
+  },
+  "bioName": "{bio, select, face{Face ID} touch{Touch ID} other{Empreinte digitale}}",
+  "@bioName": {
+    "description": "Nom de la biométrie (Q-21, proposition : Face ID ou Touch ID sur iOS, Empreinte digitale sur Android).",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioEnabledToast": "{bio, select, face{Face ID activé} touch{Touch ID activé} other{Empreinte digitale activée}}",
+  "@bioEnabledToast": {
+    "description": "Toast après l'activation de la biométrie.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioDisabledToast": "{bio, select, face{Face ID désactivé} touch{Touch ID désactivé} other{Empreinte digitale désactivée}}",
+  "@bioDisabledToast": {
+    "description": "Toast après la désactivation de la biométrie (proposition).",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioAskTitle": "{bio, select, face{Activer Face ID ?} touch{Activer Touch ID ?} other{Activer le déverrouillage par empreinte ?}}",
+  "@bioAskTitle": {
+    "description": "E21 : titre.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioEnable": "{bio, select, face{Activer Face ID} touch{Activer Touch ID} other{Activer l’empreinte}}",
+  "@bioEnable": {
+    "description": "E21 : bouton principal.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioUnlockWith": "{bio, select, face{Déverrouiller avec Face ID} touch{Déverrouiller avec Touch ID} other{Déverrouiller avec l’empreinte}}",
+  "@bioUnlockWith": {
+    "description": "E04 : bouton biométrique et touche du pavé.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioAskBody": "Déverrouillez Pandigo sans saisir votre code. Votre code reste disponible en secours.",
+  "@bioAskBody": {
+    "description": "E21 : texte."
+  },
+  "bioLater": "Plus tard",
+  "@bioLater": {
+    "description": "E21 : bouton secondaire."
+  },
+  "bioPinEnabled": "Code d’accès activé",
+  "@bioPinEnabled": {
+    "description": "E21 : en-tête après la création du code."
+  },
+  "bioPromptUnlock": "Déverrouillez Pandigo",
+  "@bioPromptUnlock": {
+    "description": "Raison affichée par la feuille biométrique du système au déverrouillage."
+  },
+  "bioPromptEnable": "Confirmez pour déverrouiller Pandigo sans code",
+  "@bioPromptEnable": {
+    "description": "Raison affichée par la feuille biométrique du système à l'activation."
+  },
+  "devicePromptRecover": "Confirmez votre identité pour choisir un nouveau code",
+  "@devicePromptRecover": {
+    "description": "Raison affichée par le système pour un code oublié (D-46)."
+  },
+  "securityTitle": "Confidentialité et sécurité",
+  "@securityTitle": {
+    "description": "E19 : titre."
+  },
+  "securityPromoTitle": "Protégez l’accès à Pandigo",
+  "@securityPromoTitle": {
+    "description": "E19 sans code : titre de la carte."
+  },
+  "securityPromoBody": "Ajoutez un code pour qu’une autre personne ne puisse pas ouvrir l’application sur ce téléphone. C’est facultatif et réversible.",
+  "@securityPromoBody": {
+    "description": "E19 sans code : texte de la carte."
+  },
+  "securityPromoAction": "Activer un code d’accès",
+  "@securityPromoAction": {
+    "description": "E19 sans code : bouton."
+  },
+  "securityLockSection": "Verrouillage",
+  "@securityLockSection": {
+    "description": "E19 : section."
+  },
+  "securityPin": "Code d’accès",
+  "@securityPin": {
+    "description": "E19 : interrupteur du code."
+  },
+  "securityPinOn": "Activé · {digits} chiffres",
+  "@securityPinOn": {
+    "description": "E19 : code activé.",
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "securityPinOff": "Désactivé",
+  "@securityPinOff": {
+    "description": "E19 : code désactivé."
+  },
+  "securityChangePin": "Modifier le code",
+  "@securityChangePin": {
+    "description": "E19 : ligne vers E20 (modification)."
+  },
+  "securityBioUnavailable": "Non disponible sur cet appareil",
+  "@securityBioUnavailable": {
+    "description": "E19 : biométrie sans capteur."
+  },
+  "securityBioNeedsPin": "Nécessite un code d’accès",
+  "@securityBioNeedsPin": {
+    "description": "E19 : biométrie sans code."
+  },
+  "securityBioSub": "Déverrouiller sans saisir le code",
+  "@securityBioSub": {
+    "description": "E19 : sous-titre de l'interrupteur biométrique."
+  },
+  "securityAutoLock": "Verrouillage automatique",
+  "@securityAutoLock": {
+    "description": "E19 : ligne vers E22."
+  },
+  "securityAutoLockSub": "Quand vous quittez Pandigo",
+  "@securityAutoLockSub": {
+    "description": "E19 : sous-titre du verrouillage automatique."
+  },
+  "securityAutoLockNone": "—",
+  "@securityAutoLockNone": {
+    "description": "E19 : délai sans code."
+  },
+  "securityLockNow": "Verrouiller maintenant",
+  "@securityLockNow": {
+    "description": "E19 : verrouille tout de suite."
+  },
+  "securityDataSection": "Vos données",
+  "@securityDataSection": {
+    "description": "E19 : section."
+  },
+  "securityStoredTitle": "Stockées sur ce téléphone",
+  "@securityStoredTitle": {
+    "description": "E19 : titre d'information."
+  },
+  "securityStoredBody": "Vos transactions, catégories et budgets sont enregistrés uniquement sur cet appareil.",
+  "@securityStoredBody": {
+    "description": "E19 : texte d'information."
+  },
+  "securityProtectsTitle": "Ce que protège le code",
+  "@securityProtectsTitle": {
+    "description": "E19 : titre d'information."
+  },
+  "securityProtectsBody": "Le code empêche d’ouvrir Pandigo sans vous. Il ne chiffre pas les données enregistrées : gardez aussi le verrouillage de votre téléphone activé.",
+  "@securityProtectsBody": {
+    "description": "E19 : le code ne chiffre pas les données [CONFIRMÉ]."
+  },
+  "pinEnabledToast": "Code d’accès activé",
+  "@pinEnabledToast": {
+    "description": "Toast après la création du code."
+  },
+  "pinChangedToast": "Code d’accès modifié",
+  "@pinChangedToast": {
+    "description": "Toast après la modification du code."
+  },
+  "pinDisabledToast": "Code d’accès désactivé",
+  "@pinDisabledToast": {
+    "description": "Toast après la désactivation du code."
+  },
+  "autoLockTitle": "Verrouillage automatique",
+  "@autoLockTitle": {
+    "description": "E22 : titre."
+  },
+  "autoLockBody": "Le code est demandé quand vous revenez dans Pandigo après ce délai.",
+  "@autoLockBody": {
+    "description": "E22 : texte."
+  },
+  "autoLockLabel": "{delay, select, immediate{Immédiatement} oneMinute{Après 1 minute} fiveMinutes{Après 5 minutes} fifteenMinutes{Après 15 minutes} other{Jamais}}",
+  "@autoLockLabel": {
+    "description": "E22 : option ; E19 : valeur.",
+    "placeholders": {
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLockImmediateSub": "Dès que vous quittez l’application",
+  "@autoLockImmediateSub": {
+    "description": "E22 : sous-titre de « Immédiatement »."
+  },
+  "autoLockNeverSub": "Code demandé seulement au démarrage",
+  "@autoLockNeverSub": {
+    "description": "E22 : sous-titre de « Jamais »."
+  },
+  "autoLockToast": "Verrouillage automatique : {delay, select, immediate{immédiatement} oneMinute{après 1 minute} fiveMinutes{après 5 minutes} fifteenMinutes{après 15 minutes} other{jamais}}",
+  "@autoLockToast": {
+    "description": "Toast après le choix du délai.",
+    "placeholders": {
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "disablePinTitle": "Désactiver le code d’accès ?",
+  "@disablePinTitle": {
+    "description": "E23 : titre."
+  },
+  "disablePinBodyBio": "Pandigo s’ouvrira sans code sur ce téléphone et {bio, select, face{Face ID} touch{Touch ID} other{l’empreinte digitale}} sera désactivé. Vos données ne sont pas modifiées. Vous confirmerez avec votre code actuel.",
+  "@disablePinBodyBio": {
+    "description": "E23 : texte avec biométrie activée.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "disablePinBody": "Pandigo s’ouvrira sans code sur ce téléphone. Vos données ne sont pas modifiées. Vous confirmerez avec votre code actuel.",
+  "@disablePinBody": {
+    "description": "E23 : texte sans biométrie (proposition)."
+  },
+  "disablePinContinue": "Continuer",
+  "@disablePinContinue": {
+    "description": "E23 : confirmer."
+  },
+  "disablePinKeep": "Garder le code",
+  "@disablePinKeep": {
+    "description": "E23 : annuler."
+  },
+  "pinStepNew": "Nouveau code",
+  "@pinStepNew": {
+    "description": "E20 : étape (création)."
+  },
+  "pinStepChange": "Modifier le code",
+  "@pinStepChange": {
+    "description": "E20 : étape (modification)."
+  },
+  "pinStepDisable": "Désactiver le code",
+  "@pinStepDisable": {
+    "description": "E20 : étape (désactivation)."
+  },
+  "pinStepRecover": "Code oublié",
+  "@pinStepRecover": {
+    "description": "E20 : étape (code oublié, D-46, proposition)."
+  },
+  "pinCancel": "Annuler",
+  "@pinCancel": {
+    "description": "E20 : retour."
+  },
+  "pinChooseTitle": "Choisissez un code",
+  "@pinChooseTitle": {
+    "description": "E20 : choisir."
+  },
+  "pinChooseNewTitle": "Choisissez un nouveau code",
+  "@pinChooseNewTitle": {
+    "description": "E20 : choisir (modification)."
+  },
+  "pinChooseBody": "{digits} chiffres, demandés à l’ouverture de Pandigo.",
+  "@pinChooseBody": {
+    "description": "E20 : texte de choix.",
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "pinUseSix": "Utiliser un code à 6 chiffres",
+  "@pinUseSix": {
+    "description": "E20 : longueur."
+  },
+  "pinUseFour": "Utiliser un code à 4 chiffres",
+  "@pinUseFour": {
+    "description": "E20 : longueur."
+  },
+  "pinConfirmTitle": "Confirmez votre code",
+  "@pinConfirmTitle": {
+    "description": "E20 : confirmer."
+  },
+  "pinConfirmBody": "Saisissez-le une seconde fois.",
+  "@pinConfirmBody": {
+    "description": "E20 : texte de confirmation."
+  },
+  "pinCurrentTitle": "Saisissez votre code actuel",
+  "@pinCurrentTitle": {
+    "description": "E20 : code actuel."
+  },
+  "pinCurrentBodyChange": "Avant de le remplacer.",
+  "@pinCurrentBodyChange": {
+    "description": "E20 : code actuel (modification)."
+  },
+  "pinCurrentBodyDisable": "Pour confirmer la désactivation.",
+  "@pinCurrentBodyDisable": {
+    "description": "E20 : code actuel (désactivation)."
+  },
+  "pinMismatch": "Les codes ne correspondent pas. Recommencez.",
+  "@pinMismatch": {
+    "description": "E20 : confirmation différente."
+  },
+  "pinWrong": "Code incorrect · {count, plural, =1{1 essai restant} other{{count} essais restants}}",
+  "@pinWrong": {
+    "description": "E04, E20 : code incorrect.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedSeconds": "Trop d’essais. Réessayez dans {count, plural, =1{1 seconde} other{{count} secondes}}.",
+  "@pinLockedSeconds": {
+    "description": "E04, E20 : blocage (D-43).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedMinutes": "Trop d’essais. Réessayez dans {count, plural, =1{1 minute} other{{count} minutes}}.",
+  "@pinLockedMinutes": {
+    "description": "E04, E20 : blocage (D-43).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinField": "Code d’accès",
+  "@pinField": {
+    "description": "Points du code, pour les lecteurs d'écran."
+  },
+  "lockTitle": "Pandigo est verrouillé",
+  "@lockTitle": {
+    "description": "E04 : titre."
+  },
+  "lockSub": "Déverrouillez pour continuer",
+  "@lockSub": {
+    "description": "E04 : sous-titre."
+  },
+  "lockSubAuto": "Verrouillé automatiquement · {delay, select, immediate{immédiatement} oneMinute{après 1 minute} fiveMinutes{après 5 minutes} fifteenMinutes{après 15 minutes} other{jamais}}",
+  "@lockSubAuto": {
+    "description": "E04 : après un verrouillage automatique.",
+    "placeholders": {
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "lockUsePin": "Utiliser le code",
+  "@lockUsePin": {
+    "description": "E04 : passer au code."
+  },
+  "lockChecking": "Vérification…",
+  "@lockChecking": {
+    "description": "E04 : biométrie en cours."
+  },
+  "lockUnlocked": "Déverrouillé",
+  "@lockUnlocked": {
+    "description": "E04 : biométrie réussie."
+  },
+  "lockForgotBio": "Code oublié ? Déverrouillez avec la biométrie, puis changez-le dans Confidentialité et sécurité.",
+  "@lockForgotBio": {
+    "description": "E04 : aide avec la biométrie."
+  },
+  "lockForgot": "Code oublié ?",
+  "@lockForgot": {
+    "description": "E04 : lien vers la récupération (D-46)."
+  },
+  "forgotNoSecurityTitle": "Aucun verrouillage sur ce téléphone",
+  "@forgotNoSecurityTitle": {
+    "description": "D-46 : téléphone sans sécurité (proposition)."
+  },
+  "forgotNoSecurityBody": "Pandigo ne peut pas vérifier votre identité : ce téléphone n’a ni code ni biométrie. Activez le verrouillage du téléphone dans ses réglages, puis réessayez. Sinon, vous pouvez effacer toutes les données de Pandigo et repartir de zéro.",
+  "@forgotNoSecurityBody": {
+    "description": "D-46 : texte (proposition)."
+  },
+  "forgotErase": "Effacer toutes les données",
+  "@forgotErase": {
+    "description": "D-46 : mène à la confirmation de D-39."
+  },
+  "forgotClose": "Fermer",
+  "@forgotClose": {
+    "description": "D-46 : fermer la feuille."
   }
 }

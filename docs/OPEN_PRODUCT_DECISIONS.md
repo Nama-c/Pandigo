@@ -40,7 +40,7 @@ Priorité : **A** bloque le modèle de données ou une étape proche · **B** bl
 | N-01 | B | Que montrent le tableau de bord, les budgets et les statistiques quand des transactions existent dans plusieurs devises ? | Les montants ne s'additionnent pas entre devises (validé) | Aucune. À défaut, seule la devise principale est affichée et la présence d'autres devises est signalée |
 | N-02 | A | ~~Comment saisit-on des centimes en EUR ou en USD ?~~ (tranchée : la touche « 000 » devient « , », D-26) | Le pavé du design n'a pas de séparateur décimal et la règle « entier sans décimales » ne vaut que pour le franc CFA | Aucune. Le stockage proposé accepte déjà les décimales |
 | N-03 | B | ~~Liste définitive des devises~~ (tranchée : XOF, XAF, EUR, USD, D-15) ; que deviennent les budgets et le solde initial exprimés dans l'ancienne devise après un changement ? | Un budget en XOF ne peut pas compter des dépenses en EUR | Aucune |
-| N-04 | B | Que faire si l'utilisateur a oublié son PIN et que son téléphone n'a ni biométrie ni code d'appareil ? | Sans issue, l'application reste inaccessible | Aucune. La seule issue technique connue est la réinitialisation des données, après avertissement |
+| N-04 | B | ~~Que faire si l'utilisateur a oublié son PIN et que son téléphone n'a ni biométrie ni code d'appareil ?~~ (tranchée : D-46) | Sans issue, l'application reste inaccessible | Aucune. La seule issue technique connue est la réinitialisation des données, après avertissement |
 | N-05 | B | Opérations planifiées : où les consulter ? L'aperçu budget d'une dépense future s'affiche-t-il ? Faut-il une confirmation à l'échéance ? | Aucun écran n'existe ; la règle validée dit seulement qu'elles sont consultables à part | Recommandation technique : bascule automatique le jour venu, sans confirmation |
 | N-06 | B | Budgets : une modification de limite s'applique-t-elle à la période en cours ? Garde-t-on l'historique des périodes ? Que se passe-t-il à la reprise après suspension ? | Explicitement laissé ouvert par la décision sur les budgets | Journal des révisions conservé (D-17) ; rétroactivité, historique affiché et reprise restent ouverts |
 | N-07 | B | Corbeille : quel écran ? (tranchée pour les transactions : design fourni, D-27 ; la corbeille des budgets reste sans écran) ~~Un budget supprimé est-il lui aussi restaurable pendant 30 jours ?~~ (oui, D-16) La sauvegarde contient-elle la corbeille ? | La politique des 30 jours n'est validée que pour les transactions | Recommandation : la sauvegarde contient la corbeille |
@@ -67,9 +67,9 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 | Q-15 | Favorites modifiables après la configuration ? | Un écran | C |
 | Q-16 | Notifications locales de dépassement de budget ? | Une dépendance et une permission supplémentaires | C |
 | Q-17 | ~~Thème par défaut~~ **Tranchée** : sombre (D-19) | Une valeur par défaut | — |
-| Q-18 | Délai de verrouillage par défaut | Une valeur par défaut | B |
-| Q-19 | Temporisation après des PIN incorrects | Paramètres de la politique d'essais | B |
-| Q-20 | Biométrie lancée automatiquement à l'ouverture ? | Un comportement d'écran | C |
+| Q-18 | ~~Délai de verrouillage par défaut~~ (tranchée : D-44) | Une valeur par défaut | B |
+| Q-19 | ~~Temporisation après des PIN incorrects~~ (tranchée : D-43) | Paramètres de la politique d'essais | B |
+| Q-20 | ~~Biométrie lancée automatiquement à l'ouverture ?~~ (tranchée : D-45) | Un comportement d'écran | C |
 | Q-21 | Libellés biométriques par plateforme | Textes | C |
 | Q-22 | Écrans de permission micro refusée | Écrans à dessiner | B |
 | Q-23 | Mots-clés du parseur et catégories par défaut | Données du parseur | B |

@@ -121,6 +121,9 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).last,
     );
+    // Laisse le défilement s'arrêter : un appui pendant l'élan l'arrête
+    // seulement.
+    await tester.pump(const Duration(seconds: 1));
     await tapText(tester, 'Effacer toutes les données');
     expect(find.text('Effacer toutes les données ?'), findsOneWidget);
 

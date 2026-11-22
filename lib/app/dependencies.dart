@@ -1,5 +1,6 @@
 import 'package:riverpod/misc.dart';
 
+import '../core/database/data_reset.dart';
 import '../core/database/database_providers.dart';
 import '../core/database/pandigo_database.dart';
 import '../core/error/diagnostics_log.dart';
@@ -11,6 +12,12 @@ import '../features/budgets/data/drift_budget_repository.dart';
 import '../features/budgets/domain/budget_providers.dart';
 import '../features/categories/data/drift_category_repository.dart';
 import '../features/categories/domain/category_providers.dart';
+import '../features/security/data/local_device_auth.dart';
+import '../features/security/data/pin_hasher.dart';
+import '../features/security/data/secret_store.dart';
+import '../features/security/data/stored_security_repository.dart';
+import '../features/security/domain/security_providers.dart';
+import '../features/security/domain/security_repository.dart';
 import '../features/settings/data/drift_settings_repository.dart';
 import '../features/settings/domain/settings_providers.dart';
 import '../features/transactions/data/drift_transaction_repository.dart';
@@ -18,9 +25,15 @@ import '../features/transactions/domain/transaction_providers.dart';
 
 /// Branchements des fournisseurs déclarés dans le domaine sur leurs
 /// implémentations (ADR-0019). Une fonctionnalité nouvelle ajoute ici le sien.
+///
+/// [secrets], [deviceAuth] et [hasher] remplacent le trousseau,
+/// `local_auth` et le hash de 150 000 itérations dans les tests.
 List<Override> pandigoOverrides({
   required PandigoDatabase database,
   required DiagnosticsLog log,
+  SecretStore secrets = const SystemSecretStore(),
+  DeviceAuth? deviceAuth,
+  PinHasher hasher = const PinHasher(),
 }) => [
   databaseProvider.overrideWithValue(database),
   diagnosticsLogProvider.overrideWithValue(log),
@@ -52,6 +65,23 @@ List<Override> pandigoOverrides({
     (ref) => DriftSettingsRepository(
       ref.watch(databaseProvider),
       clock: ref.watch(clockProvider),
+    ),
+  ),
+  securityRepositoryProvider.overrideWith(
+    (ref) => StoredSecurityRepository(
+      secrets,
+      ref.watch(databaseProvider),
+      clock: ref.watch(clockProvider),
+      hasher: hasher,
+    ),
+  ),
+  deviceAuthProvider.overrideWith((ref) => deviceAuth ?? LocalDeviceAuth()),
+  // Le code d'accès vit hors de la base : effacé avec elle (D-39, D-46).
+  dataResetProvider.overrideWith(
+    (ref) => DataReset(
+      ref.watch(databaseProvider),
+      ref.watch(diagnosticsLogProvider),
+      also: [ref.watch(securityRepositoryProvider).eraseSecrets],
     ),
   ),
 ];

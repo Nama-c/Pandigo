@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/widgets/pdg_widgets.dart';
 import '../../features/data_portability/presentation/export_actions.dart';
+import '../../features/security/presentation/lock_controller.dart';
 
 /// Un seul export à la fois : un second appui pendant l'export est ignoré.
 bool _exporting = false;
@@ -24,10 +25,13 @@ Future<void> _run(
   if (_exporting) return;
   _exporting = true;
   try {
-    final message = await action(
-      ProviderScope.containerOf(context, listen: false),
-      AppLocalizations.of(context),
-    );
+    final container = ProviderScope.containerOf(context, listen: false);
+    final l10n = AppLocalizations.of(context);
+    // La feuille de partage est un écran du système : y aller ne verrouille
+    // pas Pandigo.
+    final message = await container
+        .read(lockControllerProvider.notifier)
+        .external(() => action(container, l10n));
     if (!context.mounted) return;
     PdgToast.show(context, message.text, tone: message.tone);
   } finally {
