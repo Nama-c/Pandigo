@@ -60,7 +60,7 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 |---|---|---|---|
 | Q-06 | L'heure d'une transaction est-elle modifiable ? | Un champ de formulaire | C |
 | Q-07 | Détection des doublons, notamment pour les notifications Android (tranchée pour l'import : D-34) | Une règle dans le repository, éventuellement un index | B |
-| Q-11 | Format exact du CSV (colonnes, séparateur, encodage, période) | Paramètres de l'export | B |
+| Q-11 | ~~Format exact du CSV (colonnes, séparateur, encodage, période)~~ (tranchée : D-41) | Paramètres de l'export | B |
 | Q-12 | Navigation vers les périodes antérieures | Paramètre de période dans les requêtes, déjà prévu | B |
 | Q-13 | Historique des périodes de budget, report du non-dépensé | Voir N-06 | B |
 | Q-14 | Début de semaine réglable ? | Une clé de réglage | C |
@@ -131,7 +131,7 @@ Lien : `https://claude.ai/code/artifact/74a1c999-fd1a-42a4-a83e-957e0bcbbc7a`. I
 | Cycle de vie des budgets | Détail, modification, suspension, suppression |
 | PIN oublié | Parcours de récupération |
 | Sauvegarde et restauration | Création, phrase secrète, choix du fichier, confirmation du remplacement |
-| Diagnostics | Entrée « Exporter un rapport de diagnostic » |
+| Diagnostics | ~~Entrée « Exporter un rapport de diagnostic »~~ (placée dans Données, D-42) |
 | Permission micro refusée | Écran de refus (Q-22) |
 
 ### 4.3 `HANDOFF.md` : apports et parties périmées

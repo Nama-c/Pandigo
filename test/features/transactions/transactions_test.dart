@@ -407,6 +407,36 @@ void main() {
       });
     });
 
+    test(
+      'toutes les actives, planifiées comprises, par date et heure (D-41)',
+      () async {
+        await create(draft(description: 'B', on: CivilDate(2026, 11, 14)));
+        await create(
+          draft(
+            description: 'A',
+            on: CivilDate(2026, 11, 14),
+            at: CivilTime(8, 0),
+          ),
+        );
+        await create(
+          draft(description: 'Planifiée', on: CivilDate(2026, 12, 1)),
+        );
+        await create(
+          draft(
+            description: 'Euro',
+            currency: Currency.eur,
+            on: CivilDate(2026, 1, 3),
+          ),
+        );
+        final deleted = await create(draft(description: 'Supprimée'));
+        await repo.delete(deleted.id);
+
+        final all = await repo.findAllActive();
+        expect(all.map((t) => t.description), ['Euro', 'A', 'B', 'Planifiée']);
+        expect(await repo.watchActiveCount().first, 4);
+      },
+    );
+
     test('historique limité aux plus récentes (E05)', () async {
       await create(draft(description: 'A', on: CivilDate(2026, 11, 10)));
       await create(draft(description: 'B', on: CivilDate(2026, 11, 14)));

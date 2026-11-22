@@ -115,6 +115,12 @@ void main() {
     expect(find.text('Taxi'), findsOneWidget);
 
     await tap(tester, find.bySemanticsLabel('Paramètres'));
+    // Dernière ligne des paramètres : construite une fois amenée à l'écran.
+    await tester.scrollUntilVisible(
+      find.text('Effacer toutes les données'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tapText(tester, 'Effacer toutes les données');
     expect(find.text('Effacer toutes les données ?'), findsOneWidget);
 

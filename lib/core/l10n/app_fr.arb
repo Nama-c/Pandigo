@@ -2830,5 +2830,87 @@
         "type": "String"
       }
     }
+  },
+  "settingsPreferences": "Préférences",
+  "@settingsPreferences": {
+    "description": "E15 : titre de la section Préférences."
+  },
+  "settingsBudgetAlerts": "Alertes de budget",
+  "@settingsBudgetAlerts": {
+    "description": "E15 : interrupteur des alertes de budget."
+  },
+  "settingsBudgetAlertsSub": "À 80 % et en cas de dépassement",
+  "@settingsBudgetAlertsSub": {
+    "description": "E15 : sous-titre de l'interrupteur des alertes de budget."
+  },
+  "settingsExport": "Exporter l’historique",
+  "@settingsExport": {
+    "description": "E15 : export CSV de l'historique (§3.12)."
+  },
+  "settingsExportSub": "Fichier CSV · {count, plural, =0{aucune transaction} =1{1 transaction} other{{count} transactions}}",
+  "@settingsExportSub": {
+    "description": "E15 : sous-titre de l'export, transactions actives planifiées comprises (D-41).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsDiagnostic": "Exporter un rapport de diagnostic",
+  "@settingsDiagnostic": {
+    "description": "E15 : export du rapport de diagnostic (ADR-0015, D-42)."
+  },
+  "settingsDiagnosticSub": "Fichier texte · aucun montant ni description",
+  "@settingsDiagnosticSub": {
+    "description": "E15 : sous-titre de l'export du rapport de diagnostic (D-42, proposition)."
+  },
+  "exportReady": "Export CSV prêt · {count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@exportReady": {
+    "description": "Toast après l'export CSV (§3.12).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportEmpty": "Aucune transaction à exporter pour l’instant",
+  "@exportEmpty": {
+    "description": "Toast de l'export CSV sans transaction (§3.12)."
+  },
+  "exportFailed": "L’export a échoué. Réessayez.",
+  "@exportFailed": {
+    "description": "Toast d'échec d'un export (handoff §12)."
+  },
+  "diagnosticReady": "Rapport de diagnostic prêt",
+  "@diagnosticReady": {
+    "description": "Toast après l'export du rapport de diagnostic (D-42, proposition)."
+  },
+  "diagnosticTitle": "Pandigo · rapport de diagnostic",
+  "@diagnosticTitle": {
+    "description": "Rapport de diagnostic : première ligne du fichier."
+  },
+  "diagnosticGeneratedAt": "Généré le",
+  "@diagnosticGeneratedAt": {
+    "description": "Rapport de diagnostic : date de création."
+  },
+  "diagnosticVersion": "Version",
+  "@diagnosticVersion": {
+    "description": "Rapport de diagnostic : version de l'application."
+  },
+  "diagnosticSystem": "Système",
+  "@diagnosticSystem": {
+    "description": "Rapport de diagnostic : système de l'appareil."
+  },
+  "diagnosticContent": "Ce rapport ne contient que des événements techniques et des identifiants : aucun montant, aucune description, aucun nom de catégorie.",
+  "@diagnosticContent": {
+    "description": "Rapport de diagnostic : rappel de la règle de contenu (ADR-0015)."
+  },
+  "diagnosticLog": "Journal",
+  "@diagnosticLog": {
+    "description": "Rapport de diagnostic : titre du journal."
+  },
+  "diagnosticEmptyLog": "(vide)",
+  "@diagnosticEmptyLog": {
+    "description": "Rapport de diagnostic : journal vide."
   }
 }

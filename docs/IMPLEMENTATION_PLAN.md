@@ -143,6 +143,7 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 - **Contenu** : E15, export CSV, export du rapport de diagnostic.
 - **Sortie** : parcours H.
 - **Dépend de** : Q-11 (format CSV).
+- **État** : fait le 22 novembre 2026, validé sur Galaxy S25 et iPhone 11. Q-11 tranchée (D-41) : toutes les transactions actives, planifiées comprises, sans la corbeille, par date puis heure croissantes ; UTF-8 avec BOM, « ; », colonnes `date;heure;type;categorie;description;montant;devise`, montant signé à tiret ASCII, virgule décimale pour EUR et USD. Export depuis l'icône de E06 et « Exporter l’historique » de E15 ; rapport de diagnostic dans Données (D-42). E15 gagne la section Préférences (« Alertes de budget »). Nouvelle fonctionnalité `lib/features/data_portability/` (règles pures, encodage `csv`, partage `share_plus` derrière `fileSharerProvider`, version `package_info_plus` derrière `appInfoReaderProvider`), flux dans `lib/app/router/export_flows.dart`. Propositions retenues : export au premier appui sans confirmation ; toast « Rapport de diagnostic prêt ». Parcours : `test/app/journey_h_test.dart`.
 - ⛔ Changement de devise, solde initial dans les paramètres : non dessinés (N-03, N-08).
 
 ### Étape 11 — `feature/security`
