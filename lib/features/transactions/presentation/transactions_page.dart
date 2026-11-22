@@ -33,6 +33,7 @@ class TransactionsPage extends ConsumerStatefulWidget {
     required this.onAdd,
     required this.onOpenTrash,
     required this.onImport,
+    required this.onExport,
     super.key,
   });
 
@@ -44,6 +45,9 @@ class TransactionsPage extends ConsumerStatefulWidget {
 
   /// Ouvre l'import d'un fichier (ADR-0020), depuis l'état vide.
   final VoidCallback onImport;
+
+  /// Exporte l'historique en CSV (§3.12, parcours H).
+  final VoidCallback onExport;
 
   @override
   ConsumerState<TransactionsPage> createState() => _TransactionsPageState();
@@ -93,12 +97,11 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               onPressed: widget.onOpenTrash,
             ),
             const SizedBox(width: 8),
-            // Export CSV : étape ultérieure (proposition, comme D-25).
             PdgIconButton(
               icon: PdgUiIcon.download,
               semanticLabel: l10n.historyExport,
               iconColor: c.text2,
-              onPressed: null,
+              onPressed: widget.onExport,
             ),
           ],
         ),

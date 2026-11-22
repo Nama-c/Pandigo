@@ -22,22 +22,34 @@ final _categoriesProvider = StreamProvider.autoDispose<List<Category>>(
   (ref) => ref.watch(categoryRepositoryProvider).watchAll(),
 );
 
+/// Transactions actives, planifiées comprises : ce que contient l'export
+/// CSV (D-41).
+final _activeCountProvider = StreamProvider.autoDispose<int>(
+  (ref) => ref.watch(transactionRepositoryProvider).watchActiveCount(),
+);
+
+final _budgetAlertsProvider = StreamProvider.autoDispose<bool>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchBudgetAlertsEnabled(),
+);
+
 final _trashProvider = StreamProvider.autoDispose<List<Transaction>>(
   (ref) => ref
       .watch(transactionRepositoryProvider)
       .watchTrash(now: ref.watch(clockProvider).now()),
 );
 
-/// Paramètres (E15), version minimale de l'étape 6 : Général (devise,
-/// catégories, début de semaine), Apparence, Données (import, corbeille,
-/// stockage).
-/// Confidentialité, préférences et export arrivent à leurs étapes (10, 11,
-/// 14).
+/// Paramètres (E15) : Général (devise, catégories, début de semaine),
+/// Apparence, Préférences (alertes de budget), Données (export CSV, import,
+/// corbeille, stockage, rapport de diagnostic) et « Effacer toutes les
+/// données ». Confidentialité et détection Android arrivent à leurs étapes
+/// (11, 14).
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({
     required this.onOpenCategories,
     required this.onOpenTrash,
     required this.onOpenImport,
+    required this.onExportHistory,
+    required this.onExportDiagnostics,
     required this.onDataErased,
     super.key,
   });
@@ -47,6 +59,12 @@ class SettingsPage extends ConsumerWidget {
 
   /// Import de transactions depuis un fichier (ADR-0020).
   final VoidCallback onOpenImport;
+
+  /// « Exporter l'historique » (§3.12, D-41).
+  final VoidCallback onExportHistory;
+
+  /// « Exporter un rapport de diagnostic » (ADR-0015, D-42).
+  final VoidCallback onExportDiagnostics;
 
   /// Après « Effacer toutes les données » : retour à la présentation (D-39).
   final VoidCallback onDataErased;
@@ -68,6 +86,8 @@ class SettingsPage extends ConsumerWidget {
     final currency = ref.watch(_currencyProvider).value;
     final categories = ref.watch(_categoriesProvider).value ?? const [];
     final trash = ref.watch(_trashProvider).value ?? const [];
+    final activeCount = ref.watch(_activeCountProvider).value ?? 0;
+    final budgetAlerts = ref.watch(_budgetAlertsProvider).value;
     final theme = ref.watch(themePreferenceProvider).value;
     final active = categories.where((cat) => !cat.isArchived);
 
@@ -141,8 +161,28 @@ class SettingsPage extends ConsumerWidget {
           ],
         ),
       ),
+      overline(l10n.settingsPreferences),
+      card([
+        PdgSettingsRow.toggle(
+          label: l10n.settingsBudgetAlerts,
+          subtitle: l10n.settingsBudgetAlertsSub,
+          value: budgetAlerts ?? true,
+          onChanged: budgetAlerts == null
+              ? null
+              : (enabled) => ref
+                    .read(settingsRepositoryProvider)
+                    .setBudgetAlertsEnabled(enabled: enabled),
+          divider: false,
+        ),
+      ]),
       overline(l10n.settingsData),
       card([
+        PdgSettingsRow(
+          label: l10n.settingsExport,
+          subtitle: l10n.settingsExportSub(activeCount),
+          trailingIcon: PdgUiIcon.download,
+          onPressed: onExportHistory,
+        ),
         PdgSettingsRow(
           label: l10n.settingsImport,
           subtitle: l10n.settingsImportSub,
@@ -158,6 +198,12 @@ class SettingsPage extends ConsumerWidget {
           label: l10n.settingsStorage,
           subtitle: l10n.settingsStorageSub,
           value: l10n.settingsStorageValue,
+        ),
+        PdgSettingsRow(
+          label: l10n.settingsDiagnostic,
+          subtitle: l10n.settingsDiagnosticSub,
+          trailingIcon: PdgUiIcon.download,
+          onPressed: onExportDiagnostics,
           divider: false,
         ),
       ]),

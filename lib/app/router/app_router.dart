@@ -29,6 +29,7 @@ import '../../features/transactions/presentation/trash_page.dart';
 import '../shell/app_shell.dart';
 import 'budget_flows.dart';
 import 'category_flows.dart';
+import 'export_flows.dart';
 import 'sheet_page.dart';
 import 'transaction_flows.dart';
 
@@ -148,6 +149,8 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           onOpenCategories: () => context.push(AppRoutes.categories),
           onOpenTrash: () => context.push(AppRoutes.trash),
           onOpenImport: () => context.push(AppRoutes.import),
+          onExportHistory: () => exportHistory(context),
+          onExportDiagnostics: () => exportDiagnostics(context),
           // Tout est effacé : l'application repart comme au premier
           // lancement, sur la présentation (D-39).
           onDataErased: () {
@@ -248,6 +251,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               onAdd: () => addTransaction(context),
               onOpenTrash: () => context.push(AppRoutes.trash),
               onImport: () => context.push(AppRoutes.import),
+              onExport: () => exportHistory(context),
             ),
           ),
           _branch(

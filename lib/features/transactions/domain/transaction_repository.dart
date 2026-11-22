@@ -96,6 +96,15 @@ abstract interface class TransactionRepository {
   /// la recherche des doublons probables d'un import.
   Future<List<Transaction>> findActiveBetween(CivilDate from, CivilDate to);
 
+  /// Toutes les transactions actives, réalisées et planifiées, toutes
+  /// devises, par date puis heure croissantes : l'export CSV (Q-11, D-41).
+  /// La corbeille n'y est jamais.
+  Future<List<Transaction>> findAllActive();
+
+  /// Nombre de transactions actives, réalisées et planifiées : le
+  /// sous-titre « Fichier CSV · N transactions » de E15.
+  Stream<int> watchActiveCount();
+
   /// Une transaction active, ou `null`.
   Stream<Transaction?> watchById(String id);
 

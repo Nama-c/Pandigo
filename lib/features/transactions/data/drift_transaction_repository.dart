@@ -144,6 +144,27 @@ final class DriftTransactionRepository implements TransactionRepository {
           .then(_toDomainList);
 
   @override
+  Future<List<Transaction>> findAllActive() =>
+      (_db.select(_t)
+            ..where((t) => t.isActive)
+            ..orderBy([
+              (t) => OrderingTerm.asc(t.occurredOn),
+              (t) => OrderingTerm.asc(t.occurredTime),
+              (t) => OrderingTerm.asc(t.createdAt),
+            ]))
+          .get()
+          .then(_toDomainList);
+
+  @override
+  Stream<int> watchActiveCount() {
+    final count = _t.id.count();
+    final query = _db.selectOnly(_t)
+      ..addColumns([count])
+      ..where(_t.isActive);
+    return query.watchSingle().map((row) => row.read(count) ?? 0);
+  }
+
+  @override
   Future<Result<Transaction, TransactionFailure>> update(
     String id,
     TransactionDraft draft,
