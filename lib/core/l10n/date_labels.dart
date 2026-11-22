@@ -17,6 +17,9 @@ final class DateLabels {
       _monthYear = DateFormat('MMMM y', locale),
       _shortMonthYear = DateFormat('MMM y', locale),
       _weekdayInitial = DateFormat('EEEEE', locale),
+      _shortMonth = DateFormat('MMM', locale),
+      _month = DateFormat('MMMM', locale),
+      _shortWeekday = DateFormat('EEE', locale),
       _spoken = DateFormat('EEEE d MMMM y', locale);
 
   final AppLocalizations _l10n;
@@ -27,6 +30,9 @@ final class DateLabels {
   final DateFormat _monthYear;
   final DateFormat _shortMonthYear;
   final DateFormat _weekdayInitial;
+  final DateFormat _shortMonth;
+  final DateFormat _month;
+  final DateFormat _shortWeekday;
   final DateFormat _spoken;
 
   /// En-tête de jour de l'historique : « Aujourd’hui · sam. 14 nov. »,
@@ -109,6 +115,22 @@ final class DateLabels {
   /// Titre du calendrier (D-22) : « Novembre 2026 ».
   String monthTitle(CivilDate month) =>
       _capitalize(_monthYear.format(month.toLocalDateTime()));
+
+  /// Mois abrégé d'une barre des statistiques : « juin », « sept. »,
+  /// « nov. ».
+  String shortMonth(CivilDate date) =>
+      _shortMonth.format(date.toLocalDateTime());
+
+  /// Jour de la semaine abrégé d'une barre des statistiques : « lun. ».
+  String shortWeekday(CivilDate date) =>
+      _shortWeekday.format(date.toLocalDateTime());
+
+  /// Nom du mois : « octobre » au milieu d'une phrase, « Octobre » avec
+  /// [capitalized].
+  String monthName(CivilDate date, {bool capitalized = false}) {
+    final text = _month.format(date.toLocalDateTime());
+    return capitalized ? _capitalize(text) : text;
+  }
 
   /// Initiales des jours, du lundi au dimanche : « L », « M », « M »…
   List<String> get weekdayInitials => [

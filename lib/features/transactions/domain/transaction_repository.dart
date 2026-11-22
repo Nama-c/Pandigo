@@ -129,6 +129,15 @@ abstract interface class TransactionRepository {
     required CivilDate today,
   });
 
+  /// Revenus et dépenses réalisés par jour, de [from] à [to] (bornes
+  /// comprises), par devise : les barres et les cumuls des statistiques
+  /// (E14). Un jour sans opération est absent.
+  Stream<Map<Currency, Map<CivilDate, FlowTotals>>> watchDailyTotals(
+    CivilDate from,
+    CivilDate to, {
+    required CivilDate today,
+  });
+
   /// Dépenses réalisées de [period] par catégorie, par devise : la
   /// répartition « Où va votre argent » de E05.
   Stream<Map<Currency, Map<String, Money>>> watchExpensesByCategory(

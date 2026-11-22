@@ -115,4 +115,23 @@ void main() {
       'Mer. 12 nov. 2025',
     );
   });
+
+  test('statistiques : mois et jours abrégés, nom du mois (E14)', () {
+    expect(
+      [for (var m = 6; m <= 11; m++) labels.shortMonth(CivilDate(2026, m, 1))],
+      ['juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.'],
+    );
+    expect(
+      [
+        for (var d = 9; d <= 15; d++)
+          labels.shortWeekday(CivilDate(2026, 11, d)),
+      ],
+      ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'],
+    );
+    expect(labels.monthName(CivilDate(2026, 10, 1)), 'octobre');
+    expect(
+      labels.monthName(CivilDate(2026, 11, 1), capitalized: true),
+      'Novembre',
+    );
+  });
 }

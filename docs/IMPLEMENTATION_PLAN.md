@@ -137,6 +137,7 @@ Valeurs et icônes tirées du canevas (ADR-0016). Chaque branche est validée su
 ### Étape 9 — `feature/statistics`
 - **Contenu** : E14, cinq graphiques, comparaisons.
 - **Sortie** : parcours G, sur données réelles et non sur l'historique fictif du prototype.
+- **État** : fait le 22 novembre 2026, validé sur Galaxy S25 et iPhone 11. Les cinq graphiques sont les composants de l'étape 2 (barres appariées sur 6 mois et sur 7 jours, anneau, courbe cumulée, tuiles de comparaison), alimentés par `watchDailyTotals` (revenus et dépenses réalisés par jour et par devise) et les règles pures de `lib/features/statistics/domain/statistics.dart`. Opérations réalisées seulement, devise principale seulement, autres devises signalées comme sur E05 (N-01) ; période en cours seulement (Q-12) ; la période choisie est gardée pendant la session, pas d'un lancement à l'autre (Q-35). Propositions retenues : pas de badge ±N % sans dépense sur la période précédente (le prototype afficherait « +0 % ») ; échelle de la courbe à 10 % au-dessus de la plus haute des deux courbes (le plancher de 200 000 du prototype est de démo) ; le mois précédent est comparé au même jour, ou à son dernier jour s'il est plus court, et sa courbe s'arrête au dernier jour de l'axe ; la semaine en cours est comparée à toute la semaine précédente, comme le prototype ; pas de squelette, carte d'erreur avec « Réessayer ». Parcours : `test/app/journey_g_test.dart`.
 
 ### Étape 10 — `feature/settings-export`
 - **Contenu** : E15, export CSV, export du rapport de diagnostic.
