@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/error/result.dart';
 import '../../../core/l10n/date_labels.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/money/amount_format.dart';
@@ -14,6 +15,7 @@ import '../../settings/domain/settings_providers.dart';
 import '../domain/budget.dart';
 import '../domain/budget_insights.dart';
 import '../domain/budget_providers.dart';
+import 'budget_actions.dart';
 import 'budget_labels.dart';
 import 'budget_overview.dart';
 import 'new_budget_page.dart';
@@ -35,14 +37,18 @@ final _expenseCategoriesProvider =
 
 /// Onglet Budgets (E12) : sélecteur Hebdomadaires / Mensuels (mensuels par
 /// défaut), résumé de la période avec le repère du jour, cartes triées par
-/// part consommée. Les cartes n'ont pas d'action (Q-08) : modification,
-/// suspension et suppression ne sont pas dessinées.
+/// part consommée. Toucher une carte ouvre la feuille d'actions (D-62) :
+/// modifier la limite, suspendre, supprimer. Les budgets suspendus sont
+/// listés à part, « Suspendus », et se reprennent de la même façon.
 class BudgetsPage extends ConsumerStatefulWidget {
-  const BudgetsPage({required this.onCreate, super.key});
+  const BudgetsPage({required this.onCreate, required this.onEdit, super.key});
 
   /// Ouvre E13 sur la période affichée ; renvoie la période du budget créé
   /// et le toast, ou `null`.
   final Future<NewBudgetOutcome?> Function(PeriodKind period) onCreate;
+
+  /// Ouvre E13 en modification de la limite de [budget] (D-62).
+  final Future<NewBudgetOutcome?> Function(Budget budget) onEdit;
 
   @override
   ConsumerState<BudgetsPage> createState() => _BudgetsPageState();
@@ -57,6 +63,73 @@ class _BudgetsPageState extends ConsumerState<BudgetsPage> {
     // Retour sur la période du budget créé **[V]** (§2, E13).
     ref.read(budgetsTabPeriodProvider.notifier).show(outcome.period);
     PdgToast.show(context, outcome.message);
+  }
+
+  /// Feuille d'actions d'un budget (D-62), puis l'action choisie.
+  Future<void> _manage(Budget budget, Category? category) async {
+    final c = context.pdg;
+    final l10n = AppLocalizations.of(context);
+    final name = category?.label(l10n) ?? '';
+    final limit = formatAmount(budget.limit).text;
+    final action = await showBudgetActionsSheet(
+      context,
+      icon: category?.icon ?? PdgCategoryIcon.other,
+      color: category?.color(c) ?? c.categoryRest,
+      category: name,
+      summary: budget.isSuspended
+          ? l10n.budgetSuspendedLine(limit)
+          : '${budget.period == PeriodKind.weekly ? l10n.periodWeekly : l10n.periodMonthly} · $limit',
+      suspended: budget.isSuspended,
+    );
+    if (action == null || !mounted) return;
+    final repository = ref.read(budgetRepositoryProvider);
+    switch (action) {
+      case BudgetAction.edit:
+        final outcome = await widget.onEdit(budget);
+        if (outcome == null || !mounted) return;
+        PdgToast.show(context, outcome.message);
+      case BudgetAction.suspend:
+        final result = await repository.suspend(budget.id);
+        if (!mounted) return;
+        _toast(result, l10n.toastBudgetSuspended(name), PdgToastTone.neutral);
+      case BudgetAction.resume:
+        final result = await repository.resume(budget.id);
+        if (!mounted) return;
+        _toast(result, l10n.toastBudgetResumed(name), PdgToastTone.ok);
+      case BudgetAction.delete:
+        final confirmed = await showDeleteBudgetSheet(context, category: name);
+        if (confirmed != true || !mounted) return;
+        final overlay = Overlay.of(context, rootOverlay: true);
+        final result = await repository.delete(budget.id);
+        if (!mounted) return;
+        if (result is! Ok) {
+          _toast(result, '', PdgToastTone.over);
+          return;
+        }
+        // 5 secondes pour annuler, comme pour une transaction (D-27).
+        PdgToast.showOn(
+          overlay,
+          l10n.toastBudgetDeleted(name),
+          tone: PdgToastTone.neutral,
+          action: (
+            label: l10n.toastUndo,
+            onPressed: () async {
+              final restored = await repository.restore(budget.id);
+              if (restored is Ok) PdgToast.showOn(overlay, l10n.toastUndone);
+            },
+          ),
+        );
+    }
+  }
+
+  void _toast(Result<Object?, Failure> result, String text, PdgToastTone tone) {
+    final l10n = AppLocalizations.of(context);
+    switch (result) {
+      case Ok():
+        PdgToast.show(context, text, tone: tone);
+      case Err():
+        PdgToast.show(context, l10n.toastActionFailed, tone: PdgToastTone.over);
+    }
   }
 
   @override
@@ -97,12 +170,41 @@ class _BudgetsPageState extends ConsumerState<BudgetsPage> {
       return PdgScaffold(withTabBar: true, children: header);
     }
 
-    // Un budget suspendu ne compte pas (§7.8, règle 9) ; aucun écran ne
-    // permet encore d'en suspendre un.
+    // Un budget suspendu ne compte pas (§7.8, règle 9) : listé à part.
     final running = sortByConsumption([
       for (final u in usages)
         if (!u.budget.isSuspended) u,
     ]);
+    final suspended = [
+      for (final u in usages)
+        if (u.budget.isSuspended) u.budget,
+    ];
+    final suspendedSection = suspended.isEmpty
+        ? const <Widget>[]
+        : [
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                l10n.budgetsSuspendedSection.toUpperCase(),
+                style: context.pdgText.overline,
+              ),
+            ),
+            PdgCard(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Column(
+                children: [
+                  for (final (i, budget) in suspended.indexed)
+                    _SuspendedRow(
+                      budget: budget,
+                      category: categories[budget.categoryId],
+                      divider: i > 0,
+                      onPressed: () =>
+                          _manage(budget, categories[budget.categoryId]),
+                    ),
+                ],
+              ),
+            ),
+          ];
     if (running.isEmpty) {
       return PdgScaffold(
         withTabBar: true,
@@ -118,6 +220,7 @@ class _BudgetsPageState extends ConsumerState<BudgetsPage> {
             actionLabel: l10n.budgetsCreate,
             onAction: _create,
           ),
+          ...suspendedSection,
         ],
       );
     }
@@ -152,6 +255,7 @@ class _BudgetsPageState extends ConsumerState<BudgetsPage> {
             categories[usage.budget.categoryId],
             todayFraction,
           ),
+        ...suspendedSection,
       ],
     );
   }
@@ -185,6 +289,68 @@ class _BudgetsPageState extends ConsumerState<BudgetsPage> {
       ratio: usage.ratio,
       statusLine: line,
       todayFraction: todayFraction,
+      onPressed: () => _manage(usage.budget, category),
+    );
+  }
+}
+
+/// Budget suspendu (D-62) : pastille estompée, nom, « Suspendu · limite X »,
+/// chevron ; le toucher ouvre la feuille d'actions (« Reprendre »).
+class _SuspendedRow extends StatelessWidget {
+  const _SuspendedRow({
+    required this.budget,
+    required this.category,
+    required this.divider,
+    required this.onPressed,
+  });
+
+  final Budget budget;
+  final Category? category;
+  final bool divider;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pdg;
+    final t = context.pdgText;
+    final l10n = AppLocalizations.of(context);
+    final name = category?.label(l10n) ?? '';
+    final line = l10n.budgetSuspendedLine(formatAmount(budget.limit).text);
+    return PdgPressable(
+      onPressed: onPressed,
+      semanticLabel: '${l10n.budgetActionsA11y(name)}, $line',
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 60),
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: divider
+            ? BoxDecoration(
+                border: Border(top: BorderSide(color: c.line)),
+              )
+            : null,
+        child: Row(
+          children: [
+            Opacity(
+              opacity: 0.6,
+              child: PdgCategoryBadge(
+                icon: category?.icon ?? PdgCategoryIcon.other,
+                color: category?.color(c) ?? c.categoryRest,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(name, style: t.body),
+                  const SizedBox(height: 2),
+                  Text(line, style: t.subtle),
+                ],
+              ),
+            ),
+            PdgIcon(PdgUiIcon.chevronRight, size: 16, color: c.text4),
+          ],
+        ),
+      ),
     );
   }
 }

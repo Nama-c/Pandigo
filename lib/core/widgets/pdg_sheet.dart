@@ -11,7 +11,9 @@ Future<T?> showPdgSheet<T>(
   required WidgetBuilder builder,
   bool dismissible = true,
 }) {
-  return Navigator.of(context).push<T>(
+  // Navigateur racine : la feuille et son voile passent au-dessus de la
+  // barre d'onglets, masquée tant que la feuille est ouverte.
+  return Navigator.of(context, rootNavigator: true).push<T>(
     RawDialogRoute<T>(
       barrierDismissible: dismissible,
       barrierLabel: AppLocalizations.of(context).sheetClose,

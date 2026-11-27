@@ -38,9 +38,15 @@ final class NewBudgetState {
     this.spentByCategory = const {},
     this.error,
     this.saving = false,
+    this.editingId,
   });
 
   final PeriodKind period;
+
+  /// Budget modifié (D-62) : seule la limite change ; `null` en création.
+  final String? editingId;
+
+  bool get isEditing => editingId != null;
 
   /// Devise principale : celle du budget (ADR-0007).
   final Currency currency;
@@ -77,6 +83,7 @@ final class NewBudgetState {
     spentByCategory: spentByCategory ?? this.spentByCategory,
     error: error == null ? this.error : error(),
     saving: saving ?? this.saving,
+    editingId: editingId,
   );
 }
 
@@ -94,6 +101,20 @@ class NewBudgetController extends Notifier<NewBudgetState?> {
       period: period,
       currency: currency,
       today: ref.read(clockProvider).today(),
+    );
+    await _loadSpent();
+  }
+
+  /// Ouvre E13 sur [budget] pour en changer la limite (D-62) ; elle
+  /// s'applique tout de suite à la période en cours (D-63).
+  Future<void> startEdit(Budget budget) async {
+    state = NewBudgetState(
+      period: budget.period,
+      currency: budget.limit.currency,
+      today: ref.read(clockProvider).today(),
+      categoryId: budget.categoryId,
+      limitMinor: budget.limit.minor,
+      editingId: budget.id,
     );
     await _loadSpent();
   }
@@ -134,7 +155,8 @@ class NewBudgetController extends Notifier<NewBudgetState?> {
     state = _state.copyWith(spentByCategory: spent);
   }
 
-  /// Crée le budget ; renvoie-le, ou `null` si E13 affiche une erreur.
+  /// Crée le budget, ou change sa limite ; renvoie-le, ou `null` si E13
+  /// affiche une erreur.
   Future<Budget?> save() async {
     final form = _state;
     if (form.saving) return null;
@@ -149,9 +171,15 @@ class NewBudgetController extends Notifier<NewBudgetState?> {
       return null;
     }
     state = form.copyWith(saving: true, error: () => null);
-    final result = await ref
-        .read(budgetRepositoryProvider)
-        .create(categoryId: categoryId, period: form.period, limit: limit);
+    final repository = ref.read(budgetRepositoryProvider);
+    final editingId = form.editingId;
+    final result = editingId == null
+        ? await repository.create(
+            categoryId: categoryId,
+            period: form.period,
+            limit: limit,
+          )
+        : await repository.changeLimit(editingId, limit);
     if (!ref.mounted) return null;
     switch (result) {
       case Ok(:final value):

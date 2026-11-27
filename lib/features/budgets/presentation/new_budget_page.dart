@@ -19,15 +19,33 @@ import 'new_budget_controller.dart';
 /// Fin de E13 : la période du budget créé (E12 s'y place) et le toast.
 typedef NewBudgetOutcome = ({PeriodKind period, String message});
 
+/// Catégories de dépense, archivées comprises (un budget garde sa catégorie
+/// archivée, §5).
+final _allExpenseCategoriesProvider =
+    StreamProvider.autoDispose<List<Category>>(
+      (ref) => ref
+          .watch(categoryRepositoryProvider)
+          .watchAll()
+          .map(
+            (all) => [
+              for (final c in all)
+                if (c.type == FlowType.expense) c,
+            ],
+          ),
+    );
+
 /// Raccourcis de limite du prototype, en unités principales (XOF, XAF).
 const _quickLimits = [10000, 25000, 50000, 75000];
 
 /// Nouveau budget (E13), feuille plein écran ouverte sur la période de E12.
-/// Se ferme avec un [NewBudgetOutcome], ou `null` (X, retour).
+/// Avec [editing], modification de la limite d'un budget (D-62) : la
+/// catégorie et la période sont rappelées, pas modifiables. Se ferme avec un
+/// [NewBudgetOutcome], ou `null` (X, retour).
 class NewBudgetPage extends ConsumerStatefulWidget {
-  const NewBudgetPage({required this.period, super.key});
+  const NewBudgetPage({required this.period, this.editing, super.key});
 
   final PeriodKind period;
+  final Budget? editing;
 
   @override
   ConsumerState<NewBudgetPage> createState() => _NewBudgetPageState();
@@ -51,6 +69,17 @@ class _NewBudgetPageState extends ConsumerState<NewBudgetPage> {
         .watchMainCurrency()
         .first;
     if (!mounted) return;
+    final editing = widget.editing;
+    if (editing != null) {
+      final limit = editing.limit;
+      final per = limit.currency.minorPerMajor;
+      _limit.text = limit.currency.minorDigits == 0
+          ? PdgDigitsFormatter.format(limit.minor)
+          : '${PdgDigitsFormatter.format(limit.minor ~/ per)},'
+                '${(limit.minor % per).toString().padLeft(limit.currency.minorDigits, '0')}';
+      await _controller.startEdit(editing);
+      return;
+    }
     await _controller.start(widget.period, currency);
   }
 
@@ -63,15 +92,19 @@ class _NewBudgetPageState extends ConsumerState<NewBudgetPage> {
   Future<void> _save(String categoryName) async {
     FocusManager.instance.primaryFocus?.unfocus();
     final l10n = AppLocalizations.of(context);
+    final editing = ref.read(newBudgetControllerProvider)!.isEditing;
     final budget = await _controller.save();
     if (budget == null || !mounted) return;
+    final limit = formatAmount(budget.limit).text;
     Navigator.of(context).pop<NewBudgetOutcome>((
       period: budget.period,
-      message: l10n.toastBudgetCreated(
-        categoryName,
-        formatAmount(budget.limit).text,
-        budget.period.name,
-      ),
+      message: editing
+          ? l10n.toastBudgetLimitChanged(
+              categoryName,
+              limit,
+              budget.period.name,
+            )
+          : l10n.toastBudgetCreated(categoryName, limit, budget.period.name),
     ));
   }
 
@@ -94,9 +127,12 @@ class _NewBudgetPageState extends ConsumerState<NewBudgetPage> {
               const <BudgetUsage>[])
         u.budget.categoryId,
     };
-    final selected = categories
-        .where((cat) => cat.id == form.categoryId)
-        .firstOrNull;
+    // En modification, la catégorie peut être archivée : on la cherche
+    // parmi toutes.
+    final all = ref.watch(_allExpenseCategoriesProvider).value ?? const [];
+    final selected =
+        categories.where((cat) => cat.id == form.categoryId).firstOrNull ??
+        all.where((cat) => cat.id == form.categoryId).firstOrNull;
     final decimals = form.currency.minorDigits;
 
     Widget overline(String text) => Text(text.toUpperCase(), style: t.overline);
@@ -116,7 +152,7 @@ class _NewBudgetPageState extends ConsumerState<NewBudgetPage> {
             child: Semantics(
               header: true,
               child: Text(
-                l10n.budgetsNew,
+                form.isEditing ? l10n.editBudgetTitle : l10n.budgetsNew,
                 textAlign: TextAlign.center,
                 style: t.text(PdgTextSize.s15, weight: 600),
               ),
@@ -237,10 +273,31 @@ class _NewBudgetPageState extends ConsumerState<NewBudgetPage> {
       null => null,
     };
 
+    // Modification : rappel de la catégorie et de la période (D-62).
+    final fixed = selected == null
+        ? null
+        : Row(
+            children: [
+              PdgCategoryBadge(icon: selected.icon, color: selected.color(c)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  selected.label(l10n),
+                  style: t.text(PdgTextSize.s15, weight: 600),
+                ),
+              ),
+              Text(
+                form.period == PeriodKind.weekly
+                    ? l10n.periodWeekly
+                    : l10n.periodMonthly,
+                style: t.subtle,
+              ),
+            ],
+          );
+
     final content = <Widget>[
       header,
-      period,
-      grid,
+      if (form.isEditing) ?fixed else ...[period, grid],
       limitField,
       ?preview,
       if (error != null)
@@ -290,7 +347,9 @@ class _NewBudgetPageState extends ConsumerState<NewBudgetPage> {
                   Padding(
                     padding: const EdgeInsets.only(top: 18),
                     child: PdgButton(
-                      label: l10n.newBudgetSave,
+                      label: form.isEditing
+                          ? l10n.editBudgetSave
+                          : l10n.newBudgetSave,
                       loading: form.saving,
                       onPressed: () => _save(selected?.label(l10n) ?? ''),
                     ),

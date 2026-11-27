@@ -66,19 +66,25 @@ Future<bool?> showDeleteTransactionSheet(
 
 /// Confirmation « Vider la corbeille » (D-27) : pastille d'alerte corail,
 /// texte selon le nombre, « Supprimer définitivement » et « Annuler ».
-Future<bool?> showEmptyTrashSheet(BuildContext context, {required int count}) =>
-    showPdgSheet<bool>(
-      context,
-      builder: (context) {
-        final l10n = AppLocalizations.of(context);
-        return _ConfirmSheet(
-          icon: PdgUiIcon.alertTriangle,
-          title: l10n.emptyTrashTitle,
-          body: l10n.emptyTrashBody(count),
-          confirm: l10n.emptyTrashConfirm,
-        );
-      },
+/// [mixed] : la corbeille contient aussi des budgets (D-64).
+Future<bool?> showEmptyTrashSheet(
+  BuildContext context, {
+  required int count,
+  bool mixed = false,
+}) => showPdgSheet<bool>(
+  context,
+  builder: (context) {
+    final l10n = AppLocalizations.of(context);
+    return _ConfirmSheet(
+      icon: PdgUiIcon.alertTriangle,
+      title: l10n.emptyTrashTitle,
+      body: mixed
+          ? l10n.emptyTrashBodyMixed(count)
+          : l10n.emptyTrashBody(count),
+      confirm: l10n.emptyTrashConfirm,
     );
+  },
+);
 
 /// Feuille d'alerte du prototype (`role="alertdialog"`) : marges 10 / 20 /
 /// 30, écart de 14, pastille de 48 (rayon 16) `statusOverBg` / `statusOver`,

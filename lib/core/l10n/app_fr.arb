@@ -3914,5 +3914,206 @@
   "settingsDetectionOff": "Désactivée",
   "@settingsDetectionOff": {
     "description": "E15 : valeur de la ligne Détection des paiements."
+  },
+  "editBudgetTitle": "Modifier le budget",
+  "@editBudgetTitle": {
+    "description": "E13 en modification (D-62) : titre."
+  },
+  "editBudgetSave": "Enregistrer la limite",
+  "@editBudgetSave": {
+    "description": "E13 en modification : bouton."
+  },
+  "toastBudgetLimitChanged": "Budget {category} · nouvelle limite {limit} / {period, select, weekly{semaine} other{mois}}",
+  "@toastBudgetLimitChanged": {
+    "description": "Toast après une modification de limite (D-62, D-63).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetActionsA11y": "Gérer le budget {category}",
+  "@budgetActionsA11y": {
+    "description": "E12 : lecteur d’écran, carte de budget touchable (D-62).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetActionEdit": "Modifier la limite",
+  "@budgetActionEdit": {
+    "description": "Feuille d’actions d’un budget (D-62)."
+  },
+  "budgetActionSuspend": "Suspendre",
+  "@budgetActionSuspend": {
+    "description": "Feuille d’actions d’un budget : suspend le suivi (D-62)."
+  },
+  "budgetActionResume": "Reprendre",
+  "@budgetActionResume": {
+    "description": "Feuille d’actions d’un budget suspendu (D-62)."
+  },
+  "budgetActionDelete": "Supprimer",
+  "@budgetActionDelete": {
+    "description": "Feuille d’actions d’un budget : met à la corbeille (D-62)."
+  },
+  "budgetActionSuspendHint": "Le budget ne compte plus jusqu’à sa reprise ; vos dépenses restent enregistrées.",
+  "@budgetActionSuspendHint": {
+    "description": "Feuille d’actions : explication de la suspension."
+  },
+  "budgetActionResumeHint": "Il compte de nouveau toutes les dépenses de la période en cours.",
+  "@budgetActionResumeHint": {
+    "description": "Feuille d’actions : explication de la reprise (D-63)."
+  },
+  "toastBudgetSuspended": "Budget {category} suspendu",
+  "@toastBudgetSuspended": {
+    "description": "Toast après une suspension.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBudgetResumed": "Budget {category} repris",
+  "@toastBudgetResumed": {
+    "description": "Toast après une reprise.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBudgetDeleted": "Budget {category} mis à la corbeille",
+  "@toastBudgetDeleted": {
+    "description": "Toast après une suppression, avec « Annuler » (D-16).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDeleteTitle": "Supprimer le budget {category} ?",
+  "@budgetDeleteTitle": {
+    "description": "Confirmation de suppression d’un budget (D-62).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDeleteBody": "Il reste 30 jours dans la corbeille, où vous pouvez le restaurer. Vos dépenses ne sont pas touchées.",
+  "@budgetDeleteBody": {
+    "description": "Confirmation de suppression d’un budget : texte (D-16)."
+  },
+  "budgetsSuspendedSection": "Suspendus",
+  "@budgetsSuspendedSection": {
+    "description": "E12 : surtitre de la liste des budgets suspendus."
+  },
+  "budgetSuspendedLine": "Suspendu · limite {limit}",
+  "@budgetSuspendedLine": {
+    "description": "E12 : ligne d’un budget suspendu.",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetRestoreTaken": "Un autre budget suit déjà cette catégorie sur cette période : supprimez-le d’abord.",
+  "@budgetRestoreTaken": {
+    "description": "Corbeille : restauration impossible, la place est prise (proposition)."
+  },
+  "trashBudgetsSection": "Budgets",
+  "@trashBudgetsSection": {
+    "description": "Corbeille : surtitre de la section des budgets supprimés (D-64)."
+  },
+  "trashBudgetLine": "{period, select, weekly{Hebdomadaire} other{Mensuel}} · {limit}",
+  "@trashBudgetLine": {
+    "description": "Corbeille : sous-titre d’un budget supprimé.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBudgetRestored": "Budget {category} restauré",
+  "@toastBudgetRestored": {
+    "description": "Toast après la restauration d’un budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyTrashBodyMixed": "{count, plural, =1{L’élément de la corbeille sera supprimé.} other{Les {count} éléments de la corbeille, transactions et budgets, seront supprimés.}} Cette action est définitive : rien ne pourra plus être restauré.",
+  "@emptyTrashBodyMixed": {
+    "description": "Vider la corbeille quand elle contient aussi des budgets (D-64).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toastTrashEmptiedMixed": "{count, plural, =1{Corbeille vidée · 1 élément supprimé définitivement} other{Corbeille vidée · {count} éléments supprimés définitivement}}",
+  "@toastTrashEmptiedMixed": {
+    "description": "Toast après avoir vidé une corbeille qui contenait des budgets (D-64).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashRestoreBudget": "Restaurer le budget {category}",
+  "@trashRestoreBudget": {
+    "description": "Corbeille : lecteur d’écran, bouton Restaurer d’un budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBudgetDeletedToday": "Supprimé aujourd’hui à {time}",
+  "@trashBudgetDeletedToday": {
+    "description": "Corbeille, budget (masculin).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBudgetDeletedYesterday": "Supprimé hier à {time}",
+  "@trashBudgetDeletedYesterday": {
+    "description": "Corbeille, budget (masculin).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBudgetDeletedOn": "Supprimé {date}",
+  "@trashBudgetDeletedOn": {
+    "description": "Corbeille, budget (masculin).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBudgetDaysLeft": "{days, plural, =0{effacé aujourd’hui} =1{effacé demain} other{effacé dans {days} jours}}",
+  "@trashBudgetDaysLeft": {
+    "description": "Corbeille, budget (masculin) : délai avant l’effacement (D-28).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -87,4 +87,8 @@ abstract interface class BudgetRepository {
 
   /// Budgets supprimés depuis moins de 30 jours.
   Stream<List<Budget>> watchTrash({required DateTime now});
+
+  /// « Vider la corbeille » (D-64) : efface définitivement les budgets de la
+  /// corbeille et leur journal ; renvoie leur nombre.
+  Future<int> emptyTrash();
 }

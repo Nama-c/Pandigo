@@ -200,6 +200,13 @@ final class DriftBudgetRepository implements BudgetRepository {
           .watch()
           .map((rows) => rows.map(_toDomain).toList(growable: false));
 
+  @override
+  Future<int> emptyTrash() {
+    final now = nowMillis(_clock);
+    // Le journal suit par ON DELETE CASCADE (D-16).
+    return (_db.delete(_b)..where((b) => b.isInTrash(now))).go();
+  }
+
   Future<bool> _slotTaken(String categoryId, PeriodKind period) async =>
       await (_db.select(_b)..where(
             (b) =>
