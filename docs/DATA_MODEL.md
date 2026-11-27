@@ -2,9 +2,9 @@
 
 | Élément | Valeur |
 |---|---|
-| Version | 1.0 (proposition soumise à approbation) |
+| Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Proposé** |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) : ce document détaille les ADR 0001 à 0018 acceptés ; les points marqués **[O]** restent ouverts |
 | Portée | Schéma SQLite version 1, règles de calcul, contenu de la sauvegarde |
 
 Étiquettes : **[V]** décision produit validée · **[R]** recommandation technique · **[T]** détail technique à déterminer · **[O]** décision produit ouverte (voir `OPEN_PRODUCT_DECISIONS.md`).
@@ -59,13 +59,25 @@ Le choix de SQLite est validé **[V]**. La forme des tables ci-dessous est une r
 | `description` | TEXT | Nullable | Vide : l'affichage prend le nom de la catégorie **[V]** |
 | `occurred_on` | TEXT | Non nul | Jour civil, passé ou futur **[V]** |
 | `occurred_time` | TEXT | Non nul | Heure de création ; modifiable ou non **[O]** (Q-06) |
-| `source` | TEXT | `manual`, `voice`, `notification` | **[R]** |
+| `source` | TEXT | `manual`, `voice`, `notification`, `import` (version 2) | **[R]** |
 | `created_at`, `updated_at` | INTEGER | Non nuls | |
 | `deleted_at` | INTEGER | Nullable | Suppression logique **[V]** |
+| `import_batch_id` | TEXT | Clé étrangère vers `import_batches`, nullable (version 2) | Lot d'import d'origine (ADR-0020) |
 
 - **Cohérence de type** : un déclencheur SQL refuse une transaction dont le type diffère de celui de sa catégorie **[R]** ; le repository le vérifie aussi.
 - **Limite de 9 chiffres** : règle de saisie **[V]**, vérifiée dans le domaine et non en base, car sa traduction en unités mineures dépend de N-02 **[O]**.
-- Index : (`occurred_on`, `occurred_time`) sur les lignes actives ; (`category_id`, `occurred_on`) ; `deleted_at` sur les lignes supprimées.
+- Index : (`occurred_on`, `occurred_time`) sur les lignes actives ; (`category_id`, `occurred_on`) ; `deleted_at` sur les lignes supprimées ; `import_batch_id` sur les lignes importées (version 2).
+
+### 2.2 bis `import_batches` (version 2, ADR-0020)
+
+| Colonne | Type | Contrainte | Description |
+|---|---|---|---|
+| `id` | TEXT | Clé primaire | UUID |
+| `file_name` | TEXT | Non vide | Nom du fichier importé, affiché dans la « Source » du détail |
+| `format` | TEXT | `csv`, `xlsx`, `pdf` | |
+| `created_at` | INTEGER | Non nul | Date de l'import |
+
+Un lot n'est jamais supprimé : « Annuler cet import » met ses transactions à la corbeille (D-33).
 
 ### 2.3 `opening_balance_revisions`
 
@@ -93,7 +105,7 @@ Le choix de SQLite est validé **[V]**. La forme des tables ci-dessous est une r
 | `currency_code` | TEXT | Non nul | Devise du budget |
 | `suspended_at` | INTEGER | Nullable | Suspension **[V]** |
 | `created_at`, `updated_at` | INTEGER | Non nuls | |
-| `deleted_at` | INTEGER | Nullable | Suppression **[V]** ; conservation **[O]** (N-07) |
+| `deleted_at` | INTEGER | Nullable | Suppression **[V]** ; corbeille de 30 jours puis purge **[V]** (D-16) |
 
 - Unicité **(category_id, period)** parmi les budgets non supprimés **[V]**.
 - Un déclencheur refuse un budget sur une catégorie de revenu **[R]**.
@@ -104,11 +116,11 @@ Le choix de SQLite est validé **[V]**. La forme des tables ci-dessous est une r
 |---|---|---|
 | `id` | TEXT | UUID |
 | `budget_id` | TEXT | Clé étrangère |
-| `event` | TEXT | `created`, `limit_changed`, `suspended`, `resumed`, `deleted` |
+| `event` | TEXT | `created`, `limit_changed`, `suspended`, `resumed`, `deleted`, `restored` (sortie de corbeille, D-16) |
 | `limit_minor` | INTEGER | Limite en vigueur après l'événement |
 | `occurred_at` | INTEGER | Date de l'événement |
 
-Journal en ajout seul, écrit par le repository, **lu par aucun écran en V1** **[R]**. Il conserve ce qu'aucune migration ne pourrait reconstituer si l'historique des périodes devient une exigence **[O]** (N-06). Cette table peut être retirée de la V1 sans autre conséquence si le Product Owner la juge superflue.
+Journal en ajout seul, écrit par le repository, **lu par aucun écran en V1** **[R]**. Il conserve ce qu'aucune migration ne pourrait reconstituer si l'historique des périodes devient une exigence **[O]** (N-06). Elle est conservée dans le schéma version 1 (D-17).
 
 ### 2.6 `settings`
 
@@ -118,7 +130,7 @@ Table clé / valeur (`key`, `value`, `updated_at`).
 |---|---|---|
 | `onboarding_completed` | oui / non | Oui |
 | `main_currency` | Code ISO ; XOF par défaut **[V]** | Oui |
-| `theme_mode` | sombre / clair / système ; défaut **[O]** (Q-17) | Oui |
+| `theme_mode` | sombre / clair / système ; sombre par défaut **[V]** (D-19) | Oui |
 | `budget_alerts_enabled` | oui par défaut **[V]** | Oui |
 | `auto_lock_delay` | immédiat, 1, 5, 15 min, jamais ; défaut **[O]** (Q-18) | Non (lié à l'appareil) |
 | `biometric_enabled` | oui / non | Non |
@@ -140,10 +152,22 @@ Le hash du PIN, sa longueur, le compteur d'essais et la fin de blocage ne sont *
 
 Le texte brut de la notification n'est pas conservé **[R]**. Le périmètre exact dépend de Q-24 **[O]**.
 
+### 2.8 Mise en œuvre (schéma version 2)
+
+Le schéma est écrit en SQL dans `lib/core/database/schema.drift` ; ses instantanés sont `drift_schemas/pandigo/drift_schema_v1.json` et `drift_schema_v2.json`. La migration 1 → 2 (`pandigo_database.dart`, étapes générées dans `pandigo_database.steps.dart`) crée `import_batches` et reconstruit `transactions` ; elle est testée avec données dans `test/core/database/migrations/`. Le fichier est copié avant toute migration et rétabli en cas d'échec (`migration_guard.dart`, ADR-0014). Compléments **[R]** à ce qui précède :
+
+- tables `STRICT` : SQLite refuse une valeur du mauvais type (un montant en texte, par exemple) ;
+- déclencheur refusant le changement de type d'une catégorie (type immuable **[V]**) ;
+- `budget_revisions.budget_id` en `ON DELETE CASCADE` : le journal d'un budget disparaît avec lui à la purge de la corbeille (D-16) ;
+- `payment_suggestions.transaction_id` en `ON DELETE SET NULL` : la purge d'une transaction détache sa suggestion ;
+- les catégories prédéfinies ont pour identifiant l'UUID v5 de `https://pandigo.app/category/<clé>` (`lib/core/database/preset_categories.dart`) ;
+- les déclencheurs lèvent des codes techniques (`transaction_category_type_mismatch`…), jamais affichés : les repositories vérifient les mêmes règles avant d'écrire.
+
 ## 3. Relations
 
 ```
 categories 1 ──── n transactions
+import_batches 1 ──── n transactions      (version 2, lignes importées)
 categories 1 ──── n budgets 1 ──── n budget_revisions
 transactions 0..1 ──── 0..1 payment_suggestions
 opening_balance_revisions     (indépendante, une révision courante par devise)
@@ -191,7 +215,7 @@ En code, pas en base **[R]** : code, nombre de décimales, libellé.
 | EUR | 2 | Euro |
 | USD | 2 | Dollar américain |
 
-La liste définitive est ouverte **[O]** (N-03). Ajouter une devise n'exige aucune migration.
+Liste de la V1 : XOF, XAF, EUR, USD **[V]** (D-15). Ajouter une devise n'exige aucune migration.
 
 ## 6. Données de référence
 
@@ -235,6 +259,7 @@ Purge : exécutée après les migrations, au plus une fois par jour, dans une tr
 |---|---|---|
 | `categories` | Oui, en totalité | Archivées et favorites comprises |
 | `transactions` | Oui, en totalité | Corbeille comprise, avec `deleted_at` |
+| `import_batches` | Oui | Version 2 ; source des transactions importées |
 | `opening_balance_revisions` | Oui | Historique complet |
 | `budgets`, `budget_revisions` | Oui | |
 | `settings` | Partiellement | Voir la colonne « Sauvegardée » du §2.6 |
@@ -255,8 +280,8 @@ Absent en V1, volontairement : identifiant d'appareil, numéro de version par li
 |---|---|---|
 | Décimales à la saisie (EUR, USD) | N-02 | Aucun : le stockage en unités mineures les accepte déjà |
 | Budgets après changement de devise | N-03 | Aucun ou une règle de requête |
-| Historique des périodes de budget | N-06 | Aucun si `budget_revisions` est conservée ; sinon une migration |
-| Corbeille des budgets | N-07 | Aucun : `deleted_at` existe |
+| Historique des périodes de budget | N-06 | Aucun : `budget_revisions` est conservée (D-17) |
+| Corbeille des budgets | N-07 | Tranchée (D-16) : `deleted_at` existe, purge à 30 jours |
 | Date d'effet du solde initial | N-08 | Une colonne à ajouter si une date d'effet est retenue |
 | Heure modifiable | Q-06 | Aucun |
 | Détection des doublons | Q-07 | Éventuellement un index ou une empreinte |

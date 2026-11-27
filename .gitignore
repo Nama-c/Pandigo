@@ -1,0 +1,79 @@
+# macOS
+.DS_Store
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.flutter-plugins
+
+# Android
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+**/xcuserdata/
+
+# Secrets et données locales : clés de signature, fichiers de configuration
+# de services, variables d'environnement, sauvegardes et bases de Pandigo.
+.env
+.env.*
+!.env.example
+*.pandigo
+*.sqlite
+*.sqlite-*
+*.db
+*.pem
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.provisionprofile
+*.cer
+google-services.json
+GoogleService-Info.plist
+ios/Flutter/*.xcconfig.local
+ios/fastlane/report.xml
+android/fastlane/report.xml
+**/fastlane/.env*
+secrets/
+
+# Réglages locaux de Claude Code (permissions propres au poste)
+.claude/settings.local.json
+
+# Retours d'essai sur appareil (captures personnelles), jamais publiés
+design/retour ex/
+
+# Site web (Vercel), s'il vit un jour dans ce dépôt
+node_modules/
+.vercel/
+.next/
+.turbo/
+dist/
+out/
+*.log
+
+# Exports du canevas Design, régénérables, conservés hors dépôt
+design/Pandigo.html
+design/Pandigo.pdf
+
+# Localisation générée par flutter gen-l10n (pubspec : generate: true)
+lib/core/l10n/generated/
+
+# Export autonome d'une planche du canevas (vendor/, support.js) : seules les sources .dc.html sont suivies.
+design/canvas/*-html/

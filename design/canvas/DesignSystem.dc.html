@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pandigo — Design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#9C96FF}a:hover{color:#C9C6FF}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1180px; box-sizing: border-box; background: #0A0A0F; color: #F3F3F7; font-family: Inter, system-ui, sans-serif; padding: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+
+  <!-- COULEURS -->
+  <section style="background: #15151C; border: 1px solid #23232E; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600">Couleurs</h2>
+    <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9AAD">Surfaces (sombre — direction principale)</div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #0A0A0F; border: 1px solid #2A2A36"></div><span style="font-size: 12px; font-weight: 600">bg</span><span style="font-size: 12px; color: #9A9AAD">#0A0A0F</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #15151C; border: 1px solid #2A2A36"></div><span style="font-size: 12px; font-weight: 600">surface</span><span style="font-size: 12px; color: #9A9AAD">#15151C</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #1E1E27"></div><span style="font-size: 12px; font-weight: 600">surface-2</span><span style="font-size: 12px; color: #9A9AAD">#1E1E27</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #2A2A36"></div><span style="font-size: 12px; font-weight: 600">line</span><span style="font-size: 12px; color: #9A9AAD">#2A2A36</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #F3F3F7"></div><span style="font-size: 12px; font-weight: 600">text / 2 / 3</span><span style="font-size: 12px; color: #9A9AAD">#F3F3F7 · #A3A3B3 · #868696</span></div>
+    </div>
+    <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9AAD">Marque &amp; sémantique</div>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #5E55F2"></div><span style="font-size: 12px; font-weight: 600">primary</span><span style="font-size: 12px; color: #9A9AAD">#5E55F2</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #9C96FF"></div><span style="font-size: 12px; font-weight: 600">primary-soft</span><span style="font-size: 12px; color: #9A9AAD">#9C96FF</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #D4F25C"></div><span style="font-size: 12px; font-weight: 600">spark</span><span style="font-size: 12px; color: #9A9AAD">#D4F25C</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #57D9A3"></div><span style="font-size: 12px; font-weight: 600">income</span><span style="font-size: 12px; color: #9A9AAD">#57D9A3</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #F5B13D"></div><span style="font-size: 12px; font-weight: 600">warning</span><span style="font-size: 12px; color: #9A9AAD">#F5B13D</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #FF6B5B"></div><span style="font-size: 12px; font-weight: 600">over</span><span style="font-size: 12px; color: #9A9AAD">#FF6B5B</span></div>
+    </div>
+    <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9AAD">Catégories (icône sur pastille teintée à 16 %)</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px; background: #1E1E27; border-radius: 10px; padding: 8px 12px"><div style="width: 12px; height: 12px; border-radius: 4px; background: #F59E5B"></div><span style="font-size: 13px">Alimentation</span></div>
+      <div style="display: flex; align-items: center; gap: 8px; background: #1E1E27; border-radius: 10px; padding: 8px 12px"><div style="width: 12px; height: 12px; border-radius: 4px; background: #4FA3F7"></div><span style="font-size: 13px">Transport</span></div>
+      <div style="display: flex; align-items: center; gap: 8px; background: #1E1E27; border-radius: 10px; padding: 8px 12px"><div style="width: 12px; height: 12px; border-radius: 4px; background: #E66BA8"></div><span style="font-size: 13px">Loisirs</span></div>
+      <div style="display: flex; align-items: center; gap: 8px; background: #1E1E27; border-radius: 10px; padding: 8px 12px"><div style="width: 12px; height: 12px; border-radius: 4px; background: #3CC6B0"></div><span style="font-size: 13px">Factures</span></div>
+      <div style="display: flex; align-items: center; gap: 8px; background: #1E1E27; border-radius: 10px; padding: 8px 12px"><div style="width: 12px; height: 12px; border-radius: 4px; background: #A78BFA"></div><span style="font-size: 13px">Shopping</span></div>
+      <div style="display: flex; align-items: center; gap: 8px; background: #1E1E27; border-radius: 10px; padding: 8px 12px"><div style="width: 12px; height: 12px; border-radius: 4px; background: #F4D35E"></div><span style="font-size: 13px">Santé</span></div>
+      <div style="display: flex; align-items: center; gap: 8px; background: #1E1E27; border-radius: 10px; padding: 8px 12px"><div style="width: 12px; height: 12px; border-radius: 4px; background: #8A93A6"></div><span style="font-size: 13px">Communication</span></div>
+    </div>
+    <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9AAD">Mode clair (dérivé)</div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+      <div style="height: 40px; border-radius: 10px; background: #F5F5F8; color: #0E0E14; font-size: 11px; display: flex; align-items: center; justify-content: center">#F5F5F8</div>
+      <div style="height: 40px; border-radius: 10px; background: #FFFFFF; color: #0E0E14; font-size: 11px; display: flex; align-items: center; justify-content: center">#FFFFFF</div>
+      <div style="height: 40px; border-radius: 10px; background: #E6E6EE; color: #0E0E14; font-size: 11px; display: flex; align-items: center; justify-content: center">#E6E6EE</div>
+      <div style="height: 40px; border-radius: 10px; background: #0E0E14; color: #F3F3F7; font-size: 11px; display: flex; align-items: center; justify-content: center">#0E0E14</div>
+      <div style="height: 40px; border-radius: 10px; background: #4B42DE; color: #FFFFFF; font-size: 11px; display: flex; align-items: center; justify-content: center">#4B42DE</div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHIE -->
+  <section style="background: #15151C; border: 1px solid #23232E; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600">Typographie</h2>
+    <div style="font-size: 13px; color: #A3A3B3">Space Grotesk pour titres et montants (chiffres tabulaires) · Inter pour le texte. Échelle fixe, identique iOS / Android.</div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; gap: 16px; border-bottom: 1px solid #23232E; padding-bottom: 14px"><span style="font-size: 12px; color: #9A9AAD">amount.xl · 40/44 · 600</span><span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">74 500 <span style="font-size: 20px; color: #A3A3B3">FCFA</span></span></div>
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; gap: 16px; border-bottom: 1px solid #23232E; padding-bottom: 14px"><span style="font-size: 12px; color: #9A9AAD">title.lg · 32/38 · 700</span><span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Tableau de bord</span></div>
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; gap: 16px; border-bottom: 1px solid #23232E; padding-bottom: 14px"><span style="font-size: 12px; color: #9A9AAD">title.md · 20/26 · 600</span><span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 20px; font-weight: 600">Répartition des dépenses</span></div>
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; gap: 16px; border-bottom: 1px solid #23232E; padding-bottom: 14px"><span style="font-size: 12px; color: #9A9AAD">amount.md · 17/22 · 600</span><span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">−3 500 FCFA</span></div>
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; gap: 16px; border-bottom: 1px solid #23232E; padding-bottom: 14px"><span style="font-size: 12px; color: #9A9AAD">body · 15/22 · 500</span><span style="font-size: 15px; font-weight: 500">Déjeuner — thiéboudienne</span></div>
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; gap: 16px; border-bottom: 1px solid #23232E; padding-bottom: 14px"><span style="font-size: 12px; color: #9A9AAD">subtle · 13/18 · 400</span><span style="font-size: 13px; color: #A3A3B3">Alimentation · 12:40</span></div>
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; gap: 16px"><span style="font-size: 12px; color: #9A9AAD">overline · 11/14 · 600</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A3B3">Reste à dépenser</span></div>
+    </div>
+    <div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+      <div style="background: #1E1E27; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A3B3">Espacements</span>
+        <div style="display: flex; align-items: flex-end; gap: 10px">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 4px; height: 4px; background: #9C96FF"></div><span style="font-size: 11px; color: #A3A3B3">4</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 8px; height: 8px; background: #9C96FF"></div><span style="font-size: 11px; color: #A3A3B3">8</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 12px; height: 12px; background: #9C96FF"></div><span style="font-size: 11px; color: #A3A3B3">12</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 16px; height: 16px; background: #9C96FF"></div><span style="font-size: 11px; color: #A3A3B3">16</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 20px; height: 20px; background: #9C96FF"></div><span style="font-size: 11px; color: #A3A3B3">20</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 24px; height: 24px; background: #9C96FF"></div><span style="font-size: 11px; color: #A3A3B3">24</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 32px; height: 32px; background: #9C96FF"></div><span style="font-size: 11px; color: #A3A3B3">32</span></div>
+        </div>
+        <span style="font-size: 12px; color: #A3A3B3">Marge écran 20 · padding carte 16</span>
+      </div>
+      <div style="background: #1E1E27; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A3B3">Rayons</span>
+        <div style="display: flex; align-items: flex-end; gap: 12px">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 34px; height: 34px; border: 2px solid #9C96FF; border-radius: 6px"></div><span style="font-size: 11px; color: #A3A3B3">6</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 34px; height: 34px; border: 2px solid #9C96FF; border-radius: 10px"></div><span style="font-size: 11px; color: #A3A3B3">10</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 34px; height: 34px; border: 2px solid #9C96FF; border-radius: 14px"></div><span style="font-size: 11px; color: #A3A3B3">14</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 34px; height: 34px; border: 2px solid #9C96FF; border-radius: 20px"></div><span style="font-size: 11px; color: #A3A3B3">20</span></div>
+        </div>
+        <span style="font-size: 12px; color: #A3A3B3">Chip · champ/bouton · carte · feuille. Ombres : aucune sur sombre, élévation par surface.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPOSANTS -->
+  <section style="grid-column: 1 / -1; background: #15151C; border: 1px solid #23232E; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600">Composants</h2>
+      <button type="button" style="height: 52px; border: none; border-radius: 14px; background: #5E55F2; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600">Enregistrer</button>
+      <button type="button" style="height: 52px; border: 1px solid #2A2A36; border-radius: 14px; background: #1E1E27; color: #F3F3F7; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600">Exporter en CSV</button>
+      <div style="display: flex; background: #1E1E27; border-radius: 12px; padding: 4px; gap: 4px">
+        <button type="button" style="flex: 1; height: 36px; border: none; border-radius: 9px; background: #F3F3F7; color: #0A0A0F; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Semaine</button>
+        <button type="button" style="flex: 1; height: 36px; border: none; border-radius: 9px; background: transparent; color: #A3A3B3; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500">Mois</button>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #A3A3B3">Description
+        <input type="text" value="Taxi — Plateau" style="height: 48px; box-sizing: border-box; border: 1px solid #2A2A36; border-radius: 14px; background: #1E1E27; color: #F3F3F7; padding: 0 14px; font-family: Inter, sans-serif; font-size: 15px">
+      </label>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <span style="height: 32px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #2B2766; color: #C9C6FF; font-size: 13px; font-weight: 600">Tout</span>
+        <span style="height: 32px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #1E1E27; color: #C4C4D2; font-size: 13px; font-weight: 500">Dépenses</span>
+        <span style="height: 32px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #1E1E27; color: #C4C4D2; font-size: 13px; font-weight: 500">Revenus</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9AAD; margin-top: 8px">Budget — 3 états (limite souple)</div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 500">Transport</span><span style="color: #A3A3B3; font-variant-numeric: tabular-nums">48 %</span></div>
+        <div style="height: 8px; border-radius: 4px; background: #2A2A36"><div style="width: 48%; height: 8px; border-radius: 4px; background: #9C96FF"></div></div>
+        <span style="font-size: 12px; color: #A3A3B3">Dans la limite</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 500">Alimentation</span><span style="color: #F5B13D; font-variant-numeric: tabular-nums">82 %</span></div>
+        <div style="height: 8px; border-radius: 4px; background: #2A2A36"><div style="width: 82%; height: 8px; border-radius: 4px; background: #F5B13D"></div></div>
+        <span style="font-size: 12px; color: #F5B13D">Bientôt atteint · seuil 80 %</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 500">Loisirs</span><span style="color: #FF6B5B; font-variant-numeric: tabular-nums">113 %</span></div>
+        <div style="height: 8px; border-radius: 4px; background: #2A2A36; display: flex; overflow: hidden"><div style="width: 88%; height: 8px; background: #FF6B5B"></div><div style="width: 2px; height: 8px; background: #15151C"></div><div style="flex: 1; height: 8px; background: repeating-linear-gradient(135deg, #FF6B5B 0 3px, #5A2A26 3px 6px)"></div></div>
+        <span style="font-size: 12px; color: #FF6B5B">Dépassé de 2 500 FCFA — la saisie reste possible</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9AAD; margin-top: 8px">Ligne de transaction · Alerte · Navigation</div>
+      <div style="display: flex; align-items: center; gap: 12px; background: #1E1E27; border-radius: 14px; padding: 12px">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(79,163,247,0.16); display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FA3F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17V9l2-4h8l2 4v8"></path><circle cx="8" cy="17" r="2"></circle><circle cx="16" cy="17" r="2"></circle><path d="M6 11h12"></path></svg>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Taxi — Plateau</span><span style="font-size: 13px; color: #A3A3B3">Transport · 08:15</span></div>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">−2 000</span>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: flex-start; background: #2A2213; border: 1px solid #4A3A18; border-radius: 14px; padding: 12px 14px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B13D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+        <span style="font-size: 13px; line-height: 1.45; color: #F3E3C2">Alimentation : 82 % du budget utilisé, 16 jours restants.</span>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-around; height: 64px; background: #1E1E27; border: 1px solid #2A2A36; border-radius: 22px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C96FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#868696" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+        <div style="width: 48px; height: 48px; border-radius: 15px; background: #D4F25C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#868696" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 8 8h-8z"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#868696" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"></path></svg>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

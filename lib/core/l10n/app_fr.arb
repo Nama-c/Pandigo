@@ -1,0 +1,4315 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Pandigo",
+  "@appTitle": {
+    "description": "Nom de l'application, affiché par le système."
+  },
+  "loading": "Chargement",
+  "@loading": {
+    "description": "Libellé d'accessibilité d'un indicateur de chargement."
+  },
+  "stepProgress": "Étape {current} sur {total}",
+  "@stepProgress": {
+    "description": "Valeur d'accessibilité d'une barre de progression à étapes.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetClose": "Fermer",
+  "@sheetClose": {
+    "description": "Libellé d'accessibilité du voile qui ferme une feuille du bas."
+  },
+  "keyErase": "Effacer",
+  "@keyErase": {
+    "description": "Libellé d'accessibilité de la touche d'effacement des pavés numériques."
+  },
+  "pinProgress": "{filled} chiffres saisis sur {length}",
+  "@pinProgress": {
+    "description": "Valeur d'accessibilité des points du code d'accès.",
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "dateToday": "Aujourd’hui",
+  "@dateToday": {
+    "description": "Jour relatif : la date du jour (en-têtes de l'historique, sous-titres des lignes)."
+  },
+  "dateYesterday": "Hier",
+  "@dateYesterday": {
+    "description": "Jour relatif : la veille."
+  },
+  "dateWithRelative": "{relative} · {date}",
+  "@dateWithRelative": {
+    "description": "En-tête de jour de l'historique : « Aujourd’hui · sam. 14 nov. ».",
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dateWithTime": "{date} · {time}",
+  "@dateWithTime": {
+    "description": "Date et heure d'une transaction : « Sam. 14 nov. 2026 · 12:40 ».",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weekRangeShort": "{start}–{end}",
+  "@weekRangeShort": {
+    "description": "Semaine courte : « 9–15 nov. ».",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "weekRangeLong": "Semaine du {start} au {end}",
+  "@weekRangeLong": {
+    "description": "Semaine en toutes lettres : « Semaine du 9 au 15 nov. ».",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "presetCategoryFood": "Alimentation",
+  "@presetCategoryFood": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryTransport": "Transport",
+  "@presetCategoryTransport": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryHousing": "Logement",
+  "@presetCategoryHousing": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryHealth": "Santé",
+  "@presetCategoryHealth": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryLeisure": "Loisirs",
+  "@presetCategoryLeisure": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryShopping": "Shopping",
+  "@presetCategoryShopping": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryEducation": "Éducation",
+  "@presetCategoryEducation": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryUtilities": "Factures",
+  "@presetCategoryUtilities": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryCommunication": "Communication",
+  "@presetCategoryCommunication": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategorySalary": "Salaire",
+  "@presetCategorySalary": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryFreelance": "Freelance",
+  "@presetCategoryFreelance": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryBusiness": "Commerce",
+  "@presetCategoryBusiness": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryInvestments": "Investissements",
+  "@presetCategoryInvestments": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "presetCategoryOtherIncome": "Autres revenus",
+  "@presetCategoryOtherIncome": {
+    "description": "Nom de la catégorie prédéfinie (DATA_MODEL.md §6). Doit rester identique au nom stocké dans lib/core/database/preset_categories.dart."
+  },
+  "navigationMain": "Navigation principale",
+  "@navigationMain": {
+    "description": "Libellé d'accessibilité de la barre d'onglets (C01)."
+  },
+  "navigationAddTransaction": "Ajouter une transaction",
+  "@navigationAddTransaction": {
+    "description": "Libellé d'accessibilité du bouton + de la barre d'onglets."
+  },
+  "tabHome": "Accueil",
+  "@tabHome": {
+    "description": "Onglet du tableau de bord (E05)."
+  },
+  "tabHistory": "Historique",
+  "@tabHistory": {
+    "description": "Onglet de l'historique (E06)."
+  },
+  "tabBudgets": "Budgets",
+  "@tabBudgets": {
+    "description": "Onglet des budgets (E12)."
+  },
+  "tabStatistics": "Statistiques",
+  "@tabStatistics": {
+    "description": "Onglet des statistiques (E14)."
+  },
+  "dashboardGreeting": "Bonjour",
+  "@dashboardGreeting": {
+    "description": "Surtitre du tableau de bord (E05)."
+  },
+  "dashboardTitle": "Tableau de bord",
+  "@dashboardTitle": {
+    "description": "Titre du tableau de bord (E05)."
+  },
+  "transactionsTitle": "Transactions",
+  "@transactionsTitle": {
+    "description": "Titre de l'historique (E06)."
+  },
+  "budgetsTitle": "Budgets",
+  "@budgetsTitle": {
+    "description": "Titre de l'écran des budgets (E12)."
+  },
+  "statisticsTitle": "Statistiques",
+  "@statisticsTitle": {
+    "description": "Titre de l'écran des statistiques (E14)."
+  },
+  "splashOpen": "Ouvrir Pandigo",
+  "@splashOpen": {
+    "description": "Libellé d'accessibilité du splash (E01) : le toucher ouvre l'application."
+  },
+  "splashWordmark": "pandigo",
+  "@splashWordmark": {
+    "description": "Mot-symbole du splash (E01), en minuscules."
+  },
+  "splashTagline": "Vos finances, en clair.",
+  "@splashTagline": {
+    "description": "Slogan du splash (E01)."
+  },
+  "introProgress": "Présentation de Pandigo",
+  "@introProgress": {
+    "description": "Libellé d'accessibilité de la barre de progression de la présentation (E02)."
+  },
+  "introSkip": "Passer",
+  "@introSkip": {
+    "description": "Lien pour passer la présentation (E02, pages 1 et 2) ou une étape de configuration (E03)."
+  },
+  "intro1Title": "Bienvenue sur Pandigo",
+  "@intro1Title": {
+    "description": "E02, page 1 : titre."
+  },
+  "intro1Body": "L’application pour comprendre, suivre et maîtriser vos finances personnelles : revenus, dépenses et budgets réunis au même endroit.",
+  "@intro1Body": {
+    "description": "E02, page 1 : texte."
+  },
+  "intro1Cta": "Commencer",
+  "@intro1Cta": {
+    "description": "E02, page 1 : bouton."
+  },
+  "intro2Title": "Comprenez vos finances",
+  "@intro2Title": {
+    "description": "E02, page 2 : titre."
+  },
+  "intro2Body": "Classez revenus et dépenses par catégorie, fixez des budgets à la semaine ou au mois et soyez prévenu à l’approche d’une limite.",
+  "@intro2Body": {
+    "description": "E02, page 2 : texte."
+  },
+  "intro2Cta": "Suivant",
+  "@intro2Cta": {
+    "description": "E02, page 2 : bouton."
+  },
+  "intro3Title": "Enregistrez sans effort",
+  "@intro3Title": {
+    "description": "E02, page 3 : titre."
+  },
+  "intro3Body": "Saisissez une opération au clavier ou dictez-la : vous vérifiez et corrigez toujours avant d’enregistrer. La voix reste facultative.",
+  "@intro3Body": {
+    "description": "E02, page 3 : texte."
+  },
+  "intro3Cta": "Entrer dans Pandigo",
+  "@intro3Cta": {
+    "description": "E02, page 3 : bouton."
+  },
+  "introDemoIncomeLabel": "Revenus · nov.",
+  "@introDemoIncomeLabel": {
+    "description": "Illustration E02 p.1 : carte d'exemple des revenus."
+  },
+  "introDemoIncomeAmount": "+250 000",
+  "@introDemoIncomeAmount": {
+    "description": "Illustration E02 p.1 : montant d'exemple des revenus."
+  },
+  "introDemoExpenseLabel": "Dépenses · nov.",
+  "@introDemoExpenseLabel": {
+    "description": "Illustration E02 p.1 : carte d'exemple des dépenses."
+  },
+  "introDemoExpenseAmount": "−137 900",
+  "@introDemoExpenseAmount": {
+    "description": "Illustration E02 p.1 : montant d'exemple des dépenses."
+  },
+  "introDemoFoodBudget": "Alimentation · 82 %",
+  "@introDemoFoodBudget": {
+    "description": "Illustration E02 p.1 : pastille d'exemple d'un budget proche."
+  },
+  "introDemoRemaining": "Reste 74 500 FCFA",
+  "@introDemoRemaining": {
+    "description": "Illustration E02 p.1 : pastille d'exemple du reste à dépenser."
+  },
+  "introDemoWeek": "Semaine",
+  "@introDemoWeek": {
+    "description": "Illustration E02 p.2 : segment."
+  },
+  "introDemoMonth": "Mois",
+  "@introDemoMonth": {
+    "description": "Illustration E02 p.2 : segment actif."
+  },
+  "introDemoRemainingLabel": "Reste à dépenser",
+  "@introDemoRemainingLabel": {
+    "description": "Illustration E02 p.2 : surtitre."
+  },
+  "introDemoRemainingAmount": "74 500",
+  "@introDemoRemainingAmount": {
+    "description": "Illustration E02 p.2 : montant d'exemple."
+  },
+  "introDemoRingPercent": "63%",
+  "@introDemoRingPercent": {
+    "description": "Illustration E02 p.2 : pourcentage de l'anneau (sans espace, comme le prototype)."
+  },
+  "introDemoTransport": "Transport",
+  "@introDemoTransport": {
+    "description": "Illustration E02 p.2 : budget d'exemple."
+  },
+  "introDemoTransportStatus": "48 %",
+  "@introDemoTransportStatus": {
+    "description": "Illustration E02 p.2 : consommation d'exemple."
+  },
+  "introDemoFood": "Alimentation",
+  "@introDemoFood": {
+    "description": "Illustration E02 p.2 : budget d'exemple."
+  },
+  "introDemoFoodStatus": "82 % · bientôt atteint",
+  "@introDemoFoodStatus": {
+    "description": "Illustration E02 p.2 : consommation d'exemple."
+  },
+  "introDemoLeisure": "Loisirs",
+  "@introDemoLeisure": {
+    "description": "Illustration E02 p.2 : budget d'exemple."
+  },
+  "introDemoLeisureStatus": "113 % · dépassé",
+  "@introDemoLeisureStatus": {
+    "description": "Illustration E02 p.2 : consommation d'exemple."
+  },
+  "introDemoListening": "Écoute · 0:04",
+  "@introDemoListening": {
+    "description": "Illustration E02 p.3 : état d'écoute d'exemple."
+  },
+  "introDemoSentenceStart": "J’ai dépensé",
+  "@introDemoSentenceStart": {
+    "description": "Illustration E02 p.3 : début de la phrase dictée."
+  },
+  "introDemoSentenceAmount": "3 500 francs",
+  "@introDemoSentenceAmount": {
+    "description": "Illustration E02 p.3 : montant reconnu, surligné."
+  },
+  "introDemoSentenceMiddle": "pour le",
+  "@introDemoSentenceMiddle": {
+    "description": "Illustration E02 p.3 : milieu de la phrase dictée."
+  },
+  "introDemoSentenceItem": "déjeuner",
+  "@introDemoSentenceItem": {
+    "description": "Illustration E02 p.3 : objet reconnu, surligné."
+  },
+  "introDemoRowTitle": "Déjeuner",
+  "@introDemoRowTitle": {
+    "description": "Illustration E02 p.3 : ligne de transaction d'exemple."
+  },
+  "introDemoRowSubtitle": "Alimentation · à vérifier",
+  "@introDemoRowSubtitle": {
+    "description": "Illustration E02 p.3 : sous-titre de la ligne d'exemple."
+  },
+  "introDemoRowAmount": "−3 500",
+  "@introDemoRowAmount": {
+    "description": "Illustration E02 p.3 : montant de la ligne d'exemple."
+  },
+  "introDemoConfirm": "Vous confirmez avant d’enregistrer",
+  "@introDemoConfirm": {
+    "description": "Illustration E02 p.3 : mention."
+  },
+  "introDemoKeyboard": "ou au clavier",
+  "@introDemoKeyboard": {
+    "description": "Illustration E02 p.3 : pastille."
+  },
+  "setupBack": "Retour",
+  "@setupBack": {
+    "description": "Libellé d'accessibilité du bouton retour de la configuration (E03)."
+  },
+  "setupStep": "Configuration · {current} sur 3",
+  "@setupStep": {
+    "description": "En-tête de la configuration (E03).",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "setupProgress": "Configuration",
+  "@setupProgress": {
+    "description": "Libellé d'accessibilité de la barre de progression de la configuration (E03)."
+  },
+  "setupContinue": "Continuer",
+  "@setupContinue": {
+    "description": "E03, étapes 1 et 2 : bouton principal."
+  },
+  "setupCurrencyTitle": "Votre devise",
+  "@setupCurrencyTitle": {
+    "description": "E03, étape 1 : titre."
+  },
+  "setupCurrencyBody": "Les montants seront affichés dans cette devise. Le franc CFA (XOF) est sélectionné par défaut.",
+  "@setupCurrencyBody": {
+    "description": "E03, étape 1 : texte."
+  },
+  "setupCurrencyGroup": "Devise",
+  "@setupCurrencyGroup": {
+    "description": "Libellé d'accessibilité de la liste des devises (E03)."
+  },
+  "currencyXofLabel": "Franc CFA (BCEAO)",
+  "@currencyXofLabel": {
+    "description": "Nom de la devise XOF."
+  },
+  "currencyXofDetail": "XOF · Afrique de l’Ouest",
+  "@currencyXofDetail": {
+    "description": "Précision de la devise XOF."
+  },
+  "currencyXafLabel": "Franc CFA (BEAC)",
+  "@currencyXafLabel": {
+    "description": "Nom de la devise XAF."
+  },
+  "currencyXafDetail": "XAF · Afrique centrale",
+  "@currencyXafDetail": {
+    "description": "Précision de la devise XAF."
+  },
+  "currencyEurLabel": "Euro",
+  "@currencyEurLabel": {
+    "description": "Nom de la devise EUR."
+  },
+  "currencyEurDetail": "EUR",
+  "@currencyEurDetail": {
+    "description": "Précision de la devise EUR."
+  },
+  "currencyUsdLabel": "Dollar américain",
+  "@currencyUsdLabel": {
+    "description": "Nom de la devise USD."
+  },
+  "currencyUsdDetail": "USD",
+  "@currencyUsdDetail": {
+    "description": "Précision de la devise USD."
+  },
+  "appearanceTitle": "Apparence",
+  "@appearanceTitle": {
+    "description": "Surtitre du choix de l'apparence (E03, E15)."
+  },
+  "appearanceDark": "Sombre",
+  "@appearanceDark": {
+    "description": "Apparence sombre."
+  },
+  "appearanceLight": "Clair",
+  "@appearanceLight": {
+    "description": "Apparence claire."
+  },
+  "appearanceSystem": "Système",
+  "@appearanceSystem": {
+    "description": "Apparence du téléphone."
+  },
+  "appearanceHint": "Modifiable à tout moment dans les paramètres.",
+  "@appearanceHint": {
+    "description": "E03, étape 1 : mention sous l'apparence."
+  },
+  "setupSkipAll": "Passer la configuration",
+  "@setupSkipAll": {
+    "description": "E03, étape 1 : lien."
+  },
+  "setupFavoritesTitle": "Vos catégories favorites",
+  "@setupFavoritesTitle": {
+    "description": "E03, étape 2 : titre."
+  },
+  "setupFavoritesBody": "Elles apparaîtront en premier lors de la saisie. Toutes les autres restent disponibles.",
+  "@setupFavoritesBody": {
+    "description": "E03, étape 2 : texte."
+  },
+  "setupFavoritesCount": "{count, plural, =0{Aucune sélection — c’est facultatif} =1{1 sélectionnée} other{{count} sélectionnées}}",
+  "@setupFavoritesCount": {
+    "description": "E03, étape 2 : compteur.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupBudgetTitle": "Un premier budget ?",
+  "@setupBudgetTitle": {
+    "description": "E03, étape 3 : titre."
+  },
+  "setupBudgetBody": "Fixez une limite sur une catégorie pour être prévenu à 80 %. Vous en ajouterez d’autres plus tard.",
+  "@setupBudgetBody": {
+    "description": "E03, étape 3 : texte."
+  },
+  "periodWeekly": "Hebdomadaire",
+  "@periodWeekly": {
+    "description": "Période d'un budget : semaine."
+  },
+  "periodMonthly": "Mensuel",
+  "@periodMonthly": {
+    "description": "Période d'un budget : mois."
+  },
+  "setupBudgetCategory": "Catégorie",
+  "@setupBudgetCategory": {
+    "description": "E03, étape 3 : surtitre des catégories."
+  },
+  "setupBudgetLimit": "Limite",
+  "@setupBudgetLimit": {
+    "description": "E03, étape 3 : surtitre du champ de limite."
+  },
+  "setupBudgetCreate": "Créer ce budget et commencer",
+  "@setupBudgetCreate": {
+    "description": "E03, étape 3 : bouton principal."
+  },
+  "setupBudgetSkip": "Commencer sans budget",
+  "@setupBudgetSkip": {
+    "description": "E03, étape 3 : lien."
+  },
+  "setupBudgetCategoryMissing": "Choisissez une catégorie, ou passez cette étape.",
+  "@setupBudgetCategoryMissing": {
+    "description": "E03, étape 3 : erreur sans catégorie."
+  },
+  "setupBudgetLimitMissing": "Indiquez une limite supérieure à 0.",
+  "@setupBudgetLimitMissing": {
+    "description": "E03, étape 3 : erreur de limite."
+  },
+  "toastWelcome": "Bienvenue sur Pandigo",
+  "@toastWelcome": {
+    "description": "Toast à l'arrivée sur l'accueil après la configuration."
+  },
+  "toastWelcomeWithBudget": "Budget {category} créé · bienvenue sur Pandigo",
+  "@toastWelcomeWithBudget": {
+    "description": "Toast à l'arrivée sur l'accueil quand la configuration a créé un budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "keyDecimal": "Virgule",
+  "@keyDecimal": {
+    "description": "Libellé d'accessibilité de la touche « , » du pavé en EUR et en USD (D-26)."
+  },
+  "entryTitle": "Nouvelle transaction",
+  "@entryTitle": {
+    "description": "E08 : titre de la feuille."
+  },
+  "entryVoice": "Dicter",
+  "@entryVoice": {
+    "description": "E08 : tuile de la saisie vocale."
+  },
+  "entryVoiceHint": "Parlez naturellement",
+  "@entryVoiceHint": {
+    "description": "E08 : sous-titre de la tuile vocale."
+  },
+  "entryVoiceUnavailable": "Bientôt disponible",
+  "@entryVoiceUnavailable": {
+    "description": "E08 : annonce de la tuile vocale désactivée avant l'étape de la voix (D-25, proposition)."
+  },
+  "entryManual": "Saisir",
+  "@entryManual": {
+    "description": "E08 : tuile de la saisie manuelle."
+  },
+  "entryManualHint": "Montant et catégorie",
+  "@entryManualHint": {
+    "description": "E08 : sous-titre de la tuile manuelle."
+  },
+  "entryCancel": "Annuler",
+  "@entryCancel": {
+    "description": "E08 : lien qui ferme la feuille."
+  },
+  "formClose": "Fermer",
+  "@formClose": {
+    "description": "E09 : libellé d'accessibilité du bouton X."
+  },
+  "formTypeGroup": "Type de transaction",
+  "@formTypeGroup": {
+    "description": "E09 : libellé d'accessibilité du sélecteur Dépense / Revenu."
+  },
+  "typeExpense": "Dépense",
+  "@typeExpense": {
+    "description": "Type de transaction : dépense."
+  },
+  "typeIncome": "Revenu",
+  "@typeIncome": {
+    "description": "Type de transaction : revenu."
+  },
+  "formToVoice": "Passer à la saisie vocale",
+  "@formToVoice": {
+    "description": "E09 : libellé d'accessibilité du bouton micro."
+  },
+  "formAmount": "Montant",
+  "@formAmount": {
+    "description": "E09 : libellé d'accessibilité du montant affiché."
+  },
+  "formAmountMissing": "Saisissez un montant supérieur à 0",
+  "@formAmountMissing": {
+    "description": "E09 : erreur du montant nul."
+  },
+  "formEditing": "Modification de « {title} »",
+  "@formEditing": {
+    "description": "E09 : indice du montant en modification.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "formCategories": "Catégorie",
+  "@formCategories": {
+    "description": "E09 : libellé d'accessibilité de la rangée des catégories."
+  },
+  "formAllCategories": "Toutes",
+  "@formAllCategories": {
+    "description": "E09 : tuile qui ouvre le sélecteur de catégorie (E11)."
+  },
+  "formDescription": "Description",
+  "@formDescription": {
+    "description": "E09 : libellé d'accessibilité du champ de description."
+  },
+  "formDescriptionHint": "Description (facultatif)",
+  "@formDescriptionHint": {
+    "description": "E09 : indication du champ de description."
+  },
+  "formToday": "Auj.",
+  "@formToday": {
+    "description": "E09 : puce de date du jour."
+  },
+  "formYesterday": "Hier",
+  "@formYesterday": {
+    "description": "E09 : puce de date de la veille."
+  },
+  "formOtherDate": "Autre date",
+  "@formOtherDate": {
+    "description": "E09 : puce qui ouvre le calendrier (D-22)."
+  },
+  "formDateGroup": "Date",
+  "@formDateGroup": {
+    "description": "E09 : libellé d'accessibilité des puces de date."
+  },
+  "formSaveExpense": "Enregistrer la dépense",
+  "@formSaveExpense": {
+    "description": "E09 : bouton en création d'une dépense."
+  },
+  "formSaveIncome": "Enregistrer le revenu",
+  "@formSaveIncome": {
+    "description": "E09 : bouton en création d'un revenu."
+  },
+  "formSaveChanges": "Enregistrer les modifications",
+  "@formSaveChanges": {
+    "description": "E09 : bouton en modification."
+  },
+  "formSaveFailed": "Enregistrement impossible. Réessayez dans un instant.",
+  "@formSaveFailed": {
+    "description": "E09 : erreur inattendue à l'enregistrement (proposition)."
+  },
+  "toastExpenseSaved": "Dépense enregistrée",
+  "@toastExpenseSaved": {
+    "description": "Toast après l'enregistrement d'une dépense (§3.2)."
+  },
+  "toastIncomeSaved": "Revenu enregistré",
+  "@toastIncomeSaved": {
+    "description": "Toast après l'enregistrement d'un revenu (§3.2)."
+  },
+  "toastTransactionUpdated": "Transaction modifiée",
+  "@toastTransactionUpdated": {
+    "description": "Toast après une modification (§3.3)."
+  },
+  "toastExpensePlanned": "Dépense planifiée au {date}",
+  "@toastExpensePlanned": {
+    "description": "Toast après l'enregistrement d'une dépense datée dans le futur (D-22, proposition) : « Dépense planifiée au 20 nov. ».",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toastIncomePlanned": "Revenu planifié au {date}",
+  "@toastIncomePlanned": {
+    "description": "Toast après l'enregistrement d'un revenu daté dans le futur (D-22, proposition).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerTitle": "Choisir une catégorie",
+  "@pickerTitle": {
+    "description": "E11 : titre."
+  },
+  "pickerKindExpense": "Dépenses",
+  "@pickerKindExpense": {
+    "description": "E11 : badge du type."
+  },
+  "pickerKindIncome": "Revenus",
+  "@pickerKindIncome": {
+    "description": "E11 : badge du type."
+  },
+  "pickerSearch": "Rechercher une catégorie",
+  "@pickerSearch": {
+    "description": "E11 : champ de recherche."
+  },
+  "pickerNew": "Nouvelle",
+  "@pickerNew": {
+    "description": "E11 : tuile de création (E17, étape 6)."
+  },
+  "pickerCreate": "Créer « {name} »",
+  "@pickerCreate": {
+    "description": "E11 : tuile de création avec le texte cherché.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerEmpty": "Aucune catégorie ne correspond. Vous pouvez la créer.",
+  "@pickerEmpty": {
+    "description": "E11 : aucun résultat."
+  },
+  "calendarTitle": "Choisir une date",
+  "@calendarTitle": {
+    "description": "Feuille calendrier (D-22, proposition) : titre."
+  },
+  "calendarPrevious": "Mois précédent",
+  "@calendarPrevious": {
+    "description": "Calendrier : libellé d'accessibilité."
+  },
+  "calendarNext": "Mois suivant",
+  "@calendarNext": {
+    "description": "Calendrier : libellé d'accessibilité."
+  },
+  "calendarTodayMark": "{date}, aujourd’hui",
+  "@calendarTodayMark": {
+    "description": "Calendrier : annonce du jour courant.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "historyExport": "Exporter en CSV",
+  "@historyExport": {
+    "description": "E06 : libellé d'accessibilité du bouton d'export (désactivé jusqu'à l'étape de l'export, proposition)."
+  },
+  "historySearch": "Rechercher",
+  "@historySearch": {
+    "description": "E06 : libellé d'accessibilité de la recherche."
+  },
+  "historySearchHint": "Rechercher (ex. taxi, loisirs)",
+  "@historySearchHint": {
+    "description": "E06 : indication de la recherche."
+  },
+  "historyFilterGroup": "Filtre",
+  "@historyFilterGroup": {
+    "description": "E06 : libellé d'accessibilité des puces de filtre."
+  },
+  "historyFilterAll": "Tout",
+  "@historyFilterAll": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyFilterExpense": "Dépenses",
+  "@historyFilterExpense": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyFilterIncome": "Revenus",
+  "@historyFilterIncome": {
+    "description": "E06 : puce de filtre."
+  },
+  "historyCount": "{count, plural, =1{1 opération} other{{count} opérations}}",
+  "@historyCount": {
+    "description": "E06 : nombre d'opérations affichées (proposition : sans le mois, l'historique couvre toutes les dates, Q-12).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyEmptyTitle": "Votre historique est vide",
+  "@historyEmptyTitle": {
+    "description": "E06 : état vide."
+  },
+  "historyEmptyBody": "Chaque dépense et chaque revenu que vous ajoutez est conservé ici, sans limite de durée.",
+  "@historyEmptyBody": {
+    "description": "E06 : état vide."
+  },
+  "historyEmptyAction": "Ajouter une transaction",
+  "@historyEmptyAction": {
+    "description": "E06 : bouton de l'état vide."
+  },
+  "historyNoResultTitle": "Aucune transaction trouvée",
+  "@historyNoResultTitle": {
+    "description": "E06 : aucun résultat."
+  },
+  "historyNoResultBody": "Essayez un autre mot-clé ou retirez le filtre.",
+  "@historyNoResultBody": {
+    "description": "E06 : aucun résultat."
+  },
+  "historyReset": "Réinitialiser",
+  "@historyReset": {
+    "description": "E06 : vide la recherche et remet le filtre « Tout »."
+  },
+  "categoryArchivedSuffix": "{name} (archivée)",
+  "@categoryArchivedSuffix": {
+    "description": "Nom d'une catégorie archivée (E06, E07).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rowSubtitle": "{category} · {time}",
+  "@rowSubtitle": {
+    "description": "E06 : sous-titre d'une ligne : « Transport · 08:20 ».",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBack": "Retour",
+  "@detailBack": {
+    "description": "E07 : libellé d'accessibilité du bouton retour."
+  },
+  "detailTitle": "Détail",
+  "@detailTitle": {
+    "description": "E07 : titre."
+  },
+  "detailType": "Type",
+  "@detailType": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCategory": "Catégorie",
+  "@detailCategory": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailDate": "Date",
+  "@detailDate": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCurrency": "Devise",
+  "@detailCurrency": {
+    "description": "E07 : ligne du tableau."
+  },
+  "detailCurrencyValue": "{suffix} ({code})",
+  "@detailCurrencyValue": {
+    "description": "E07 : devise : « FCFA (XOF) ».",
+    "placeholders": {
+      "suffix": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBudget": "Budget {category}",
+  "@detailBudget": {
+    "description": "E07 : carte budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBudgetShare": "Cette dépense compte pour {percent} % du budget {period, select, weekly{hebdomadaire} other{mensuel}} ({limit}).",
+  "@detailBudgetShare": {
+    "description": "E07 : part de la dépense dans son budget, mensuel sinon hebdomadaire (D-35) : « 4,5 % du budget mensuel (60 000 FCFA) ».",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "detailEdit": "Modifier",
+  "@detailEdit": {
+    "description": "E07 : bouton."
+  },
+  "detailDelete": "Supprimer",
+  "@detailDelete": {
+    "description": "E07 : bouton de suppression (D-23, proposition)."
+  },
+  "deleteCancel": "Annuler",
+  "@deleteCancel": {
+    "description": "Confirmation de suppression : lien."
+  },
+  "toastDeleteFailed": "Suppression impossible. Réessayez dans un instant.",
+  "@toastDeleteFailed": {
+    "description": "Toast d'échec d'une suppression (proposition)."
+  },
+  "amountSpokenExpense": "moins {amount}",
+  "@amountSpokenExpense": {
+    "description": "Montant lu par les lecteurs d'écran pour une dépense.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountSpokenIncome": "plus {amount}",
+  "@amountSpokenIncome": {
+    "description": "Montant lu par les lecteurs d'écran pour un revenu.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTitle": "Supprimer « {title} » ?",
+  "@deleteTitle": {
+    "description": "Confirmation de suppression (D-27).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteMeta": "{category} · {date} · {time}",
+  "@deleteMeta": {
+    "description": "Confirmation de suppression : rappel de la transaction (« Transport · Sam. 14 nov. · 08:20 »).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBody": "Elle sera placée dans la corbeille et ne comptera plus dans le solde, les budgets ni les statistiques. Vous pourrez la restaurer depuis la corbeille pendant 30 jours.",
+  "@deleteBody": {
+    "description": "Confirmation de suppression (D-27 ; durée de 30 jours, D-28)."
+  },
+  "deleteConfirm": "Mettre à la corbeille",
+  "@deleteConfirm": {
+    "description": "Confirmation de suppression : bouton."
+  },
+  "toastTrashed": "Transaction placée dans la corbeille",
+  "@toastTrashed": {
+    "description": "Toast après une suppression, avec « Annuler » (D-27)."
+  },
+  "toastUndo": "Annuler",
+  "@toastUndo": {
+    "description": "Action du toast de suppression."
+  },
+  "toastUndone": "Suppression annulée",
+  "@toastUndone": {
+    "description": "Toast après « Annuler »."
+  },
+  "trashOpen": "Corbeille",
+  "@trashOpen": {
+    "description": "E06 : libellé d'accessibilité du bouton de la corbeille."
+  },
+  "trashOpenCount": "Corbeille, {count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@trashOpenCount": {
+    "description": "E06 : libellé d'accessibilité du bouton de la corbeille avec son compteur.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashTitle": "Corbeille",
+  "@trashTitle": {
+    "description": "Corbeille : titre."
+  },
+  "trashEmptyAction": "Vider",
+  "@trashEmptyAction": {
+    "description": "Corbeille : lien qui ouvre la confirmation."
+  },
+  "trashInfo": "Les transactions supprimées restent ici 30 jours, puis elles sont effacées définitivement. Elles ne comptent plus dans le solde, les budgets ni les statistiques.",
+  "@trashInfo": {
+    "description": "Corbeille : encadré (texte du design adapté aux 30 jours, D-28)."
+  },
+  "trashEmptyTitle": "La corbeille est vide",
+  "@trashEmptyTitle": {
+    "description": "Corbeille : état vide."
+  },
+  "trashEmptyBody": "Les transactions que vous supprimez apparaîtront ici. Vous pourrez les restaurer pendant 30 jours.",
+  "@trashEmptyBody": {
+    "description": "Corbeille : état vide (adapté aux 30 jours, D-28)."
+  },
+  "trashCount": "{count, plural, =1{1 transaction supprimée} other{{count} transactions supprimées}}",
+  "@trashCount": {
+    "description": "Corbeille : surtitre de la liste.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashTotal": "Total {amount}",
+  "@trashTotal": {
+    "description": "Corbeille : total signé de la liste (« Total −5 000 FCFA »).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRowSubtitle": "{type} · {category} · {date}",
+  "@trashRowSubtitle": {
+    "description": "Corbeille : sous-titre d'une ligne (« Dépense · Transport · sam. 14 nov. »).",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeletedToday": "Supprimée aujourd’hui à {time}",
+  "@trashDeletedToday": {
+    "description": "Corbeille : date de suppression.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeletedYesterday": "Supprimée hier à {time}",
+  "@trashDeletedYesterday": {
+    "description": "Corbeille : date de suppression (proposition).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeletedOn": "Supprimée {date}",
+  "@trashDeletedOn": {
+    "description": "Corbeille : date de suppression (« Supprimée mer. 11 nov. »).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDaysLeft": "{days, plural, =0{effacée aujourd’hui} =1{effacée demain} other{effacée dans {days} jours}}",
+  "@trashDaysLeft": {
+    "description": "Corbeille : délai avant l'effacement définitif (D-28, proposition).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashDeletedLine": "{deleted} · {left}",
+  "@trashDeletedLine": {
+    "description": "Corbeille : date de suppression et délai.",
+    "placeholders": {
+      "deleted": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRestore": "Restaurer",
+  "@trashRestore": {
+    "description": "Corbeille : bouton d'une ligne."
+  },
+  "trashRestoreItem": "Restaurer {title}",
+  "@trashRestoreItem": {
+    "description": "Corbeille : libellé d'accessibilité du bouton d'une ligne.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRestoreAll": "Tout restaurer",
+  "@trashRestoreAll": {
+    "description": "Corbeille : bouton."
+  },
+  "toastRestored": "« {title} » restaurée · {date}",
+  "@toastRestored": {
+    "description": "Toast après la restauration d'une transaction.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toastRestoredAll": "{count, plural, =1{1 transaction restaurée} other{{count} transactions restaurées}}",
+  "@toastRestoredAll": {
+    "description": "Toast après « Tout restaurer ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTrashTitle": "Vider la corbeille ?",
+  "@emptyTrashTitle": {
+    "description": "Confirmation « Vider »."
+  },
+  "emptyTrashBody": "{count, plural, =1{La transaction de la corbeille sera supprimée.} other{Les {count} transactions de la corbeille seront supprimées.}} Cette action est définitive : elles ne pourront plus être restaurées. Pensez à exporter votre historique avant si besoin.",
+  "@emptyTrashBody": {
+    "description": "Confirmation « Vider ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTrashConfirm": "Supprimer définitivement",
+  "@emptyTrashConfirm": {
+    "description": "Confirmation « Vider » : bouton."
+  },
+  "toastTrashEmptied": "{count, plural, =1{Corbeille vidée · 1 transaction supprimée définitivement} other{Corbeille vidée · {count} transactions supprimées définitivement}}",
+  "@toastTrashEmptied": {
+    "description": "Toast après « Vider ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toastActionFailed": "Action impossible. Réessayez dans un instant.",
+  "@toastActionFailed": {
+    "description": "Toast d'échec d'une action de la corbeille (proposition)."
+  },
+  "dashboardSettings": "Paramètres",
+  "@dashboardSettings": {
+    "description": "E05 : libellé d'accessibilité de l'engrenage."
+  },
+  "settingsTitle": "Paramètres",
+  "@settingsTitle": {
+    "description": "E15 : titre."
+  },
+  "settingsGeneral": "Général",
+  "@settingsGeneral": {
+    "description": "E15 : section."
+  },
+  "settingsCurrency": "Devise",
+  "@settingsCurrency": {
+    "description": "E15 : ligne (lecture seule)."
+  },
+  "settingsCategories": "Catégories",
+  "@settingsCategories": {
+    "description": "E15 : ligne vers E16."
+  },
+  "settingsCategoriesSub": "{active, plural, =1{1 active} other{{active} actives}} · {custom, plural, =0{aucune personnalisée} =1{1 personnalisée} other{{custom} personnalisées}}",
+  "@settingsCategoriesSub": {
+    "description": "E15 : sous-titre de la ligne Catégories (« 14 actives · 2 personnalisées »).",
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "custom": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsWeekStart": "Début de semaine",
+  "@settingsWeekStart": {
+    "description": "E15 : ligne (lecture seule, Q-14)."
+  },
+  "settingsWeekStartMonday": "Lundi",
+  "@settingsWeekStartMonday": {
+    "description": "E15 : valeur du début de semaine."
+  },
+  "settingsAppearance": "Apparence",
+  "@settingsAppearance": {
+    "description": "E15 : section."
+  },
+  "settingsData": "Données",
+  "@settingsData": {
+    "description": "E15 : section."
+  },
+  "settingsTrash": "Corbeille",
+  "@settingsTrash": {
+    "description": "E15 : ligne vers la corbeille (D-27)."
+  },
+  "settingsTrashSub": "{count, plural, =0{Vide} =1{1 transaction à restaurer ou supprimer} other{{count} transactions à restaurer ou supprimer}}",
+  "@settingsTrashSub": {
+    "description": "E15 : sous-titre de la ligne Corbeille.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsStorage": "Stockage",
+  "@settingsStorage": {
+    "description": "E15 : ligne d'information."
+  },
+  "settingsStorageSub": "Sur cet appareil · historique conservé",
+  "@settingsStorageSub": {
+    "description": "E15 : sous-titre du stockage."
+  },
+  "settingsStorageValue": "Local",
+  "@settingsStorageValue": {
+    "description": "E15 : valeur du stockage."
+  },
+  "categoriesTitle": "Catégories",
+  "@categoriesTitle": {
+    "description": "E16 : titre."
+  },
+  "categoriesNew": "Nouvelle catégorie",
+  "@categoriesNew": {
+    "description": "E16 : libellé d'accessibilité du bouton +."
+  },
+  "categoriesTabExpense": "Dépenses · {count}",
+  "@categoriesTabExpense": {
+    "description": "E16 : segment avec le nombre de catégories actives.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesTabIncome": "Revenus · {count}",
+  "@categoriesTabIncome": {
+    "description": "E16 : segment avec le nombre de catégories actives.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesHintExpense": "Proposées uniquement lors de la saisie d’une dépense.",
+  "@categoriesHintExpense": {
+    "description": "E16 : aide de l'onglet Dépenses."
+  },
+  "categoriesHintIncome": "Proposées uniquement lors de la saisie d’un revenu.",
+  "@categoriesHintIncome": {
+    "description": "E16 : aide de l'onglet Revenus."
+  },
+  "categoriesMine": "Mes catégories",
+  "@categoriesMine": {
+    "description": "E16 : section."
+  },
+  "categoriesPandigo": "Catégories Pandigo",
+  "@categoriesPandigo": {
+    "description": "E16 : section."
+  },
+  "categoriesNoCustom": "Aucune catégorie personnalisée",
+  "@categoriesNoCustom": {
+    "description": "E16 : état vide de Mes catégories."
+  },
+  "categoriesNoCustomExpense": "Créez-en une pour suivre une dépense qui vous est propre, comme une tontine ou un abonnement.",
+  "@categoriesNoCustomExpense": {
+    "description": "E16 : état vide, dépenses."
+  },
+  "categoriesNoCustomIncome": "Créez-en une pour un revenu régulier qui n’entre pas dans les catégories proposées, comme une location.",
+  "@categoriesNoCustomIncome": {
+    "description": "E16 : état vide, revenus."
+  },
+  "categoriesCreate": "Créer une catégorie",
+  "@categoriesCreate": {
+    "description": "E16 : bouton de l'état vide."
+  },
+  "categoriesCount": "{count, plural, =0{Aucune opération} =1{1 opération} other{{count} opérations}}",
+  "@categoriesCount": {
+    "description": "E16 : nombre d'opérations d'une catégorie.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesCustomCount": "Personnalisée · {count, plural, =0{aucune opération} =1{1 opération} other{{count} opérations}}",
+  "@categoriesCustomCount": {
+    "description": "E16 : sous-titre d'une catégorie personnalisée.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesArchivedCount": "{count, plural, =0{Aucune opération} =1{1 opération conservée} other{{count} opérations conservées}}",
+  "@categoriesArchivedCount": {
+    "description": "E16 : sous-titre d'une catégorie archivée.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesArchived": "Archivées · {count}",
+  "@categoriesArchived": {
+    "description": "E16 : section repliable.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesShow": "Afficher",
+  "@categoriesShow": {
+    "description": "E16 : déplie les archivées."
+  },
+  "categoriesHide": "Masquer",
+  "@categoriesHide": {
+    "description": "E16 : replie les archivées."
+  },
+  "categoriesRestore": "Restaurer",
+  "@categoriesRestore": {
+    "description": "E16 : bouton d'une catégorie archivée."
+  },
+  "categoriesRestoreItem": "Restaurer {name}",
+  "@categoriesRestoreItem": {
+    "description": "E16 : libellé d'accessibilité du bouton Restaurer.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCategoryRestored": "« {name} » restaurée",
+  "@toastCategoryRestored": {
+    "description": "Toast après la restauration d'une catégorie.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNewTitle": "Nouvelle catégorie",
+  "@categoryNewTitle": {
+    "description": "E17 : titre en création."
+  },
+  "categoryEditTitle": "Modifier la catégorie",
+  "@categoryEditTitle": {
+    "description": "E17 : titre en modification."
+  },
+  "categoryNamePlaceholder": "Nom de la catégorie",
+  "@categoryNamePlaceholder": {
+    "description": "E17 : nom de l'aperçu tant que le champ est vide."
+  },
+  "categoryType": "Type",
+  "@categoryType": {
+    "description": "E17 : surtitre du type."
+  },
+  "categoryTypeLocked": "Type : {type}. {reason}",
+  "@categoryTypeLocked": {
+    "description": "E17 : mention du type imposé.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryTypeLockedEdit": "Le type d’une catégorie existante ne change pas : vos opérations restent cohérentes.",
+  "@categoryTypeLockedEdit": {
+    "description": "E17 : raison du type imposé en modification."
+  },
+  "categoryTypeLockedEntry": "Défini par la transaction en cours de saisie.",
+  "@categoryTypeLockedEntry": {
+    "description": "E17 : raison du type imposé depuis une saisie."
+  },
+  "categoryName": "Nom",
+  "@categoryName": {
+    "description": "E17 : surtitre du nom."
+  },
+  "categoryNameHint": "Ex. Tontine, Abonnement, Location",
+  "@categoryNameHint": {
+    "description": "E17 : indication du nom."
+  },
+  "categoryNameCount": "{count}/24",
+  "@categoryNameCount": {
+    "description": "E17 : compteur du nom.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryNameLocked": "Le nom des catégories Pandigo n’est pas modifiable. L’icône et la couleur, si.",
+  "@categoryNameLocked": {
+    "description": "E17 : mention du nom d'une catégorie prédéfinie."
+  },
+  "categoryNameEmpty": "Donnez un nom à la catégorie.",
+  "@categoryNameEmpty": {
+    "description": "E17 : erreur du nom vide."
+  },
+  "categoryNameTakenExpense": "« {name} » existe déjà dans vos dépenses.",
+  "@categoryNameTakenExpense": {
+    "description": "E17 : doublon actif.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameTakenIncome": "« {name} » existe déjà dans vos revenus.",
+  "@categoryNameTakenIncome": {
+    "description": "E17 : doublon actif.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameTakenArchivedExpense": "« {name} » existe déjà dans vos dépenses, parmi les archivées.",
+  "@categoryNameTakenArchivedExpense": {
+    "description": "E17 : doublon archivé.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameTakenArchivedIncome": "« {name} » existe déjà dans vos revenus, parmi les archivées.",
+  "@categoryNameTakenArchivedIncome": {
+    "description": "E17 : doublon archivé.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryRestoreDuplicate": "Restaurer « {name} » plutôt",
+  "@categoryRestoreDuplicate": {
+    "description": "E17 : restaurer le doublon archivé.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryUseDuplicate": "Utiliser « {name} »",
+  "@categoryUseDuplicate": {
+    "description": "E17 : utiliser le doublon actif depuis une saisie.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryIcon": "Icône",
+  "@categoryIcon": {
+    "description": "E17 : surtitre et groupe des icônes."
+  },
+  "categoryColor": "Couleur",
+  "@categoryColor": {
+    "description": "E17 : surtitre et groupe des couleurs."
+  },
+  "categoryCreateAction": "Créer la catégorie",
+  "@categoryCreateAction": {
+    "description": "E17 : bouton en création."
+  },
+  "categorySaveAction": "Enregistrer",
+  "@categorySaveAction": {
+    "description": "E17 : bouton en modification."
+  },
+  "categoryArchiveAction": "Archiver la catégorie",
+  "@categoryArchiveAction": {
+    "description": "E17 : lien vers E18."
+  },
+  "categorySaveFailed": "Enregistrement impossible. Réessayez dans un instant.",
+  "@categorySaveFailed": {
+    "description": "E17 : erreur inattendue (proposition)."
+  },
+  "toastCategoryCreated": "Catégorie « {name} » créée",
+  "@toastCategoryCreated": {
+    "description": "Toast après une création.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCategoryUpdated": "Catégorie modifiée",
+  "@toastCategoryUpdated": {
+    "description": "Toast après une modification."
+  },
+  "categoryIcon_food": "Courses",
+  "@categoryIcon_food": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_car": "Véhicule",
+  "@categoryIcon_car": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_home": "Maison",
+  "@categoryIcon_home": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_health": "Santé",
+  "@categoryIcon_health": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_ticket": "Billet",
+  "@categoryIcon_ticket": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_bag": "Sac",
+  "@categoryIcon_bag": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_book": "Livre",
+  "@categoryIcon_book": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_bolt": "Énergie",
+  "@categoryIcon_bolt": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_phone": "Téléphone",
+  "@categoryIcon_phone": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_users": "Groupe",
+  "@categoryIcon_users": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_dumbbell": "Sport",
+  "@categoryIcon_dumbbell": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_plane": "Voyage",
+  "@categoryIcon_plane": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_gift": "Cadeau",
+  "@categoryIcon_gift": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_coffee": "Café",
+  "@categoryIcon_coffee": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_paw": "Animal",
+  "@categoryIcon_paw": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_wrench": "Outil",
+  "@categoryIcon_wrench": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_music": "Musique",
+  "@categoryIcon_music": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_briefcase": "Travail",
+  "@categoryIcon_briefcase": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_laptop": "Ordinateur",
+  "@categoryIcon_laptop": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_store": "Boutique",
+  "@categoryIcon_store": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_trend": "Croissance",
+  "@categoryIcon_trend": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryIcon_other": "Autre",
+  "@categoryIcon_other": {
+    "description": "E17 : libellé d'accessibilité d'une icône."
+  },
+  "categoryColor_orange": "Orange",
+  "@categoryColor_orange": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_blue": "Bleu",
+  "@categoryColor_blue": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_pink": "Rose",
+  "@categoryColor_pink": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_teal": "Turquoise",
+  "@categoryColor_teal": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_violet": "Violet",
+  "@categoryColor_violet": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_yellow": "Jaune",
+  "@categoryColor_yellow": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_green": "Vert",
+  "@categoryColor_green": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_cyan": "Cyan",
+  "@categoryColor_cyan": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_indigo": "Indigo",
+  "@categoryColor_indigo": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_brown": "Brun",
+  "@categoryColor_brown": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "categoryColor_slate": "Ardoise",
+  "@categoryColor_slate": {
+    "description": "E17 : libellé d'accessibilité d'une couleur."
+  },
+  "archiveTitle": "Archiver « {name} » ?",
+  "@archiveTitle": {
+    "description": "E18 : titre.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveBodyStart": "Elle ne sera plus proposée lors de la saisie.",
+  "@archiveBodyStart": {
+    "description": "E18 : début du texte."
+  },
+  "archiveBodyOperations": "{count, plural, =1{Son opération passée reste visible dans l’historique, avec cette catégorie.} other{Ses {count} opérations passées restent visibles dans l’historique, avec cette catégorie.}}",
+  "@archiveBodyOperations": {
+    "description": "E18 : s'il y a des opérations.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "archiveBodyBudget": "Son budget est conservé.",
+  "@archiveBodyBudget": {
+    "description": "E18 : si un budget existe."
+  },
+  "archiveBodyEnd": "Vous pourrez la restaurer à tout moment.",
+  "@archiveBodyEnd": {
+    "description": "E18 : fin du texte."
+  },
+  "archiveConfirm": "Archiver",
+  "@archiveConfirm": {
+    "description": "E18 : bouton."
+  },
+  "toastCategoryArchived": "« {name} » archivée · ses opérations restent visibles",
+  "@toastCategoryArchived": {
+    "description": "Toast après un archivage.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyXofShort": "FCFA (XOF)",
+  "@currencyXofShort": {
+    "description": "E15 : devise principale, en lecture seule."
+  },
+  "currencyXafShort": "FCFA (XAF)",
+  "@currencyXafShort": {
+    "description": "E15 : devise principale, en lecture seule."
+  },
+  "currencyEurShort": "Euro (EUR)",
+  "@currencyEurShort": {
+    "description": "E15 : devise principale, en lecture seule."
+  },
+  "currencyUsdShort": "Dollar (USD)",
+  "@currencyUsdShort": {
+    "description": "E15 : devise principale, en lecture seule."
+  },
+  "settingsImport": "Importer des transactions",
+  "@settingsImport": {
+    "description": "E15 : ligne vers l'import (ADR-0020)."
+  },
+  "settingsImportSub": "CSV, Excel ou PDF",
+  "@settingsImportSub": {
+    "description": "E15 : formats de l'import."
+  },
+  "historyImport": "ou importer un fichier",
+  "@historyImport": {
+    "description": "E06 : lien sous l'état vide."
+  },
+  "detailSource": "Source",
+  "@detailSource": {
+    "description": "E07 : ligne de la source d'une transaction importée."
+  },
+  "detailSourceImported": "Importée · {file}",
+  "@detailSourceImported": {
+    "description": "E07 : source d'une transaction importée.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importClose": "Fermer l’import",
+  "@importClose": {
+    "description": "Import : libellé d'accessibilité du bouton X."
+  },
+  "importTitle": "Importer",
+  "@importTitle": {
+    "description": "Import : titre de l'en-tête."
+  },
+  "importSteps": "Étapes de l’import",
+  "@importSteps": {
+    "description": "Import : libellé d'accessibilité de la progression."
+  },
+  "importStepFile": "Étape 1 sur 3 · Fichier",
+  "@importStepFile": {
+    "description": "Import : étape."
+  },
+  "importStepColumns": "Étape 2 sur 3 · Colonnes",
+  "@importStepColumns": {
+    "description": "Import : étape."
+  },
+  "importStepReview": "Étape 3 sur 3 · Vérification",
+  "@importStepReview": {
+    "description": "Import : étape."
+  },
+  "importChooseTitle": "Importer des transactions",
+  "@importChooseTitle": {
+    "description": "Import : titre de l'écran de choix."
+  },
+  "importChooseBody": "Ajoutez des opérations depuis un relevé ou un tableau. Vous vérifiez chaque ligne avant qu’elle soit enregistrée.",
+  "@importChooseBody": {
+    "description": "Import : texte de l'écran de choix."
+  },
+  "importFormatCsv": "CSV",
+  "@importFormatCsv": {
+    "description": "Import : format."
+  },
+  "importFormatCsvSub": "Fichier .csv, séparateur « ; » ou « , »",
+  "@importFormatCsvSub": {
+    "description": "Import : format."
+  },
+  "importFormatExcel": "Excel",
+  "@importFormatExcel": {
+    "description": "Import : format."
+  },
+  "importFormatExcelSub": "Classeur .xlsx",
+  "@importFormatExcelSub": {
+    "description": "Import : format (.xls refusé, D-31)."
+  },
+  "importFormatPdf": "PDF",
+  "@importFormatPdf": {
+    "description": "Import : format (lot 2)."
+  },
+  "importFormatPdfSub": "Relevé contenant du texte (pas une photo ni un scan)",
+  "@importFormatPdfSub": {
+    "description": "Import : format (lot 2)."
+  },
+  "importLocalNote": "Le fichier est lu sur ce téléphone. Rien n’est enregistré tant que vous n’avez pas confirmé l’import.",
+  "@importLocalNote": {
+    "description": "Import : mention de confidentialité."
+  },
+  "importChooseFile": "Choisir un fichier",
+  "@importChooseFile": {
+    "description": "Import : bouton."
+  },
+  "importTemplate": "Télécharger un modèle CSV",
+  "@importTemplate": {
+    "description": "Import : lien."
+  },
+  "importTemplateSaved": "Modèle enregistré : {file}",
+  "@importTemplateSaved": {
+    "description": "Toast après l'enregistrement du modèle.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importReading": "Lecture du fichier…",
+  "@importReading": {
+    "description": "Import : lecture."
+  },
+  "importReadingPdf": "Extraction du texte…",
+  "@importReadingPdf": {
+    "description": "Import : lecture d'un PDF (lot 2)."
+  },
+  "importCancel": "Annuler",
+  "@importCancel": {
+    "description": "Import : lien pendant la lecture."
+  },
+  "importErrorFormatTitle": "Format non pris en charge",
+  "@importErrorFormatTitle": {
+    "description": "Import : erreur."
+  },
+  "importErrorFormatBody": "Pandigo importe les fichiers CSV, Excel (.xlsx) et les PDF contenant du texte. Les photos de tickets ne sont pas prises en charge.",
+  "@importErrorFormatBody": {
+    "description": "Import : erreur (texte du prototype ; .xls retiré, D-31)."
+  },
+  "importErrorXlsTitle": "Ancien format Excel",
+  "@importErrorXlsTitle": {
+    "description": "Import : erreur d'un .xls (D-31, proposition)."
+  },
+  "importErrorXlsBody": "Enregistrez ce classeur au format .xlsx ou CSV depuis Excel, puis importez-le.",
+  "@importErrorXlsBody": {
+    "description": "Import : erreur d'un .xls (D-31, proposition)."
+  },
+  "importErrorUnreadableTitle": "Impossible de lire ce fichier",
+  "@importErrorUnreadableTitle": {
+    "description": "Import : erreur (proposition)."
+  },
+  "importErrorUnreadableBody": "Il est vide ou endommagé. Vérifiez qu’il contient une ligne d’en-tête et au moins une opération.",
+  "@importErrorUnreadableBody": {
+    "description": "Import : erreur (proposition)."
+  },
+  "importErrorScanTitle": "Impossible de lire ce PDF",
+  "@importErrorScanTitle": {
+    "description": "Import : erreur (lot 2)."
+  },
+  "importErrorScanBody": "Ce document semble être un scan : son texte n’est pas lisible. Exportez plutôt un relevé en CSV, en Excel ou en PDF texte depuis votre banque ou votre application de paiement.",
+  "@importErrorScanBody": {
+    "description": "Import : erreur (lot 2)."
+  },
+  "importOtherFile": "Choisir un autre fichier",
+  "@importOtherFile": {
+    "description": "Import : bouton après une erreur."
+  },
+  "importCloseAction": "Fermer",
+  "@importCloseAction": {
+    "description": "Import : lien après une erreur."
+  },
+  "importColumnsTitle": "Vérifiez les colonnes",
+  "@importColumnsTitle": {
+    "description": "Import : titre de l'étape 2."
+  },
+  "importColumnsBody": "Pandigo a associé les colonnes de « {file} ». Touchez une ligne pour choisir une autre colonne.",
+  "@importColumnsBody": {
+    "description": "Import : texte de l'étape 2.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importDetailSeparator": "Séparateur « {separator} »",
+  "@importDetailSeparator": {
+    "description": "Import : information de lecture.",
+    "placeholders": {
+      "separator": {
+        "type": "String"
+      }
+    }
+  },
+  "importDetailRows": "{count, plural, =1{1 ligne} other{{count} lignes}}",
+  "@importDetailRows": {
+    "description": "Import : information de lecture.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDetailHeader": "Ligne d’en-tête",
+  "@importDetailHeader": {
+    "description": "Import : information de lecture."
+  },
+  "importDetailSheet": "Feuille « {name} »",
+  "@importDetailSheet": {
+    "description": "Import : information de lecture.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importFieldDate": "Date",
+  "@importFieldDate": {
+    "description": "Import : champ."
+  },
+  "importFieldDateReq": "Obligatoire · format JJ/MM/AAAA",
+  "@importFieldDateReq": {
+    "description": "Import : champ."
+  },
+  "importFieldAmount": "Montant",
+  "@importFieldAmount": {
+    "description": "Import : champ."
+  },
+  "importFieldRequired": "Obligatoire",
+  "@importFieldRequired": {
+    "description": "Import : champ."
+  },
+  "importFieldDirection": "Dépense ou revenu",
+  "@importFieldDirection": {
+    "description": "Import : champ."
+  },
+  "importFieldOptional": "Facultatif",
+  "@importFieldOptional": {
+    "description": "Import : champ."
+  },
+  "importFieldDescription": "Description",
+  "@importFieldDescription": {
+    "description": "Import : champ."
+  },
+  "importFieldCategory": "Catégorie",
+  "@importFieldCategory": {
+    "description": "Import : champ."
+  },
+  "importColumnValue": "« {column} »",
+  "@importColumnValue": {
+    "description": "Import : colonne choisie.",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "importColumnNone": "— Aucune",
+  "@importColumnNone": {
+    "description": "Import : champ obligatoire sans colonne."
+  },
+  "importDirectionNone": "Toutes des dépenses",
+  "@importDirectionNone": {
+    "description": "Import : sens sans colonne."
+  },
+  "importDirectionSign": "Selon le signe du montant",
+  "@importDirectionSign": {
+    "description": "Import : sens sans colonne, montants signés (proposition)."
+  },
+  "importDescriptionNone": "Nom de la catégorie",
+  "@importDescriptionNone": {
+    "description": "Import : description sans colonne."
+  },
+  "importCategoryNone": "Déduite de la description",
+  "@importCategoryNone": {
+    "description": "Import : catégorie sans colonne."
+  },
+  "importMappingError": "Associez au moins une colonne à la date et au montant.",
+  "@importMappingError": {
+    "description": "Import : erreur de l'étape 2."
+  },
+  "importPreview": "Aperçu du fichier",
+  "@importPreview": {
+    "description": "Import : surtitre."
+  },
+  "importContinue": "Continuer",
+  "@importContinue": {
+    "description": "Import : bouton de l'étape 2."
+  },
+  "importReviewTitle": "Vérifiez avant d’importer",
+  "@importReviewTitle": {
+    "description": "Import : titre de l'étape 3."
+  },
+  "importReadCount": "{count, plural, =1{1 ligne lue dans « {file} »} other{{count} lignes lues dans « {file} »}}",
+  "@importReadCount": {
+    "description": "Import : sous-titre de l'étape 3.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importCountReady": "{count, plural, =1{1 prête} other{{count} prêtes}}",
+  "@importCountReady": {
+    "description": "Import : décompte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCountToClassify": "{count} à classer",
+  "@importCountToClassify": {
+    "description": "Import : décompte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCountDuplicates": "{count, plural, =1{1 doublon probable} other{{count} doublons probables}}",
+  "@importCountDuplicates": {
+    "description": "Import : décompte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCountErrors": "{count, plural, =1{1 erreur} other{{count} erreurs}}",
+  "@importCountErrors": {
+    "description": "Import : décompte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importPdfWarning": "Lignes extraites automatiquement d’un PDF : vérifiez les montants, les dates et le sens de chaque opération.",
+  "@importPdfWarning": {
+    "description": "Import : avertissement PDF (lot 2)."
+  },
+  "importLineSubtitle": "{date} · {type}",
+  "@importLineSubtitle": {
+    "description": "Import : sous-titre d'une ligne (« Jeu. 12 nov. · Dépense »).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "importLineSubtitleTime": "{date} · {time} · {type}",
+  "@importLineSubtitleTime": {
+    "description": "Import : sous-titre d'une ligne avec l'heure.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "importLineNoDescription": "Sans description",
+  "@importLineNoDescription": {
+    "description": "Import : titre d'une ligne sans description (proposition)."
+  },
+  "importNoteAmount": "Montant illisible (« {raw} ») : ligne ignorée.",
+  "@importNoteAmount": {
+    "description": "Import : erreur d'une ligne.",
+    "placeholders": {
+      "raw": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoteDate": "Date illisible (« {raw} ») : ligne ignorée.",
+  "@importNoteDate": {
+    "description": "Import : erreur d'une ligne.",
+    "placeholders": {
+      "raw": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoteDuplicate": "Doublon probable de « {title} » du {date} : non coché par défaut.",
+  "@importNoteDuplicate": {
+    "description": "Import : doublon (D-34).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoteClassify": "Catégorie non reconnue : choisissez-en une.",
+  "@importNoteClassify": {
+    "description": "Import : ligne à classer."
+  },
+  "importToClassify": "À classer",
+  "@importToClassify": {
+    "description": "Import : catégorie absente."
+  },
+  "importChangeCategory": "Changer la catégorie ({name})",
+  "@importChangeCategory": {
+    "description": "Import : libellé d'accessibilité.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importChooseCategory": "Choisir une catégorie",
+  "@importChooseCategory": {
+    "description": "Import : libellé d'accessibilité."
+  },
+  "importInclude": "Inclure {title}",
+  "@importInclude": {
+    "description": "Import : libellé d'accessibilité de la case.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "importExclude": "Exclure {title}",
+  "@importExclude": {
+    "description": "Import : libellé d'accessibilité de la case.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "importCtaClassify": "{count, plural, =1{Classez 1 ligne pour continuer} other{Classez {count} lignes pour continuer}}",
+  "@importCtaClassify": {
+    "description": "Import : bouton désactivé.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCtaImport": "{count, plural, =1{Importer 1 transaction} other{Importer {count} transactions}}",
+  "@importCtaImport": {
+    "description": "Import : bouton.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importCtaSelect": "Sélectionnez au moins une ligne",
+  "@importCtaSelect": {
+    "description": "Import : bouton désactivé."
+  },
+  "importBackToColumns": "Retour aux colonnes",
+  "@importBackToColumns": {
+    "description": "Import : lien."
+  },
+  "importFailed": "Import impossible. Réessayez dans un instant.",
+  "@importFailed": {
+    "description": "Import : échec inattendu (proposition)."
+  },
+  "importDoneTitle": "{count, plural, =1{1 transaction importée} other{{count} transactions importées}}",
+  "@importDoneTitle": {
+    "description": "Import : fin.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDoneFrom": "depuis {file}",
+  "@importDoneFrom": {
+    "description": "Import : fin.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importDoneBody": "Elles apparaissent dans l’historique, le solde, les budgets et les statistiques. Les lignes non cochées n’ont pas été importées.",
+  "@importDoneBody": {
+    "description": "Import : fin."
+  },
+  "importSeeHistory": "Voir l’historique",
+  "@importSeeHistory": {
+    "description": "Import : bouton de fin."
+  },
+  "importUndo": "Annuler cet import",
+  "@importUndo": {
+    "description": "Import : lien de fin."
+  },
+  "toastImportUndone": "{count, plural, =1{Import annulé · 1 transaction placée dans la corbeille} other{Import annulé · {count} transactions placées dans la corbeille}}",
+  "@toastImportUndone": {
+    "description": "Toast après « Annuler cet import ».",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importErrorNoOperationsTitle": "Aucune opération trouvée",
+  "@importErrorNoOperationsTitle": {
+    "description": "Import : PDF lisible sans ligne d'opération (proposition)."
+  },
+  "importErrorNoOperationsBody": "Pandigo n’a reconnu aucune ligne commençant par une date suivie d’un montant. Exportez plutôt un relevé en CSV ou en Excel depuis votre banque ou votre application de paiement.",
+  "@importErrorNoOperationsBody": {
+    "description": "Import : PDF lisible sans ligne d'opération (proposition)."
+  },
+  "importDetailPdf": "PDF texte",
+  "@importDetailPdf": {
+    "description": "Import : information de lecture d'un PDF."
+  },
+  "importDetailPages": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@importDetailPages": {
+    "description": "Import : information de lecture d'un PDF.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDetailOperations": "{count, plural, =1{1 opération trouvée} other{{count} opérations trouvées}}",
+  "@importDetailOperations": {
+    "description": "Import : information de lecture d'un PDF.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetsNew": "Nouveau budget",
+  "@budgetsNew": {
+    "description": "E12 : bouton + (libellé d'accessibilité) ; titre de E13."
+  },
+  "budgetsPeriodGroup": "Période des budgets",
+  "@budgetsPeriodGroup": {
+    "description": "E12 : sélecteur Hebdomadaires / Mensuels (accessibilité)."
+  },
+  "budgetsWeekly": "Hebdomadaires",
+  "@budgetsWeekly": {
+    "description": "E12 : sélecteur de période."
+  },
+  "budgetsMonthly": "Mensuels",
+  "@budgetsMonthly": {
+    "description": "E12 : sélecteur de période."
+  },
+  "budgetsEmptyWeekly": "Aucun budget hebdomadaire",
+  "@budgetsEmptyWeekly": {
+    "description": "E12 : titre de l'état vide."
+  },
+  "budgetsEmptyMonthly": "Aucun budget mensuel",
+  "@budgetsEmptyMonthly": {
+    "description": "E12 : titre de l'état vide."
+  },
+  "budgetsEmptyBody": "Fixez une limite par catégorie. Pandigo vous prévient à 80 % sans jamais bloquer une saisie.",
+  "@budgetsEmptyBody": {
+    "description": "E12 : texte de l'état vide."
+  },
+  "budgetsCreate": "Créer un budget",
+  "@budgetsCreate": {
+    "description": "E12 : bouton de l'état vide."
+  },
+  "budgetsDaysLeft": "{count, plural, =1{1 jour restant} other{{count} jours restants}}",
+  "@budgetsDaysLeft": {
+    "description": "E12 : jours restants dans la période, après aujourd'hui.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetsLastDay": "Dernier jour",
+  "@budgetsLastDay": {
+    "description": "E12 : dernier jour de la période, au lieu de « 0 jour restant » (D-38)."
+  },
+  "budgetsRemaining": "Restant",
+  "@budgetsRemaining": {
+    "description": "E12 : surtitre du résumé dans la limite."
+  },
+  "budgetsOverTotal": "Dépassement total",
+  "@budgetsOverTotal": {
+    "description": "E12 : surtitre du résumé en dépassement."
+  },
+  "budgetsSpentLine": "{spent} dépensés\nsur {limit}",
+  "@budgetsSpentLine": {
+    "description": "E12 : « 41 500 dépensés / sur 125 000 » (deux lignes).",
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsSummaryBar": "{percent} % des budgets consommés, {today}",
+  "@budgetsSummaryBar": {
+    "description": "E12 : barre globale (accessibilité).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "today": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsLegendOk": "Dans la limite",
+  "@budgetsLegendOk": {
+    "description": "E12 : légende."
+  },
+  "budgetsLegendWarn": "≥ 80 %",
+  "@budgetsLegendWarn": {
+    "description": "E12 : légende."
+  },
+  "budgetsLegendOver": "Dépassé",
+  "@budgetsLegendOver": {
+    "description": "E12 : légende."
+  },
+  "budgetsLegendToday": "Aujourd’hui",
+  "@budgetsLegendToday": {
+    "description": "E12 : légende du repère du jour."
+  },
+  "budgetsTodayMarker": "repère du jour à {percent} % de la période",
+  "@budgetsTodayMarker": {
+    "description": "E12 : position du repère (accessibilité).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsOtherCurrency": "Les budgets en {currencies} ne s’ajoutent pas à ce résumé.",
+  "@budgetsOtherCurrency": {
+    "description": "E12 : budgets dans une autre devise que la devise principale (N-01, proposition).",
+    "placeholders": {
+      "currencies": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAmounts": "{spent} / {limit}",
+  "@budgetAmounts": {
+    "description": "Carte de budget : « 8 200 / 10 000 FCFA ».",
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPercent": "{percent} %",
+  "@budgetPercent": {
+    "description": "Pourcentage consommé : « 82 % ».",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLineOk": "{amount} restants",
+  "@budgetLineOk": {
+    "description": "Carte de budget, dans la limite (§3.8).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLineWarn": "Bientôt atteint · {amount} restants",
+  "@budgetLineWarn": {
+    "description": "Carte de budget, à 80 % ou plus (§3.8).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLineOver": "Dépassé de {amount} · la saisie reste possible",
+  "@budgetLineOver": {
+    "description": "Carte de budget, dépassée (§3.8).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newBudgetClose": "Fermer",
+  "@newBudgetClose": {
+    "description": "E13 : bouton X."
+  },
+  "newBudgetPeriod": "Période",
+  "@newBudgetPeriod": {
+    "description": "E13 : surtitre."
+  },
+  "newBudgetCategory": "Catégorie",
+  "@newBudgetCategory": {
+    "description": "E13 : surtitre."
+  },
+  "newBudgetTaken": "déjà suivi",
+  "@newBudgetTaken": {
+    "description": "E13 : catégorie qui a déjà un budget sur cette période."
+  },
+  "newBudgetLimit": "Limite",
+  "@newBudgetLimit": {
+    "description": "E13 : surtitre et libellé du champ."
+  },
+  "newBudgetPreview": "Déjà dépensé {period, select, weekly{cette semaine} other{ce mois-ci}} : {amount}, soit {percent} % de cette limite.",
+  "@newBudgetPreview": {
+    "description": "E13 : aperçu.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "newBudgetCategoryMissing": "Choisissez une catégorie",
+  "@newBudgetCategoryMissing": {
+    "description": "E13 : erreur."
+  },
+  "newBudgetLimitMissing": "Indiquez une limite supérieure à 0",
+  "@newBudgetLimitMissing": {
+    "description": "E13 : erreur."
+  },
+  "newBudgetTakenError": "Cette catégorie a déjà un budget sur cette période",
+  "@newBudgetTakenError": {
+    "description": "E13 : la catégorie a été prise entre-temps (proposition)."
+  },
+  "newBudgetSaveFailed": "Création impossible. Réessayez dans un instant.",
+  "@newBudgetSaveFailed": {
+    "description": "E13 : erreur inattendue (proposition)."
+  },
+  "newBudgetSave": "Créer le budget",
+  "@newBudgetSave": {
+    "description": "E13 : bouton principal."
+  },
+  "toastBudgetCreated": "Budget {category} créé · {limit} / {period, select, weekly{semaine} other{mois}}",
+  "@toastBudgetCreated": {
+    "description": "Toast après E13 : « Budget Alimentation créé · 60 000 FCFA / mois ».",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "formImpact": "{category} : {before} % → {after} %",
+  "@formImpact": {
+    "description": "E09 : effet de la saisie sur le budget de la catégorie.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "formImpactOver": "Dépassement de {amount}. Vous pouvez quand même enregistrer.",
+  "@formImpactOver": {
+    "description": "E09 : la saisie dépasse le budget.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "toastWithBudgetWarn": "{message} · {category} à {percent} %",
+  "@toastWithBudgetWarn": {
+    "description": "Toast d'enregistrement, budget à 80 % ou plus (§3.2).",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "toastWithBudgetOver": "{message} · {category} dépassé ({percent} %)",
+  "@toastWithBudgetOver": {
+    "description": "Toast d'enregistrement, budget dépassé (§3.2).",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardPeriodGroup": "Période du tableau de bord",
+  "@dashboardPeriodGroup": {
+    "description": "E05 : sélecteur Semaine / Mois (accessibilité)."
+  },
+  "dashboardWeek": "Semaine",
+  "@dashboardWeek": {
+    "description": "E05 : sélecteur de période."
+  },
+  "dashboardMonth": "Mois",
+  "@dashboardMonth": {
+    "description": "E05 : sélecteur de période."
+  },
+  "dashboardBalance": "Solde du compte",
+  "@dashboardBalance": {
+    "description": "E05 : surtitre de la carte principale."
+  },
+  "dashboardBalanceAsOf": "Au {date} · revenus moins dépenses enregistrés",
+  "@dashboardBalanceAsOf": {
+    "description": "E05 : sous-titre du solde : « Au 14 nov. 2026 · … ».",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardBalanceEmpty": "Ajoutez un revenu ou une dépense pour le calculer",
+  "@dashboardBalanceEmpty": {
+    "description": "E05 : sous-titre du solde sans transaction."
+  },
+  "dashboardIncome": "Revenus · {period, select, weekly{cette semaine} other{ce mois}}",
+  "@dashboardIncome": {
+    "description": "E05 : tuile des revenus de la période.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardExpense": "Dépenses · {period, select, weekly{cette semaine} other{ce mois}}",
+  "@dashboardExpense": {
+    "description": "E05 : tuile des dépenses de la période.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardOtherCurrencies": "Les opérations en {currencies} ne sont pas comptées ici.",
+  "@dashboardOtherCurrencies": {
+    "description": "E05 : transactions dans une autre devise que la devise principale (N-01, proposition).",
+    "placeholders": {
+      "currencies": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardRemaining": "Reste à dépenser",
+  "@dashboardRemaining": {
+    "description": "E05 : ligne budget, dans la limite."
+  },
+  "dashboardOverBudgets": "Budgets dépassés de",
+  "@dashboardOverBudgets": {
+    "description": "E05 : ligne budget, en dépassement."
+  },
+  "dashboardBudgetSub": "sur {limit} budgétés · {days}",
+  "@dashboardBudgetSub": {
+    "description": "E05 : « sur 125 000 budgétés · 16 jours restants ».",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardBudgetLine": "{label} {amount}, {sub}, {percent} % consommés. Ouvrir les budgets",
+  "@dashboardBudgetLine": {
+    "description": "E05 : ligne budget (accessibilité).",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "sub": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "alertOverTitle": "{category} dépasse son budget",
+  "@alertOverTitle": {
+    "description": "E05 : alerte d'un budget dépassé.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "alertOverSub": "+{amount} au-delà de {limit}",
+  "@alertOverSub": {
+    "description": "E05 : « +1 300 FCFA au-delà de 10 000 ».",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "alertWarnTitle": "{category} à {percent} %",
+  "@alertWarnTitle": {
+    "description": "E05 : alerte d'un budget à 80 % ou plus.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardSplitTitle": "Où va votre argent",
+  "@dashboardSplitTitle": {
+    "description": "E05 : titre de la répartition."
+  },
+  "dashboardAnalyse": "Analyser",
+  "@dashboardAnalyse": {
+    "description": "E05 : lien vers les statistiques (E14)."
+  },
+  "dashboardSplitOthers": "Autres ({count})",
+  "@dashboardSplitOthers": {
+    "description": "E05 : regroupement des catégories au-delà des 4 premières.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardSplitEmpty": "La répartition apparaîtra dès votre première dépense.",
+  "@dashboardSplitEmpty": {
+    "description": "E05 : répartition sans dépense."
+  },
+  "dashboardSplitBar": "Répartition des dépenses : {parts}",
+  "@dashboardSplitBar": {
+    "description": "E05 : barre empilée (accessibilité).",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardRecent": "Dernières transactions",
+  "@dashboardRecent": {
+    "description": "E05 : titre."
+  },
+  "dashboardSeeAll": "Tout voir",
+  "@dashboardSeeAll": {
+    "description": "E05 : lien vers l'historique (E06)."
+  },
+  "dashboardRecentEmpty": "Aucune transaction pour l’instant. Commencez par votre dépense du jour.",
+  "@dashboardRecentEmpty": {
+    "description": "E05 : dernières transactions vides."
+  },
+  "dashboardAddExpense": "Ajouter une dépense",
+  "@dashboardAddExpense": {
+    "description": "E05 : bouton des dernières transactions vides (→ E08)."
+  },
+  "dashboardErrorTitle": "Impossible de charger vos données",
+  "@dashboardErrorTitle": {
+    "description": "E05 : état d'erreur."
+  },
+  "dashboardErrorBody": "Vos transactions sont intactes sur l’appareil. Réessayez dans un instant.",
+  "@dashboardErrorBody": {
+    "description": "E05 : état d'erreur."
+  },
+  "dashboardRetry": "Réessayer",
+  "@dashboardRetry": {
+    "description": "E05 : relance le chargement."
+  },
+  "settingsErase": "Effacer toutes les données",
+  "@settingsErase": {
+    "description": "E15 : ligne de réinitialisation (D-39)."
+  },
+  "settingsEraseSub": "Revenir à Pandigo comme au premier lancement",
+  "@settingsEraseSub": {
+    "description": "E15 : sous-libellé de la réinitialisation."
+  },
+  "eraseTitle": "Effacer toutes les données ?",
+  "@eraseTitle": {
+    "description": "Feuille de réinitialisation (D-39) : titre."
+  },
+  "eraseBody": "Vos transactions, la corbeille, vos budgets, vos catégories personnalisées, vos imports et vos réglages seront supprimés de cet appareil. Cette action est définitive : rien ne pourra être récupéré.",
+  "@eraseBody": {
+    "description": "Feuille de réinitialisation : ce qui sera effacé."
+  },
+  "eraseWord": "EFFACER",
+  "@eraseWord": {
+    "description": "Mot à taper pour confirmer la réinitialisation."
+  },
+  "eraseTypeHint": "Tapez {word} pour confirmer",
+  "@eraseTypeHint": {
+    "description": "Feuille de réinitialisation : consigne du champ.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "eraseConfirm": "Tout effacer",
+  "@eraseConfirm": {
+    "description": "Feuille de réinitialisation : bouton destructif."
+  },
+  "eraseFailed": "Effacement impossible. Vos données sont inchangées. Réessayez dans un instant.",
+  "@eraseFailed": {
+    "description": "Feuille de réinitialisation : échec (proposition)."
+  },
+  "statsPeriodGroup": "Période des statistiques",
+  "@statsPeriodGroup": {
+    "description": "E14 : sélecteur Semaine / Mois (accessibilité)."
+  },
+  "statsWeek": "Semaine",
+  "@statsWeek": {
+    "description": "E14 : sélecteur de période."
+  },
+  "statsMonth": "Mois",
+  "@statsMonth": {
+    "description": "E14 : sélecteur de période."
+  },
+  "statsFlowTitle": "Revenus vs dépenses",
+  "@statsFlowTitle": {
+    "description": "E14 : titre de la carte des barres appariées."
+  },
+  "statsNet": "{period, select, weekly{Solde de la semaine} other{Solde du mois}}",
+  "@statsNet": {
+    "description": "E14 : sous-titre du solde de la période.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "statsIncome": "Revenus",
+  "@statsIncome": {
+    "description": "E14 : légende des barres de revenus."
+  },
+  "statsExpense": "Dépenses",
+  "@statsExpense": {
+    "description": "E14 : légende des barres de dépenses."
+  },
+  "statsBarDetail": "{label} : revenus {income}, dépenses {expense}",
+  "@statsBarDetail": {
+    "description": "E14 : une paire de barres, pour les lecteurs d'écran.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "statsBarsSemantics": "{period, select, weekly{Revenus et dépenses de la semaine, par jour} other{Revenus et dépenses des six derniers mois}}. {details}.",
+  "@statsBarsSemantics": {
+    "description": "E14 : résumé des barres pour les lecteurs d'écran.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "statsSplitTitle": "Répartition des dépenses",
+  "@statsSplitTitle": {
+    "description": "E14 : titre de la carte de répartition."
+  },
+  "statsTotal": "Total",
+  "@statsTotal": {
+    "description": "E14 : surtitre au centre de l'anneau."
+  },
+  "statsSplitEmpty": "Pas encore de dépenses sur cette période.",
+  "@statsSplitEmpty": {
+    "description": "E14 : répartition sans dépense."
+  },
+  "statsTrendTitle": "Évolution des dépenses",
+  "@statsTrendTitle": {
+    "description": "E14 (Mois) : titre de la carte de comparaison."
+  },
+  "statsTrendSubtitle": "Cumul au {day} vs {previousMonth}",
+  "@statsTrendSubtitle": {
+    "description": "E14 (Mois) : « Cumul au 14 nov. vs octobre ».",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "previousMonth": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTrendSemantics": "Cumul des dépenses du mois comparé au mois précédent",
+  "@statsTrendSemantics": {
+    "description": "E14 (Mois) : courbe cumulée, pour les lecteurs d'écran."
+  },
+  "statsMonthToDate": "{month} (au {day})",
+  "@statsMonthToDate": {
+    "description": "E14 (Mois) : tuile « Novembre (au 14) ».",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "statsWeekTitle": "Comparaison hebdomadaire",
+  "@statsWeekTitle": {
+    "description": "E14 (Semaine) : titre de la carte de comparaison."
+  },
+  "statsWeekSubtitle": "Dépenses vs semaine précédente",
+  "@statsWeekSubtitle": {
+    "description": "E14 (Semaine) : sous-titre de la carte de comparaison."
+  },
+  "statsThisWeek": "Cette semaine",
+  "@statsThisWeek": {
+    "description": "E14 (Semaine) : tuile de la semaine en cours."
+  },
+  "statsPreviousWeek": "Semaine précédente",
+  "@statsPreviousWeek": {
+    "description": "E14 (Semaine) : tuile de la semaine précédente."
+  },
+  "statsChangeSemantics": "{change} de dépenses par rapport à la période précédente",
+  "@statsChangeSemantics": {
+    "description": "E14 : badge d'évolution, pour les lecteurs d'écran.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "statsOtherCurrencies": "Les opérations en {currencies} ne sont pas comptées ici.",
+  "@statsOtherCurrencies": {
+    "description": "E14 : transactions dans une autre devise que la devise principale (N-01, proposition).",
+    "placeholders": {
+      "currencies": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPreferences": "Préférences",
+  "@settingsPreferences": {
+    "description": "E15 : titre de la section Préférences."
+  },
+  "settingsBudgetAlerts": "Alertes de budget",
+  "@settingsBudgetAlerts": {
+    "description": "E15 : interrupteur des alertes de budget."
+  },
+  "settingsBudgetAlertsSub": "À 80 % et en cas de dépassement",
+  "@settingsBudgetAlertsSub": {
+    "description": "E15 : sous-titre de l'interrupteur des alertes de budget."
+  },
+  "settingsExport": "Exporter l’historique",
+  "@settingsExport": {
+    "description": "E15 : export CSV de l'historique (§3.12)."
+  },
+  "settingsExportSub": "Fichier CSV · {count, plural, =0{aucune transaction} =1{1 transaction} other{{count} transactions}}",
+  "@settingsExportSub": {
+    "description": "E15 : sous-titre de l'export, transactions actives planifiées comprises (D-41).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsDiagnostic": "Exporter un rapport de diagnostic",
+  "@settingsDiagnostic": {
+    "description": "E15 : export du rapport de diagnostic (ADR-0015, D-42)."
+  },
+  "settingsDiagnosticSub": "Fichier texte · aucun montant ni description",
+  "@settingsDiagnosticSub": {
+    "description": "E15 : sous-titre de l'export du rapport de diagnostic (D-42, proposition)."
+  },
+  "exportReady": "Export CSV prêt · {count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@exportReady": {
+    "description": "Toast après l'export CSV (§3.12).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportEmpty": "Aucune transaction à exporter pour l’instant",
+  "@exportEmpty": {
+    "description": "Toast de l'export CSV sans transaction (§3.12)."
+  },
+  "exportFailed": "L’export a échoué. Réessayez.",
+  "@exportFailed": {
+    "description": "Toast d'échec d'un export (handoff §12)."
+  },
+  "diagnosticReady": "Rapport de diagnostic prêt",
+  "@diagnosticReady": {
+    "description": "Toast après l'export du rapport de diagnostic (D-42, proposition)."
+  },
+  "diagnosticTitle": "Pandigo · rapport de diagnostic",
+  "@diagnosticTitle": {
+    "description": "Rapport de diagnostic : première ligne du fichier."
+  },
+  "diagnosticGeneratedAt": "Généré le",
+  "@diagnosticGeneratedAt": {
+    "description": "Rapport de diagnostic : date de création."
+  },
+  "diagnosticVersion": "Version",
+  "@diagnosticVersion": {
+    "description": "Rapport de diagnostic : version de l'application."
+  },
+  "diagnosticSystem": "Système",
+  "@diagnosticSystem": {
+    "description": "Rapport de diagnostic : système de l'appareil."
+  },
+  "diagnosticContent": "Ce rapport ne contient que des événements techniques et des identifiants : aucun montant, aucune description, aucun nom de catégorie.",
+  "@diagnosticContent": {
+    "description": "Rapport de diagnostic : rappel de la règle de contenu (ADR-0015)."
+  },
+  "diagnosticLog": "Journal",
+  "@diagnosticLog": {
+    "description": "Rapport de diagnostic : titre du journal."
+  },
+  "diagnosticEmptyLog": "(vide)",
+  "@diagnosticEmptyLog": {
+    "description": "Rapport de diagnostic : journal vide."
+  },
+  "settingsPrivacy": "Confidentialité",
+  "@settingsPrivacy": {
+    "description": "E15 : titre de la section Confidentialité."
+  },
+  "settingsSecurity": "Confidentialité et sécurité",
+  "@settingsSecurity": {
+    "description": "E15 : ligne vers E19."
+  },
+  "settingsSecurityOn": "Code activé",
+  "@settingsSecurityOn": {
+    "description": "E15 : code activé, sans biométrie."
+  },
+  "settingsSecurityOnBio": "Code activé · {bio, select, face{Face ID} touch{Touch ID} other{Empreinte digitale}}",
+  "@settingsSecurityOnBio": {
+    "description": "E15 : code et biométrie activés (bio : face, touch ou fingerprint).",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSecurityOff": "Aucun code d’accès",
+  "@settingsSecurityOff": {
+    "description": "E15 : aucun code."
+  },
+  "bioName": "{bio, select, face{Face ID} touch{Touch ID} other{Empreinte digitale}}",
+  "@bioName": {
+    "description": "Nom de la biométrie (Q-21, proposition : Face ID ou Touch ID sur iOS, Empreinte digitale sur Android).",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioEnabledToast": "{bio, select, face{Face ID activé} touch{Touch ID activé} other{Empreinte digitale activée}}",
+  "@bioEnabledToast": {
+    "description": "Toast après l'activation de la biométrie.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioDisabledToast": "{bio, select, face{Face ID désactivé} touch{Touch ID désactivé} other{Empreinte digitale désactivée}}",
+  "@bioDisabledToast": {
+    "description": "Toast après la désactivation de la biométrie (proposition).",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioAskTitle": "{bio, select, face{Activer Face ID ?} touch{Activer Touch ID ?} other{Activer le déverrouillage par empreinte ?}}",
+  "@bioAskTitle": {
+    "description": "E21 : titre.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioEnable": "{bio, select, face{Activer Face ID} touch{Activer Touch ID} other{Activer l’empreinte}}",
+  "@bioEnable": {
+    "description": "E21 : bouton principal.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioUnlockWith": "{bio, select, face{Déverrouiller avec Face ID} touch{Déverrouiller avec Touch ID} other{Déverrouiller avec l’empreinte}}",
+  "@bioUnlockWith": {
+    "description": "E04 : bouton biométrique et touche du pavé.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "bioAskBody": "Déverrouillez Pandigo sans saisir votre code. Votre code reste disponible en secours.",
+  "@bioAskBody": {
+    "description": "E21 : texte."
+  },
+  "bioLater": "Plus tard",
+  "@bioLater": {
+    "description": "E21 : bouton secondaire."
+  },
+  "bioPinEnabled": "Code d’accès activé",
+  "@bioPinEnabled": {
+    "description": "E21 : en-tête après la création du code."
+  },
+  "bioPromptUnlock": "Déverrouillez Pandigo",
+  "@bioPromptUnlock": {
+    "description": "Raison affichée par la feuille biométrique du système au déverrouillage."
+  },
+  "bioPromptEnable": "Confirmez pour déverrouiller Pandigo sans code",
+  "@bioPromptEnable": {
+    "description": "Raison affichée par la feuille biométrique du système à l'activation."
+  },
+  "devicePromptRecover": "Confirmez votre identité pour choisir un nouveau code",
+  "@devicePromptRecover": {
+    "description": "Raison affichée par le système pour un code oublié (D-46)."
+  },
+  "securityTitle": "Confidentialité et sécurité",
+  "@securityTitle": {
+    "description": "E19 : titre."
+  },
+  "securityPromoTitle": "Protégez l’accès à Pandigo",
+  "@securityPromoTitle": {
+    "description": "E19 sans code : titre de la carte."
+  },
+  "securityPromoBody": "Ajoutez un code pour qu’une autre personne ne puisse pas ouvrir l’application sur ce téléphone. C’est facultatif et réversible.",
+  "@securityPromoBody": {
+    "description": "E19 sans code : texte de la carte."
+  },
+  "securityPromoAction": "Activer un code d’accès",
+  "@securityPromoAction": {
+    "description": "E19 sans code : bouton."
+  },
+  "securityLockSection": "Verrouillage",
+  "@securityLockSection": {
+    "description": "E19 : section."
+  },
+  "securityPin": "Code d’accès",
+  "@securityPin": {
+    "description": "E19 : interrupteur du code."
+  },
+  "securityPinOn": "Activé · {digits} chiffres",
+  "@securityPinOn": {
+    "description": "E19 : code activé.",
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "securityPinOff": "Désactivé",
+  "@securityPinOff": {
+    "description": "E19 : code désactivé."
+  },
+  "securityChangePin": "Modifier le code",
+  "@securityChangePin": {
+    "description": "E19 : ligne vers E20 (modification)."
+  },
+  "securityBioUnavailable": "Non disponible sur cet appareil",
+  "@securityBioUnavailable": {
+    "description": "E19 : biométrie sans capteur."
+  },
+  "securityBioNeedsPin": "Nécessite un code d’accès",
+  "@securityBioNeedsPin": {
+    "description": "E19 : biométrie sans code."
+  },
+  "securityBioSub": "Déverrouiller sans saisir le code",
+  "@securityBioSub": {
+    "description": "E19 : sous-titre de l'interrupteur biométrique."
+  },
+  "securityAutoLock": "Verrouillage automatique",
+  "@securityAutoLock": {
+    "description": "E19 : ligne vers E22."
+  },
+  "securityAutoLockSub": "Quand vous quittez Pandigo",
+  "@securityAutoLockSub": {
+    "description": "E19 : sous-titre du verrouillage automatique."
+  },
+  "securityAutoLockNone": "—",
+  "@securityAutoLockNone": {
+    "description": "E19 : délai sans code."
+  },
+  "securityLockNow": "Verrouiller maintenant",
+  "@securityLockNow": {
+    "description": "E19 : verrouille tout de suite."
+  },
+  "securityDataSection": "Vos données",
+  "@securityDataSection": {
+    "description": "E19 : section."
+  },
+  "securityStoredTitle": "Stockées sur ce téléphone",
+  "@securityStoredTitle": {
+    "description": "E19 : titre d'information."
+  },
+  "securityStoredBody": "Vos transactions, catégories et budgets sont enregistrés uniquement sur cet appareil.",
+  "@securityStoredBody": {
+    "description": "E19 : texte d'information."
+  },
+  "securityProtectsTitle": "Ce que protège le code",
+  "@securityProtectsTitle": {
+    "description": "E19 : titre d'information."
+  },
+  "securityProtectsBody": "Le code empêche d’ouvrir Pandigo sans vous. Il ne chiffre pas les données enregistrées : gardez aussi le verrouillage de votre téléphone activé.",
+  "@securityProtectsBody": {
+    "description": "E19 : le code ne chiffre pas les données [CONFIRMÉ]."
+  },
+  "pinEnabledToast": "Code d’accès activé",
+  "@pinEnabledToast": {
+    "description": "Toast après la création du code."
+  },
+  "pinChangedToast": "Code d’accès modifié",
+  "@pinChangedToast": {
+    "description": "Toast après la modification du code."
+  },
+  "pinDisabledToast": "Code d’accès désactivé",
+  "@pinDisabledToast": {
+    "description": "Toast après la désactivation du code."
+  },
+  "autoLockTitle": "Verrouillage automatique",
+  "@autoLockTitle": {
+    "description": "E22 : titre."
+  },
+  "autoLockBody": "Le code est demandé quand vous revenez dans Pandigo après ce délai.",
+  "@autoLockBody": {
+    "description": "E22 : texte."
+  },
+  "autoLockLabel": "{delay, select, immediate{Immédiatement} oneMinute{Après 1 minute} fiveMinutes{Après 5 minutes} fifteenMinutes{Après 15 minutes} other{Jamais}}",
+  "@autoLockLabel": {
+    "description": "E22 : option ; E19 : valeur.",
+    "placeholders": {
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLockImmediateSub": "Dès que vous quittez l’application",
+  "@autoLockImmediateSub": {
+    "description": "E22 : sous-titre de « Immédiatement »."
+  },
+  "autoLockNeverSub": "Code demandé seulement au démarrage",
+  "@autoLockNeverSub": {
+    "description": "E22 : sous-titre de « Jamais »."
+  },
+  "autoLockToast": "Verrouillage automatique : {delay, select, immediate{immédiatement} oneMinute{après 1 minute} fiveMinutes{après 5 minutes} fifteenMinutes{après 15 minutes} other{jamais}}",
+  "@autoLockToast": {
+    "description": "Toast après le choix du délai.",
+    "placeholders": {
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "disablePinTitle": "Désactiver le code d’accès ?",
+  "@disablePinTitle": {
+    "description": "E23 : titre."
+  },
+  "disablePinBodyBio": "Pandigo s’ouvrira sans code sur ce téléphone et {bio, select, face{Face ID} touch{Touch ID} other{l’empreinte digitale}} sera désactivé. Vos données ne sont pas modifiées. Vous confirmerez avec votre code actuel.",
+  "@disablePinBodyBio": {
+    "description": "E23 : texte avec biométrie activée.",
+    "placeholders": {
+      "bio": {
+        "type": "String"
+      }
+    }
+  },
+  "disablePinBody": "Pandigo s’ouvrira sans code sur ce téléphone. Vos données ne sont pas modifiées. Vous confirmerez avec votre code actuel.",
+  "@disablePinBody": {
+    "description": "E23 : texte sans biométrie (proposition)."
+  },
+  "disablePinContinue": "Continuer",
+  "@disablePinContinue": {
+    "description": "E23 : confirmer."
+  },
+  "disablePinKeep": "Garder le code",
+  "@disablePinKeep": {
+    "description": "E23 : annuler."
+  },
+  "pinStepNew": "Nouveau code",
+  "@pinStepNew": {
+    "description": "E20 : étape (création)."
+  },
+  "pinStepChange": "Modifier le code",
+  "@pinStepChange": {
+    "description": "E20 : étape (modification)."
+  },
+  "pinStepDisable": "Désactiver le code",
+  "@pinStepDisable": {
+    "description": "E20 : étape (désactivation)."
+  },
+  "pinStepRecover": "Code oublié",
+  "@pinStepRecover": {
+    "description": "E20 : étape (code oublié, D-46, proposition)."
+  },
+  "pinCancel": "Annuler",
+  "@pinCancel": {
+    "description": "E20 : retour."
+  },
+  "pinChooseTitle": "Choisissez un code",
+  "@pinChooseTitle": {
+    "description": "E20 : choisir."
+  },
+  "pinChooseNewTitle": "Choisissez un nouveau code",
+  "@pinChooseNewTitle": {
+    "description": "E20 : choisir (modification)."
+  },
+  "pinChooseBody": "{digits} chiffres, demandés à l’ouverture de Pandigo.",
+  "@pinChooseBody": {
+    "description": "E20 : texte de choix.",
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "pinUseSix": "Utiliser un code à 6 chiffres",
+  "@pinUseSix": {
+    "description": "E20 : longueur."
+  },
+  "pinUseFour": "Utiliser un code à 4 chiffres",
+  "@pinUseFour": {
+    "description": "E20 : longueur."
+  },
+  "pinConfirmTitle": "Confirmez votre code",
+  "@pinConfirmTitle": {
+    "description": "E20 : confirmer."
+  },
+  "pinConfirmBody": "Saisissez-le une seconde fois.",
+  "@pinConfirmBody": {
+    "description": "E20 : texte de confirmation."
+  },
+  "pinCurrentTitle": "Saisissez votre code actuel",
+  "@pinCurrentTitle": {
+    "description": "E20 : code actuel."
+  },
+  "pinCurrentBodyChange": "Avant de le remplacer.",
+  "@pinCurrentBodyChange": {
+    "description": "E20 : code actuel (modification)."
+  },
+  "pinCurrentBodyDisable": "Pour confirmer la désactivation.",
+  "@pinCurrentBodyDisable": {
+    "description": "E20 : code actuel (désactivation)."
+  },
+  "pinMismatch": "Les codes ne correspondent pas. Recommencez.",
+  "@pinMismatch": {
+    "description": "E20 : confirmation différente."
+  },
+  "pinWrong": "Code incorrect · {count, plural, =1{1 essai restant} other{{count} essais restants}}",
+  "@pinWrong": {
+    "description": "E04, E20 : code incorrect.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedSeconds": "Trop d’essais. Réessayez dans {count, plural, =1{1 seconde} other{{count} secondes}}.",
+  "@pinLockedSeconds": {
+    "description": "E04, E20 : blocage (D-43).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedMinutes": "Trop d’essais. Réessayez dans {count, plural, =1{1 minute} other{{count} minutes}}.",
+  "@pinLockedMinutes": {
+    "description": "E04, E20 : blocage (D-43).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinField": "Code d’accès",
+  "@pinField": {
+    "description": "Points du code, pour les lecteurs d'écran."
+  },
+  "lockTitle": "Pandigo est verrouillé",
+  "@lockTitle": {
+    "description": "E04 : titre."
+  },
+  "lockSub": "Déverrouillez pour continuer",
+  "@lockSub": {
+    "description": "E04 : sous-titre."
+  },
+  "lockSubAuto": "Verrouillé automatiquement · {delay, select, immediate{immédiatement} oneMinute{après 1 minute} fiveMinutes{après 5 minutes} fifteenMinutes{après 15 minutes} other{jamais}}",
+  "@lockSubAuto": {
+    "description": "E04 : après un verrouillage automatique.",
+    "placeholders": {
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "lockUsePin": "Utiliser le code",
+  "@lockUsePin": {
+    "description": "E04 : passer au code."
+  },
+  "lockChecking": "Vérification…",
+  "@lockChecking": {
+    "description": "E04 : biométrie en cours."
+  },
+  "lockUnlocked": "Déverrouillé",
+  "@lockUnlocked": {
+    "description": "E04 : biométrie réussie."
+  },
+  "lockForgotBio": "Code oublié ? Déverrouillez avec la biométrie, puis changez-le dans Confidentialité et sécurité.",
+  "@lockForgotBio": {
+    "description": "E04 : aide avec la biométrie."
+  },
+  "lockForgot": "Code oublié ?",
+  "@lockForgot": {
+    "description": "E04 : lien vers la récupération (D-46)."
+  },
+  "forgotNoSecurityTitle": "Aucun verrouillage sur ce téléphone",
+  "@forgotNoSecurityTitle": {
+    "description": "D-46 : téléphone sans sécurité (proposition)."
+  },
+  "forgotNoSecurityBody": "Pandigo ne peut pas vérifier votre identité : ce téléphone n’a ni code ni biométrie. Activez le verrouillage du téléphone dans ses réglages, puis réessayez. Sinon, vous pouvez effacer toutes les données de Pandigo et repartir de zéro.",
+  "@forgotNoSecurityBody": {
+    "description": "D-46 : texte (proposition)."
+  },
+  "forgotErase": "Effacer toutes les données",
+  "@forgotErase": {
+    "description": "D-46 : mène à la confirmation de D-39."
+  },
+  "forgotClose": "Fermer",
+  "@forgotClose": {
+    "description": "D-46 : fermer la feuille."
+  },
+  "settingsBackup": "Sauvegarder mes données",
+  "@settingsBackup": {
+    "description": "E15 : sauvegarde chiffrée (D-50, proposition)"
+  },
+  "settingsBackupSub": "Fichier chiffré, à garder hors du téléphone",
+  "@settingsBackupSub": {
+    "description": "E15 : sous-titre de la sauvegarde (D-50, proposition)"
+  },
+  "settingsRestore": "Restaurer une sauvegarde",
+  "@settingsRestore": {
+    "description": "E15 : restauration (D-50, proposition)"
+  },
+  "settingsRestoreSub": "Remplace les données de ce téléphone",
+  "@settingsRestoreSub": {
+    "description": "E15 : sous-titre de la restauration (D-50, proposition)"
+  },
+  "introRestore": "Restaurer une sauvegarde",
+  "@introRestore": {
+    "description": "E02 : lien de restauration à la première ouverture (D-48) (D-50, proposition)"
+  },
+  "backupClose": "Fermer",
+  "@backupClose": {
+    "description": "Sauvegarde et restauration : fermer (D-50, proposition)"
+  },
+  "backupTitle": "Sauvegarder mes données",
+  "@backupTitle": {
+    "description": "Sauvegarde : titre (D-50, proposition)"
+  },
+  "backupSafetyTitle": "Sauvegarder d’abord mes données actuelles",
+  "@backupSafetyTitle": {
+    "description": "Sauvegarde de sécurité avant une restauration : titre (D-49) (D-50, proposition)"
+  },
+  "backupBody": "Pandigo crée un fichier chiffré de toutes vos données : transactions, catégories, budgets et préférences. Gardez-le hors du téléphone (e-mail, cloud, ordinateur) pour pouvoir le restaurer sur un autre appareil.",
+  "@backupBody": {
+    "description": "Sauvegarde : texte (D-50, proposition)"
+  },
+  "backupDeviceNote": "Le code d’accès et les réglages de verrouillage restent propres à ce téléphone : ils ne sont pas sauvegardés.",
+  "@backupDeviceNote": {
+    "description": "Sauvegarde : ce qui n'est pas sauvegardé (D-50, proposition)"
+  },
+  "backupWarningTitle": "Retenez bien votre phrase secrète",
+  "@backupWarningTitle": {
+    "description": "Sauvegarde : avertissement (D-50, proposition)"
+  },
+  "backupWarningBody": "Sans elle, la sauvegarde ne peut pas être ouverte. Pandigo ne la conserve pas et ne peut pas la retrouver.",
+  "@backupWarningBody": {
+    "description": "Sauvegarde : aucune récupération possible (ADR-0013) (D-50, proposition)"
+  },
+  "backupPassphrase": "Phrase secrète",
+  "@backupPassphrase": {
+    "description": "Champ de la phrase secrète (D-50, proposition)"
+  },
+  "backupPassphraseHint": "12 caractères au moins",
+  "@backupPassphraseHint": {
+    "description": "Indice de la phrase secrète (D-47) (D-50, proposition)"
+  },
+  "backupPassphraseConfirm": "Confirmez la phrase secrète",
+  "@backupPassphraseConfirm": {
+    "description": "Second champ de la phrase secrète (D-50, proposition)"
+  },
+  "backupPassphraseTooShort": "Au moins 12 caractères. Une phrase de quelques mots est facile à retenir.",
+  "@backupPassphraseTooShort": {
+    "description": "Phrase trop courte (D-47) (D-50, proposition)"
+  },
+  "backupPassphraseMismatch": "Les deux phrases sont différentes.",
+  "@backupPassphraseMismatch": {
+    "description": "Phrases différentes (D-50, proposition)"
+  },
+  "backupCreate": "Créer la sauvegarde",
+  "@backupCreate": {
+    "description": "Sauvegarde : bouton (D-50, proposition)"
+  },
+  "backupCreated": "Sauvegarde créée · {count, plural, =0{aucune transaction} =1{1 transaction} other{{count} transactions}}",
+  "@backupCreated": {
+    "description": "Toast après une sauvegarde (D-50, proposition)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupFailed": "La sauvegarde a échoué. Réessayez.",
+  "@backupFailed": {
+    "description": "Toast d'échec d'une sauvegarde (D-50, proposition)"
+  },
+  "restoreTitle": "Restaurer une sauvegarde",
+  "@restoreTitle": {
+    "description": "Restauration : titre (D-50, proposition)"
+  },
+  "restoreBody": "Choisissez un fichier .pandigo créé par Pandigo. Les données de ce téléphone seront remplacées par celles de la sauvegarde, sans fusion.",
+  "@restoreBody": {
+    "description": "Restauration : texte (D-50, proposition)"
+  },
+  "restoreChoose": "Choisir le fichier",
+  "@restoreChoose": {
+    "description": "Restauration : choisir un fichier (D-50, proposition)"
+  },
+  "restoreNotPandigo": "Ce fichier n’est pas une sauvegarde Pandigo.",
+  "@restoreNotPandigo": {
+    "description": "Restauration : fichier étranger (D-50, proposition)"
+  },
+  "restoreTooNew": "Cette sauvegarde vient d’une version plus récente de Pandigo. Mettez l’application à jour, puis réessayez.",
+  "@restoreTooNew": {
+    "description": "Restauration : version trop récente (D-50, proposition)"
+  },
+  "restoreFileDate": "Créée le {date}",
+  "@restoreFileDate": {
+    "description": "Restauration : date de la sauvegarde choisie (D-50, proposition)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreOtherFile": "Choisir un autre fichier",
+  "@restoreOtherFile": {
+    "description": "Restauration : changer de fichier (D-50, proposition)"
+  },
+  "restoreDecrypt": "Ouvrir la sauvegarde",
+  "@restoreDecrypt": {
+    "description": "Restauration : déchiffrer (D-50, proposition)"
+  },
+  "restoreWrongPassphrase": "Phrase secrète incorrecte ou fichier altéré.",
+  "@restoreWrongPassphrase": {
+    "description": "Restauration : échec du déchiffrement (ADR-0013 : sans distinction) (D-50, proposition)"
+  },
+  "restoreInvalid": "Le contenu de cette sauvegarde est incohérent. Rien n’a été modifié.",
+  "@restoreInvalid": {
+    "description": "Restauration : contenu refusé (D-50, proposition)"
+  },
+  "restoreSummaryTitle": "Sauvegarde du {date}",
+  "@restoreSummaryTitle": {
+    "description": "Restauration : titre du résumé (D-50, proposition)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreSummary": "{transactions, plural, =0{Aucune transaction} =1{1 transaction} other{{transactions} transactions}} · {categories, plural, =0{aucune catégorie personnalisée} =1{1 catégorie personnalisée} other{{categories} catégories personnalisées}} · {budgets, plural, =0{aucun budget} =1{1 budget} other{{budgets} budgets}}",
+  "@restoreSummary": {
+    "description": "Restauration : contenu de la sauvegarde (D-50, proposition)",
+    "placeholders": {
+      "transactions": {
+        "type": "int"
+      },
+      "categories": {
+        "type": "int"
+      },
+      "budgets": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreReplaceWarning": "Vos données actuelles seront remplacées par celles de la sauvegarde. Ce remplacement ne peut pas être annulé.",
+  "@restoreReplaceWarning": {
+    "description": "Restauration : avertissement (D-50, proposition)"
+  },
+  "restoreSafetyDone": "Données actuelles sauvegardées",
+  "@restoreSafetyDone": {
+    "description": "Restauration : sauvegarde de sécurité faite (D-49) (D-50, proposition)"
+  },
+  "restoreSaveFirst": "Sauvegarder d’abord mes données actuelles",
+  "@restoreSaveFirst": {
+    "description": "Restauration : sauvegarde de sécurité (D-49) (D-50, proposition)"
+  },
+  "restoreReplace": "Remplacer mes données",
+  "@restoreReplace": {
+    "description": "Restauration : remplacer (D-50, proposition)"
+  },
+  "restoreReplaceWithoutBackup": "Remplacer sans sauvegarder",
+  "@restoreReplaceWithoutBackup": {
+    "description": "Restauration : remplacer sans sauvegarde de sécurité (D-49) (D-50, proposition)"
+  },
+  "restoreStart": "Restaurer",
+  "@restoreStart": {
+    "description": "Restauration sans données à perdre (D-50, proposition)"
+  },
+  "restoreConfirmTitle": "Remplacer sans sauvegarder ?",
+  "@restoreConfirmTitle": {
+    "description": "Restauration : confirmation sans sauvegarde de sécurité (D-50, proposition)"
+  },
+  "restoreConfirmBody": "Les transactions, catégories et budgets de ce téléphone seront définitivement remplacés. Le code d’accès est conservé.",
+  "@restoreConfirmBody": {
+    "description": "Restauration : texte de confirmation (D-50, proposition)"
+  },
+  "restoreCancel": "Annuler",
+  "@restoreCancel": {
+    "description": "Restauration : annuler (D-50, proposition)"
+  },
+  "restoreDone": "Sauvegarde restaurée · {count, plural, =0{aucune transaction} =1{1 transaction} other{{count} transactions}}",
+  "@restoreDone": {
+    "description": "Toast après une restauration (D-50, proposition)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreFailed": "La restauration a échoué. Vos données sont inchangées.",
+  "@restoreFailed": {
+    "description": "Restauration : échec du remplacement (D-50, proposition)"
+  },
+  "restoreWorking": "Restauration…",
+  "@restoreWorking": {
+    "description": "Restauration en cours (accessibilité) (D-50, proposition)"
+  },
+  "voiceTitle": "Saisie vocale",
+  "@voiceTitle": {
+    "description": "E10 : barre haute."
+  },
+  "voiceCancelA11y": "Annuler la saisie vocale",
+  "@voiceCancelA11y": {
+    "description": "E10 : fermer (accessibilité)."
+  },
+  "voiceToManualA11y": "Passer à la saisie manuelle",
+  "@voiceToManualA11y": {
+    "description": "E10 : clavier (accessibilité)."
+  },
+  "voiceListeningBadge": "Écoute · {time}",
+  "@voiceListeningBadge": {
+    "description": "E10 : écoute en cours, minuteur.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "voicePrompt": "Dites simplement ce que vous avez dépensé ou reçu.",
+  "@voicePrompt": {
+    "description": "E10 prêt : consigne."
+  },
+  "voiceExamples": "Par exemple",
+  "@voiceExamples": {
+    "description": "E10 prêt : surtitre des exemples."
+  },
+  "voiceExample1": "J’ai dépensé 3 500 francs pour le déjeuner avec mes collègues.",
+  "@voiceExample1": {
+    "description": "E10 : exemple."
+  },
+  "voiceExample2": "J’ai pris un taxi ce matin pour 2 000 francs.",
+  "@voiceExample2": {
+    "description": "E10 : exemple."
+  },
+  "voiceExample3": "J’ai reçu 150 000 francs pour mon projet freelance.",
+  "@voiceExample3": {
+    "description": "E10 : exemple."
+  },
+  "voiceExample4": "J’ai acheté des courses.",
+  "@voiceExample4": {
+    "description": "E10 : exemple."
+  },
+  "voiceExampleQuoted": "« {text} »",
+  "@voiceExampleQuoted": {
+    "description": "E10 : exemple entre guillemets.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceTapToSpeak": "Touchez pour parler",
+  "@voiceTapToSpeak": {
+    "description": "E10 prêt : légende du micro."
+  },
+  "voiceTapToStop": "Touchez pour terminer",
+  "@voiceTapToStop": {
+    "description": "E10 écoute : légende du bouton stop."
+  },
+  "voiceListeningEmpty": "Je vous écoute…",
+  "@voiceListeningEmpty": {
+    "description": "E10 écoute : aucun mot encore."
+  },
+  "voiceFinished": "Enregistrement terminé",
+  "@voiceFinished": {
+    "description": "E10 terminé."
+  },
+  "voiceAnalyzing": "Analyse de votre phrase…",
+  "@voiceAnalyzing": {
+    "description": "E10 analyse."
+  },
+  "voiceCancel": "Annuler",
+  "@voiceCancel": {
+    "description": "E10 : annuler."
+  },
+  "voiceStartA11y": "Commencer à parler",
+  "@voiceStartA11y": {
+    "description": "E10 : micro (accessibilité)."
+  },
+  "voiceStopA11y": "Arrêter l’enregistrement",
+  "@voiceStopA11y": {
+    "description": "E10 : stop (accessibilité)."
+  },
+  "voiceAnswerA11y": "Répondre à voix haute",
+  "@voiceAnswerA11y": {
+    "description": "E10 précision : micro (accessibilité)."
+  },
+  "voiceClarifyExpense": "Combien avez-vous dépensé ?",
+  "@voiceClarifyExpense": {
+    "description": "E10 précision (dépense)."
+  },
+  "voiceClarifyIncome": "Combien avez-vous reçu ?",
+  "@voiceClarifyIncome": {
+    "description": "E10 précision (revenu)."
+  },
+  "voiceClarifyMissed": "Je n’ai pas saisi de montant. Réessayez, par exemple « 8 000 francs ».",
+  "@voiceClarifyMissed": {
+    "description": "E10 précision : réponse sans montant."
+  },
+  "voiceClarifyType": "Saisir",
+  "@voiceClarifyType": {
+    "description": "E10 précision : formulaire prérempli."
+  },
+  "voiceErrNothingTitle": "Je n’ai rien entendu",
+  "@voiceErrNothingTitle": {
+    "description": "E10 erreur."
+  },
+  "voiceErrNothingBody": "Vérifiez que le micro n’est pas couvert, puis parlez juste après avoir touché le bouton.",
+  "@voiceErrNothingBody": {
+    "description": "E10 erreur."
+  },
+  "voiceErrNotTxTitle": "Je n’ai pas reconnu de transaction",
+  "@voiceErrNotTxTitle": {
+    "description": "E10 erreur."
+  },
+  "voiceErrNotTxBody": "La saisie vocale sert uniquement à enregistrer une dépense ou un revenu. Indiquez un montant, par exemple « 2 000 francs de taxi ».",
+  "@voiceErrNotTxBody": {
+    "description": "E10 erreur."
+  },
+  "voiceErrUnavailableTitle": "Dictée indisponible",
+  "@voiceErrUnavailableTitle": {
+    "description": "E10 : reconnaissance locale indisponible (D-52, proposition)."
+  },
+  "voiceErrUnavailableBody": "La reconnaissance du français sans connexion n’est pas disponible sur ce téléphone. Saisissez la transaction à la main.",
+  "@voiceErrUnavailableBody": {
+    "description": "E10 : reconnaissance locale indisponible (D-52, proposition)."
+  },
+  "voiceRetry": "Réessayer",
+  "@voiceRetry": {
+    "description": "E10 erreur : relancer l'écoute."
+  },
+  "voiceManual": "Saisir à la main",
+  "@voiceManual": {
+    "description": "E10 : saisie manuelle."
+  },
+  "voicePermTitle": "Micro non autorisé",
+  "@voicePermTitle": {
+    "description": "E10 : micro refusé (D-53, proposition)."
+  },
+  "voicePermBody": "Pandigo a besoin du micro pour la dictée. Autorisez-le dans les réglages du téléphone, ou saisissez la transaction à la main. Aucun enregistrement n’est conservé.",
+  "@voicePermBody": {
+    "description": "E10 : micro refusé (D-53, proposition)."
+  },
+  "voiceOpenSettings": "Ouvrir les réglages",
+  "@voiceOpenSettings": {
+    "description": "E10 : micro refusé (D-53)."
+  },
+  "voiceReviewTitle": "Vérification",
+  "@voiceReviewTitle": {
+    "description": "E10 vérification : titre."
+  },
+  "voiceReviewCancelA11y": "Annuler, ne rien enregistrer",
+  "@voiceReviewCancelA11y": {
+    "description": "E10 vérification : fermer (accessibilité)."
+  },
+  "voiceRestartA11y": "Recommencer la dictée",
+  "@voiceRestartA11y": {
+    "description": "E10 vérification : micro (accessibilité)."
+  },
+  "voiceAmountA11y": "Corriger le montant",
+  "@voiceAmountA11y": {
+    "description": "E10 vérification : montant (accessibilité)."
+  },
+  "voiceAmountHint": "Touchez le montant pour le corriger",
+  "@voiceAmountHint": {
+    "description": "E10 vérification : sous le montant."
+  },
+  "voiceFieldType": "Type",
+  "@voiceFieldType": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceFieldCategory": "Catégorie",
+  "@voiceFieldCategory": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceReason": "Déduit de « {keyword} »",
+  "@voiceReason": {
+    "description": "E10 vérification : raison de la catégorie.",
+    "placeholders": {
+      "keyword": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceAllCategories": "Toutes",
+  "@voiceAllCategories": {
+    "description": "E10 vérification : ouvrir le sélecteur E11."
+  },
+  "voiceFieldDescription": "Description",
+  "@voiceFieldDescription": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceFieldDate": "Date",
+  "@voiceFieldDate": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceDayBefore": "Avant-hier",
+  "@voiceDayBefore": {
+    "description": "E10 vérification : date."
+  },
+  "voiceFieldCurrency": "Devise",
+  "@voiceFieldCurrency": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceNothingSaved": "Rien n’est enregistré avant votre confirmation.",
+  "@voiceNothingSaved": {
+    "description": "E10 vérification : mention."
+  },
+  "voiceEdit": "Modifier",
+  "@voiceEdit": {
+    "description": "E10 vérification : formulaire E09."
+  },
+  "voiceConfirmExpense": "Confirmer la dépense",
+  "@voiceConfirmExpense": {
+    "description": "E10 vérification : enregistrer."
+  },
+  "voiceConfirmIncome": "Confirmer le revenu",
+  "@voiceConfirmIncome": {
+    "description": "E10 vérification : enregistrer."
+  },
+  "voiceSeveralAmounts": "Une seule transaction à la fois : vérifiez le montant.",
+  "@voiceSeveralAmounts": {
+    "description": "E10 vérification : plusieurs montants dits (D-55)."
+  },
+  "voiceSavedToast": "{message} par la voix",
+  "@voiceSavedToast": {
+    "description": "Toast après une saisie vocale.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceCancelledToast": "Saisie vocale annulée · rien n’a été enregistré",
+  "@voiceCancelledToast": {
+    "description": "Toast après une saisie vocale abandonnée."
+  },
+  "detectionCardTitle": "Paiement détecté · à confirmer",
+  "@detectionCardTitle": {
+    "description": "E05 : surtitre de la carte de suggestion (Android)."
+  },
+  "detectionCardSource": "Paiement mobile · {time}",
+  "@detectionCardSource": {
+    "description": "E05 : ligne de la suggestion, heure de la notification.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "detectionCardBody": "Repéré dans une notification. Rien n’est enregistré sans votre accord.",
+  "@detectionCardBody": {
+    "description": "E05 : texte de la carte de suggestion."
+  },
+  "detectionCardDuplicate": "Une dépense de {amount} existe déjà ce jour-là : vérifiez qu’il ne s’agit pas d’un doublon.",
+  "@detectionCardDuplicate": {
+    "description": "E05 : doublon possible (D-59), proposition.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "detectionCardA11y": "Paiement détecté de {amount}, à confirmer",
+  "@detectionCardA11y": {
+    "description": "E05 : lecteur d’écran, carte de suggestion.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "detectionIgnore": "Ignorer",
+  "@detectionIgnore": {
+    "description": "E05 : bouton de la carte de suggestion."
+  },
+  "detectionAccept": "Vérifier et ajouter",
+  "@detectionAccept": {
+    "description": "E05 : bouton de la carte de suggestion, ouvre E09 prérempli."
+  },
+  "detectionIgnoredToast": "Suggestion ignorée",
+  "@detectionIgnoredToast": {
+    "description": "Toast après « Ignorer » (§3.20)."
+  },
+  "detectionDescription": "Paiement mobile",
+  "@detectionDescription": {
+    "description": "E09 : description préremplie d’une suggestion (§3.20)."
+  },
+  "detectionBadge": "Android uniquement",
+  "@detectionBadge": {
+    "description": "E24 : badge."
+  },
+  "detectionBack": "Retour",
+  "@detectionBack": {
+    "description": "E24 : bouton retour (lecteur d’écran)."
+  },
+  "detectionDemoApp": "App de paiement mobile · 13:52",
+  "@detectionDemoApp": {
+    "description": "E24 : illustration, notification générique (sans marque)."
+  },
+  "detectionDemoBefore": "Paiement de ",
+  "@detectionDemoBefore": {
+    "description": "E24 : illustration, texte avant le montant."
+  },
+  "detectionDemoAmount": "3 500 F",
+  "@detectionDemoAmount": {
+    "description": "E24 : illustration, montant surligné."
+  },
+  "detectionDemoAfter": " effectué",
+  "@detectionDemoAfter": {
+    "description": "E24 : illustration, texte après le montant."
+  },
+  "detectionDemoChip": "Dépense proposée · à confirmer",
+  "@detectionDemoChip": {
+    "description": "E24 : illustration, pastille."
+  },
+  "detectionTitle": "Saisissez vos dépenses mobiles en un geste",
+  "@detectionTitle": {
+    "description": "E24 : titre."
+  },
+  "detectionBody": "Avec votre accord, Pandigo lit les notifications de paiement d’applis comme Wave ou Orange Money pour vous proposer la dépense correspondante.",
+  "@detectionBody": {
+    "description": "E24 : texte."
+  },
+  "detectionPromiseConfirm": "Rien n’est enregistré sans votre confirmation.",
+  "@detectionPromiseConfirm": {
+    "description": "E24 : engagement 1."
+  },
+  "detectionPromiseLocal": "Aucune connexion à vos comptes : Pandigo ne voit que le texte des notifications, traité sur votre téléphone.",
+  "@detectionPromiseLocal": {
+    "description": "E24 : engagement 2."
+  },
+  "detectionPromiseOff": "Désactivable à tout moment dans les paramètres.",
+  "@detectionPromiseOff": {
+    "description": "E24 : engagement 3."
+  },
+  "detectionAllow": "Autoriser l’accès aux notifications",
+  "@detectionAllow": {
+    "description": "E24 : bouton principal."
+  },
+  "detectionLater": "Plus tard",
+  "@detectionLater": {
+    "description": "E24 : bouton secondaire."
+  },
+  "detectionDisable": "Désactiver la détection",
+  "@detectionDisable": {
+    "description": "E24 : bouton quand la détection est activée."
+  },
+  "detectionEnabledToast": "Détection activée",
+  "@detectionEnabledToast": {
+    "description": "Toast après l’activation (le prototype ajoute une suggestion de démonstration)."
+  },
+  "detectionDisabledToast": "Détection désactivée",
+  "@detectionDisabledToast": {
+    "description": "Toast après la désactivation."
+  },
+  "detectionDeniedToast": "Accès aux notifications non accordé · la détection reste désactivée",
+  "@detectionDeniedToast": {
+    "description": "Toast quand l’utilisateur revient sans accorder l’accès (proposition)."
+  },
+  "settingsDetection": "Détection des paiements",
+  "@settingsDetection": {
+    "description": "E15 : ligne vers E24 (Android uniquement)."
+  },
+  "settingsDetectionSub": "Android · notifications de paiement mobile",
+  "@settingsDetectionSub": {
+    "description": "E15 : sous-titre de la ligne Détection des paiements."
+  },
+  "settingsDetectionOn": "Activée",
+  "@settingsDetectionOn": {
+    "description": "E15 : valeur de la ligne Détection des paiements."
+  },
+  "settingsDetectionOff": "Désactivée",
+  "@settingsDetectionOff": {
+    "description": "E15 : valeur de la ligne Détection des paiements."
+  },
+  "editBudgetTitle": "Modifier le budget",
+  "@editBudgetTitle": {
+    "description": "E13 en modification (D-62) : titre."
+  },
+  "editBudgetSave": "Enregistrer la limite",
+  "@editBudgetSave": {
+    "description": "E13 en modification : bouton."
+  },
+  "toastBudgetLimitChanged": "Budget {category} · nouvelle limite {limit} / {period, select, weekly{semaine} other{mois}}",
+  "@toastBudgetLimitChanged": {
+    "description": "Toast après une modification de limite (D-62, D-63).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetActionsA11y": "Gérer le budget {category}",
+  "@budgetActionsA11y": {
+    "description": "E12 : lecteur d’écran, carte de budget touchable (D-62).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetActionEdit": "Modifier la limite",
+  "@budgetActionEdit": {
+    "description": "Feuille d’actions d’un budget (D-62)."
+  },
+  "budgetActionSuspend": "Suspendre",
+  "@budgetActionSuspend": {
+    "description": "Feuille d’actions d’un budget : suspend le suivi (D-62)."
+  },
+  "budgetActionResume": "Reprendre",
+  "@budgetActionResume": {
+    "description": "Feuille d’actions d’un budget suspendu (D-62)."
+  },
+  "budgetActionDelete": "Supprimer",
+  "@budgetActionDelete": {
+    "description": "Feuille d’actions d’un budget : met à la corbeille (D-62)."
+  },
+  "budgetActionSuspendHint": "Le budget ne compte plus jusqu’à sa reprise ; vos dépenses restent enregistrées.",
+  "@budgetActionSuspendHint": {
+    "description": "Feuille d’actions : explication de la suspension."
+  },
+  "budgetActionResumeHint": "Il compte de nouveau toutes les dépenses de la période en cours.",
+  "@budgetActionResumeHint": {
+    "description": "Feuille d’actions : explication de la reprise (D-63)."
+  },
+  "toastBudgetSuspended": "Budget {category} suspendu",
+  "@toastBudgetSuspended": {
+    "description": "Toast après une suspension.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBudgetResumed": "Budget {category} repris",
+  "@toastBudgetResumed": {
+    "description": "Toast après une reprise.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBudgetDeleted": "Budget {category} mis à la corbeille",
+  "@toastBudgetDeleted": {
+    "description": "Toast après une suppression, avec « Annuler » (D-16).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDeleteTitle": "Supprimer le budget {category} ?",
+  "@budgetDeleteTitle": {
+    "description": "Confirmation de suppression d’un budget (D-62).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDeleteBody": "Il reste 30 jours dans la corbeille, où vous pouvez le restaurer. Vos dépenses ne sont pas touchées.",
+  "@budgetDeleteBody": {
+    "description": "Confirmation de suppression d’un budget : texte (D-16)."
+  },
+  "budgetsSuspendedSection": "Suspendus",
+  "@budgetsSuspendedSection": {
+    "description": "E12 : surtitre de la liste des budgets suspendus."
+  },
+  "budgetSuspendedLine": "Suspendu · limite {limit}",
+  "@budgetSuspendedLine": {
+    "description": "E12 : ligne d’un budget suspendu.",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetRestoreTaken": "Un autre budget suit déjà cette catégorie sur cette période : supprimez-le d’abord.",
+  "@budgetRestoreTaken": {
+    "description": "Corbeille : restauration impossible, la place est prise (proposition)."
+  },
+  "trashBudgetsSection": "Budgets",
+  "@trashBudgetsSection": {
+    "description": "Corbeille : surtitre de la section des budgets supprimés (D-64)."
+  },
+  "trashBudgetLine": "{period, select, weekly{Hebdomadaire} other{Mensuel}} · {limit}",
+  "@trashBudgetLine": {
+    "description": "Corbeille : sous-titre d’un budget supprimé.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBudgetRestored": "Budget {category} restauré",
+  "@toastBudgetRestored": {
+    "description": "Toast après la restauration d’un budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyTrashBodyMixed": "{count, plural, =1{L’élément de la corbeille sera supprimé.} other{Les {count} éléments de la corbeille, transactions et budgets, seront supprimés.}} Cette action est définitive : rien ne pourra plus être restauré.",
+  "@emptyTrashBodyMixed": {
+    "description": "Vider la corbeille quand elle contient aussi des budgets (D-64).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toastTrashEmptiedMixed": "{count, plural, =1{Corbeille vidée · 1 élément supprimé définitivement} other{Corbeille vidée · {count} éléments supprimés définitivement}}",
+  "@toastTrashEmptiedMixed": {
+    "description": "Toast après avoir vidé une corbeille qui contenait des budgets (D-64).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashRestoreBudget": "Restaurer le budget {category}",
+  "@trashRestoreBudget": {
+    "description": "Corbeille : lecteur d’écran, bouton Restaurer d’un budget.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBudgetDeletedToday": "Supprimé aujourd’hui à {time}",
+  "@trashBudgetDeletedToday": {
+    "description": "Corbeille, budget (masculin).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBudgetDeletedYesterday": "Supprimé hier à {time}",
+  "@trashBudgetDeletedYesterday": {
+    "description": "Corbeille, budget (masculin).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBudgetDeletedOn": "Supprimé {date}",
+  "@trashBudgetDeletedOn": {
+    "description": "Corbeille, budget (masculin).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBudgetDaysLeft": "{days, plural, =0{effacé aujourd’hui} =1{effacé demain} other{effacé dans {days} jours}}",
+  "@trashBudgetDaysLeft": {
+    "description": "Corbeille, budget (masculin) : délai avant l’effacement (D-28).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plannedTitle": "À venir",
+  "@plannedTitle": {
+    "description": "E06 et écran des opérations planifiées (D-65) : titre."
+  },
+  "plannedLineSub": "{count, plural, =1{1 opération} other{{count} opérations}} · prochaine : {date}",
+  "@plannedLineSub": {
+    "description": "E06 : sous-titre de la ligne « À venir » (D-65).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedInfo": "Ces opérations sont datées dans le futur. Elles ne comptent pas encore dans le solde, les budgets ni les statistiques, et deviennent réalisées seules à leur date.",
+  "@plannedInfo": {
+    "description": "Écran « À venir » : explication (ADR-0008, D-65)."
+  },
+  "plannedEmpty": "Aucune opération à venir.",
+  "@plannedEmpty": {
+    "description": "Écran « À venir » vide (après la dernière suppression)."
+  },
+  "noticeChannelBudget": "Budgets",
+  "@noticeChannelBudget": {
+    "description": "Canal Android des notifications de budget (D-67)."
+  },
+  "noticeChannelPlanned": "Opérations à venir",
+  "@noticeChannelPlanned": {
+    "description": "Canal Android des opérations planifiées (D-67)."
+  },
+  "noticeChannelReminder": "Rappel de saisie",
+  "@noticeChannelReminder": {
+    "description": "Canal Android du rappel quotidien (D-67)."
+  },
+  "noticeDetectionTitle": "Paiement détecté · à confirmer",
+  "@noticeDetectionTitle": {
+    "description": "Notification du service de détection (Android, D-67)."
+  },
+  "noticeDetectionBody": "Ouvrez Pandigo pour vérifier et ajouter la dépense. Rien n’est enregistré sans votre accord.",
+  "@noticeDetectionBody": {
+    "description": "Notification du service de détection : texte."
+  },
+  "noticeReminderTitle": "Vos dépenses du jour",
+  "@noticeReminderTitle": {
+    "description": "Rappel quotidien : titre (D-67)."
+  },
+  "noticeReminderBody": "Pensez à noter vos dépenses et revenus d’aujourd’hui dans Pandigo.",
+  "@noticeReminderBody": {
+    "description": "Rappel quotidien : texte."
+  },
+  "noticePlannedTitle": "Aujourd’hui",
+  "@noticePlannedTitle": {
+    "description": "Opération planifiée du jour : titre (D-67)."
+  },
+  "noticePlannedBody": "{title} · {amount}",
+  "@noticePlannedBody": {
+    "description": "Opération planifiée du jour : « Loyer · −75 000 FCFA ».",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noticePlannedFallback": "Opération planifiée",
+  "@noticePlannedFallback": {
+    "description": "Opération planifiée sans description ni catégorie connue."
+  },
+  "noticeBudgetWarnTitle": "Budget {category} bientôt atteint",
+  "@noticeBudgetWarnTitle": {
+    "description": "Budget à 80 % (D-67, Q-16).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeBudgetOverTitle": "Budget {category} dépassé",
+  "@noticeBudgetOverTitle": {
+    "description": "Budget à 100 % (D-67, Q-16).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeBudgetBody": "{percent} % consommés · {spent} sur {limit}",
+  "@noticeBudgetBody": {
+    "description": "Budget : texte de la notification.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNotifications": "Notifications",
+  "@settingsNotifications": {
+    "description": "E15 : ligne vers l’écran des notifications (D-67)."
+  },
+  "settingsNotificationsOn": "{count, plural, =1{1 activée} other{{count} activées}}",
+  "@settingsNotificationsOn": {
+    "description": "E15 : valeur de la ligne Notifications.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsNotificationsOff": "Désactivées",
+  "@settingsNotificationsOff": {
+    "description": "E15 : valeur de la ligne Notifications."
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Écran des notifications (D-67, non dessiné) : titre."
+  },
+  "notificationsInfo": "Toutes les notifications sont préparées sur votre téléphone, sans connexion. Le téléphone vous demandera l’autorisation la première fois.",
+  "@notificationsInfo": {
+    "description": "Écran des notifications : explication."
+  },
+  "notificationsBudget": "Budgets",
+  "@notificationsBudget": {
+    "description": "Interrupteur : budget à 80 % puis dépassé."
+  },
+  "notificationsBudgetSub": "À 80 % et en cas de dépassement",
+  "@notificationsBudgetSub": {
+    "description": "Sous-titre de l’interrupteur Budgets."
+  },
+  "notificationsBudgetNeedsAlerts": "Activez aussi « Alertes de budget » dans les Préférences.",
+  "@notificationsBudgetNeedsAlerts": {
+    "description": "Quand les alertes de budget sont coupées."
+  },
+  "notificationsDetection": "Paiements détectés",
+  "@notificationsDetection": {
+    "description": "Interrupteur : paiement repéré par la détection (Android)."
+  },
+  "notificationsDetectionSub": "Quand un paiement mobile est repéré",
+  "@notificationsDetectionSub": {
+    "description": "Sous-titre de l’interrupteur Paiements détectés."
+  },
+  "notificationsDetectionNeedsDetection": "La détection des paiements doit aussi être activée.",
+  "@notificationsDetectionNeedsDetection": {
+    "description": "Quand la détection est désactivée."
+  },
+  "notificationsPlanned": "Opérations à venir",
+  "@notificationsPlanned": {
+    "description": "Interrupteur : opération planifiée du jour."
+  },
+  "notificationsPlannedSub": "Le matin du jour prévu, vers 9 h",
+  "@notificationsPlannedSub": {
+    "description": "Sous-titre de l’interrupteur Opérations à venir."
+  },
+  "notificationsReminder": "Rappel de saisie",
+  "@notificationsReminder": {
+    "description": "Interrupteur : rappel quotidien."
+  },
+  "notificationsReminderSub": "Chaque soir, pour noter vos dépenses",
+  "@notificationsReminderSub": {
+    "description": "Sous-titre de l’interrupteur Rappel de saisie."
+  },
+  "notificationsReminderHour": "{hour} h",
+  "@notificationsReminderHour": {
+    "description": "Puce d’heure du rappel.",
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsReminderHourA11y": "Rappel à {hour} heures",
+  "@notificationsReminderHourA11y": {
+    "description": "Lecteur d’écran : puce d’heure du rappel.",
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDenied": "Notifications refusées · autorisez-les dans les réglages du téléphone",
+  "@notificationsDenied": {
+    "description": "Toast quand l’autorisation est refusée (D-67)."
+  },
+  "notificationsOpenSettings": "Réglages",
+  "@notificationsOpenSettings": {
+    "description": "Action du toast de refus : ouvre les réglages du téléphone."
+  }
+}

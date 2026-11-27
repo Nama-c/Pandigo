@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pandigo — Tableau de bord</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#9C96FF;text-decoration:none}a:hover{color:#C9C6FF}
+</style>
+</helmet>
+<div style="width: 390px; height: 1240px; position: relative; overflow: hidden; background: #0A0A0F; color: #F3F3F7; font-family: Inter, system-ui, sans-serif">
+  <div style="padding: 58px 20px 120px; display: flex; flex-direction: column; gap: 16px">
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Tableau de bord</h1>
+      <button type="button" aria-label="Paramètres" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #15151C; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4C4D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+      </button>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="display: flex; background: #15151C; border-radius: 12px; padding: 4px; gap: 4px; flex: 1">
+        <button type="button" style="flex: 1; height: 34px; border: none; border-radius: 9px; background: transparent; color: #A3A3B3; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500">Semaine</button>
+        <button type="button" style="flex: 1; height: 34px; border: none; border-radius: 9px; background: #F3F3F7; color: #0A0A0F; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Mois</button>
+      </div>
+      <button type="button" style="height: 42px; border: none; border-radius: 12px; background: #15151C; color: #F3F3F7; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; padding: 0 12px; display: flex; align-items: center; gap: 6px">Nov. 2026
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A3A3B3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </div>
+
+    <!-- HERO -->
+    <section style="background: #15151C; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A3B3">Reste à dépenser</span>
+          <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap">74 500 <span style="font-size: 17px; color: #A3A3B3; letter-spacing: 0">FCFA</span></div>
+          <span style="font-size: 13px; color: #A3A3B3">sur 200 000 budgétés · 16 jours restants</span>
+        </div>
+        <div style="position: relative; width: 76px; height: 76px; flex: none">
+          <svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="63 % du budget consommé">
+            <circle cx="38" cy="38" r="31" fill="none" stroke="#2A2A36" stroke-width="7"></circle>
+            <circle cx="38" cy="38" r="31" fill="none" stroke="#9C96FF" stroke-width="7" stroke-linecap="round" stroke-dasharray="122.7 194.8" transform="rotate(-90 38 38)"></circle>
+          </svg>
+          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">63%</span><span style="font-size: 10px; color: #A3A3B3">utilisé</span></div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="background: #1E1E27; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#57D9A3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"></path></svg><span style="font-size: 13px; color: #A3A3B3">Revenus</span></div>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #57D9A3; font-variant-numeric: tabular-nums; white-space: nowrap">+250 000</span>
+        </div>
+        <div style="background: #1E1E27; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C4C4D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"></path></svg><span style="font-size: 13px; color: #A3A3B3">Dépenses</span></div>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">−137 900</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTES -->
+    <section style="background: #15151C; border-radius: 16px; padding: 6px 16px; display: flex; flex-direction: column">
+      <a href="Budgets.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 56px; color: inherit">
+        <div style="width: 10px; height: 10px; border-radius: 5px; background: #FF6B5B; flex: none"></div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Loisirs dépasse son budget</span><span style="font-size: 12px; color: #FF8E81">+2 500 FCFA au-delà de 20 000</span></div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#868696" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+      <div style="height: 1px; background: #23232E; margin-left: 22px"></div>
+      <a href="Budgets.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 56px; color: inherit">
+        <div style="width: 10px; height: 10px; border-radius: 5px; background: #F5B13D; flex: none"></div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Alimentation à 82 %</span><span style="font-size: 12px; color: #F5B13D">13 800 FCFA restants pour 16 jours</span></div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#868696" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </section>
+
+    <!-- REPARTITION -->
+    <section style="background: #15151C; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Où va votre argent</h2>
+        <a href="Statistiques.dc.html" style="font-size: 14px; font-weight: 500">Analyser</a>
+      </div>
+      <div style="display: flex; height: 14px; gap: 2px; border-radius: 5px; overflow: hidden">
+        <div style="flex: 61200; background: #F59E5B"></div>
+        <div style="flex: 22500; background: #E66BA8"></div>
+        <div style="flex: 18500; background: #3CC6B0"></div>
+        <div style="flex: 14300; background: #4FA3F7"></div>
+        <div style="flex: 21400; background: #4A4A5A"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px">
+        <div style="display: flex; align-items: center; gap: 8px"><div style="width: 8px; height: 8px; border-radius: 2px; background: #F59E5B"></div><span style="flex: 1; font-size: 13px; color: #C4C4D2">Alimentation</span><span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">44 %</span></div>
+        <div style="display: flex; align-items: center; gap: 8px"><div style="width: 8px; height: 8px; border-radius: 2px; background: #E66BA8"></div><span style="flex: 1; font-size: 13px; color: #C4C4D2">Loisirs</span><span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">16 %</span></div>
+        <div style="display: flex; align-items: center; gap: 8px"><div style="width: 8px; height: 8px; border-radius: 2px; background: #3CC6B0"></div><span style="flex: 1; font-size: 13px; color: #C4C4D2">Factures</span><span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">13 %</span></div>
+        <div style="display: flex; align-items: center; gap: 8px"><div style="width: 8px; height: 8px; border-radius: 2px; background: #4FA3F7"></div><span style="flex: 1; font-size: 13px; color: #C4C4D2">Transport</span><span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">10 %</span></div>
+        <div style="display: flex; align-items: center; gap: 8px"><div style="width: 8px; height: 8px; border-radius: 2px; background: #4A4A5A"></div><span style="flex: 1; font-size: 13px; color: #C4C4D2">Autres (3)</span><span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">16 %</span></div>
+      </div>
+    </section>
+
+    <!-- RECENTES -->
+    <section style="background: #15151C; border-radius: 16px; padding: 18px 16px 6px; display: flex; flex-direction: column">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Dernières transactions</h2>
+        <a href="Transactions.dc.html" style="font-size: 14px; font-weight: 500">Tout voir</a>
+      </div>
+
+      <a href="TransactionDetail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; color: inherit">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(245,158,91,0.16); display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.8L21 7H6.2"></path><circle cx="9" cy="19.5" r="1.5"></circle><circle cx="17" cy="19.5" r="1.5"></circle></svg>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 500">Déjeuner</span><span style="font-size: 13px; color: #A3A3B3">Alimentation · Aujourd’hui</span></div>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">−3 500</span>
+      </a>
+      <div style="height: 1px; background: #23232E; margin-left: 52px"></div>
+
+      <a href="TransactionDetail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; color: inherit">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(79,163,247,0.16); display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FA3F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17V9l2-4h8l2 4v8"></path><circle cx="8" cy="17" r="2"></circle><circle cx="16" cy="17" r="2"></circle><path d="M6 11h12"></path></svg>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 500">Taxi — Plateau</span><span style="font-size: 13px; color: #A3A3B3">Transport · Aujourd’hui</span></div>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">−2 000</span>
+      </a>
+      <div style="height: 1px; background: #23232E; margin-left: 52px"></div>
+
+      <a href="TransactionDetail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; color: inherit">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(87,217,163,0.16); display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#57D9A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"></rect><path d="M2 19h20"></path></svg>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 500">Maquette site vitrine</span><span style="font-size: 13px; color: #A3A3B3">Freelance · Hier</span></div>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #57D9A3; font-variant-numeric: tabular-nums; white-space: nowrap">+30 000</span>
+      </a>
+      <div style="height: 1px; background: #23232E; margin-left: 52px"></div>
+
+      <a href="TransactionDetail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; color: inherit">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(230,107,168,0.16); display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E66BA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z"></path><path d="M14 6v12" stroke-dasharray="2 2.5"></path></svg>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 500">Cinéma</span><span style="font-size: 13px; color: #A3A3B3">Loisirs · Hier</span></div>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">−4 000</span>
+      </a>
+    </section>
+  </div>
+
+  <!-- TAB BAR -->
+  <nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 26px; height: 66px; background: #1E1E27; border: 1px solid #2A2A36; border-radius: 22px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center">
+    <a href="Dashboard.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #9C96FF; font-size: 10px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C96FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg>Accueil</a>
+    <a href="Transactions.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #868696; font-size: 10px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#868696" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>Historique</a>
+    <a href="AddTransaction.dc.html" aria-label="Ajouter une transaction" style="justify-self: center; width: 50px; height: 50px; border-radius: 16px; background: #D4F25C; display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+    <a href="Budgets.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #868696; font-size: 10px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#868696" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 8 8h-8z"></path></svg>Budgets</a>
+    <a href="Statistiques.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #868696; font-size: 10px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#868696" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"></path></svg>Statistiques</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

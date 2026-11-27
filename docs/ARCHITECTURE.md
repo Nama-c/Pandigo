@@ -2,18 +2,18 @@
 
 | Élément | Valeur |
 |---|---|
-| Version | 1.0 (proposition soumise à approbation) |
+| Version | 1.0 |
 | Date | 15 novembre 2026 |
-| Statut | **Proposé** — aucun choix de ce document n'est accepté tant que le Product Owner ne l'a pas validé |
+| Statut | **Accepté** le 15 novembre 2026 (`DECISIONS_LOG.md`, D-07) : ce document détaille les ADR 0001 à 0018 acceptés ; les points marqués **[O]** restent ouverts |
 | Sources | Cahier des charges consolidé v1.1, décisions produit v1.2 du 15 novembre 2026, ressources de `design/`, canevas Claude Design (17 planches en source), `HANDOFF.md` (propositions de conception, en partie périmées) |
-| Documents liés | `DATA_MODEL.md`, `TECH_STACK.md`, `IMPLEMENTATION_PLAN.md`, `OPEN_PRODUCT_DECISIONS.md`, `ADR/` |
+| Documents liés | `DATA_MODEL.md`, `TECH_STACK.md`, `IMPLEMENTATION_PLAN.md`, `OPEN_PRODUCT_DECISIONS.md`, `DECISIONS_LOG.md`, `ADR/` |
 
 ## 0. Conventions de lecture
 
 Chaque affirmation porte l'une de ces étiquettes :
 
 - **[V]** décision produit validée (cahier des charges v1.1 ou décisions v1.2) ;
-- **[R]** recommandation architecturale ou technique, à approuver ;
+- **[R]** recommandation architecturale ou technique, acceptée avec les ADR (D-01, D-07) ;
 - **[T]** détail technique restant à déterminer (mesure, essai sur appareil) ;
 - **[O]** décision produit encore ouverte, recensée dans `OPEN_PRODUCT_DECISIONS.md`.
 
@@ -134,7 +134,7 @@ Riverpod est proposé (ADR-0002).
 - **Lecture** : chaque repository expose des flux issus de Drift. Un fournisseur de flux par besoin d'écran (historique filtré, budgets d'une période, solde). Une écriture en base réémet automatiquement les flux concernés.
 - **État d'écran** : un contrôleur par formulaire ou par parcours (formulaire de transaction, éditeur de catégorie, saisie du PIN). L'état est immuable et décrit par des classes scellées.
 - **Jour courant** : un fournisseur `today` réémet au changement de jour et au retour au premier plan. Tous les agrégats en dépendent, ce qui fait basculer une opération planifiée en opération réalisée sans traitement de fond (§9).
-- **Injection** : les interfaces du domaine sont fournies par Riverpod et remplacées dans les tests.
+- **Injection** : les interfaces du domaine sont fournies par Riverpod et remplacées dans les tests. Leurs fournisseurs sont déclarés dans le domaine et branchés au démarrage (ADR-0019).
 - **Pas d'état global mutable** en dehors des fournisseurs.
 
 ## 6. Navigation **[R]**
@@ -161,7 +161,7 @@ Les transitions sont identiques sur iOS et Android **[V]**.
 - L'historique est chargé par pages (50 lignes, comme le propose le handoff) **[R]** : la liste reste fluide quel que soit le volume.
 - Aucune fonction ne dépend du réseau **[V]**. La seule exception possible est la reconnaissance vocale de certains appareils, traitée au §11.
 - **Préparation à la synchronisation [V comme contrainte]** : identifiants UUID, `created_at`, `updated_at`, suppression logique. Aucune file d'envoi, aucun identifiant d'appareil en V1.
-- **Sauvegardes du système [O]** : la sauvegarde automatique d'Android et la sauvegarde iCloud copient par défaut les fichiers de l'application hors de l'appareil. La promesse « données uniquement sur le téléphone » **[V]** suppose de les exclure. Recommandation et question en `OPEN_PRODUCT_DECISIONS.md` (N-11).
+- **Sauvegardes du système [V]** : la sauvegarde automatique d'Android et la sauvegarde iCloud copient par défaut les fichiers de l'application hors de l'appareil. Décision du 15 novembre 2026 (D-04, N-11 tranchée) : les données de Pandigo en sont exclues (Android : `allowBackup` et règles d'extraction des données ; iOS : exclusion des données sensibles des sauvegardes iCloud). La sauvegarde chiffrée de Pandigo est la méthode de sauvegarde de référence.
 
 ## 8. Transactions multidevises
 
@@ -222,7 +222,7 @@ Conséquences **[R]** (ADR-0006) :
 | Export CSV | Exclut la corbeille |
 | Synchronisation future | Une suppression physique efface l'information de suppression. La durée de conservation devra être revue le jour où la synchronisation sera conçue |
 
-Restent ouverts **[O]** (N-07) : l'écran de corbeille, et l'application de cette politique aux budgets.
+La même politique s'applique aux budgets supprimés **[V]** (D-16). Reste ouvert **[O]** (N-07) : l'écran de corbeille.
 
 ### 10.3 Cycle de vie des budgets
 
@@ -362,7 +362,7 @@ Conséquences **[R]** (ADR-0015) :
 
 ## 17. Versions minimales
 
-Hypothèses de travail : iOS 15 et Android 8.0 (API 26), non figées. Vérification faite le 15 novembre 2026 sur Flutter 3.44.6 et les archives des plugins :
+Minimums figés le 15 novembre 2026 (D-05) : iOS 15 et Android 8.0 (API 26). Vérification faite le 15 novembre 2026 sur Flutter 3.44.6 et les archives des plugins :
 
 | Composant | Minimum requis | iOS 15 / API 26 |
 |---|---|---|
@@ -380,7 +380,7 @@ Limites qui ne tiennent pas à la compilation :
 2. **Français hors ligne** : sur iOS comme sur Android, la présence du modèle français dépend de l'appareil et des langues téléchargées. Seul un essai sur appareils réels peut l'établir **[T]**.
 3. **Récupération du PIN par le code de l'appareil** : le comportement d'Android 8 à 10 est à vérifier sur appareil **[T]**.
 
-Aucune incompatibilité n'impose de relever les minimums. La décision à prendre est fonctionnelle (N-09, N-12), pas technique.
+Aucune incompatibilité n'impose de relever les minimums. La décision restante est fonctionnelle (N-09), pas technique.
 
 ## 18. Git Flow
 
@@ -395,8 +395,7 @@ Les règles font foi dans `CLAUDE.md` et dans les décisions v1.2 ; ADR-0018 les
 | `release/<version>` | `develop` | `main` et `develop` | Stabilisation, numéro de version |
 | `hotfix/<nom>` | `main` | `main` et `develop` | Correction urgente |
 
-- **État constaté** : branche `main`, aucun commit, aucun remote, aucun `.gitignore`. Rien n'a été modifié.
-- **Amorçage** : un commit initial sur `main` est techniquement nécessaire pour créer `develop`. C'est la seule exception à « aucun commit direct sur `main` » ; elle demande l'accord explicite du Product Owner.
+- **Amorçage (fait le 15 novembre 2026)** : commit initial sur `main`, seule exception à « aucun commit direct sur `main` », puis création de `develop`. `.gitignore`, `.gitattributes` et sources du canevas ajoutés par `feature/repository-setup`. Aucun remote.
 - **Fusions** : sans avance rapide, pour garder la trace des branches. Commits au format Conventional Commits.
 - **Changement d'architecture** : un ADR sur une branche `feature/`, commit `docs(architecture): …`, puis le code.
 - **Ressources volumineuses** et propositions de `.gitignore` et `.gitattributes` : ADR-0018.

@@ -1,0 +1,165 @@
+-- Schéma SQLite version 2 de Pandigo (docs/DATA_MODEL.md §2, ADR-0004 à 0010,
+-- ADR-0020 pour l'import de fichiers).
+--
+-- Conventions (DATA_MODEL.md §1) : UUID en texte ; montants entiers en unités
+-- mineures avec leur devise ; jour civil `AAAA-MM-JJ` et heure `HH:MM` locaux ;
+-- horodatages techniques en millisecondes UTC ; états portés par une date
+-- nullable. Tables STRICT : SQLite refuse une valeur du mauvais type.
+--
+-- Les messages de RAISE sont des codes techniques, jamais affichés : les
+-- repositories vérifient les mêmes règles avant d'écrire et renvoient un
+-- Failure ; les déclencheurs sont le dernier rempart.
+
+CREATE TABLE categories (
+  id TEXT NOT NULL PRIMARY KEY,
+  preset_key TEXT UNIQUE,
+  name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 24),
+  name_normalized TEXT NOT NULL CHECK (length(name_normalized) >= 1),
+  type TEXT NOT NULL CHECK (type IN ('expense', 'income')),
+  icon_key TEXT NOT NULL,
+  color_key TEXT NOT NULL,
+  is_favorite INTEGER NOT NULL DEFAULT 0 CHECK (is_favorite IN (0, 1)),
+  sort_order INTEGER NOT NULL,
+  archived_at INTEGER,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  UNIQUE (type, name_normalized)
+) STRICT AS CategoryRow;
+
+-- Le type d'une catégorie est immuable (§7.8, règle 11).
+CREATE TRIGGER categories_type_immutable
+BEFORE UPDATE OF type ON categories
+WHEN new.type <> old.type
+BEGIN
+  SELECT RAISE(ABORT, 'category_type_immutable');
+END;
+
+-- Lots de transactions importées d'un fichier (version 2, ADR-0020) : la
+-- source affichée dans le détail et l'annulation d'un import entier.
+CREATE TABLE import_batches (
+  id TEXT NOT NULL PRIMARY KEY,
+  file_name TEXT NOT NULL CHECK (length(file_name) >= 1),
+  format TEXT NOT NULL CHECK (format IN ('csv', 'xlsx', 'pdf')),
+  created_at INTEGER NOT NULL
+) STRICT AS ImportBatchRow;
+
+CREATE TABLE transactions (
+  id TEXT NOT NULL PRIMARY KEY,
+  type TEXT NOT NULL CHECK (type IN ('expense', 'income')),
+  amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+  currency_code TEXT NOT NULL CHECK (length(currency_code) = 3),
+  category_id TEXT NOT NULL REFERENCES categories (id),
+  description TEXT,
+  occurred_on TEXT NOT NULL
+    CHECK (occurred_on GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]'),
+  occurred_time TEXT NOT NULL
+    CHECK (occurred_time GLOB '[0-2][0-9]:[0-5][0-9]'),
+  source TEXT NOT NULL
+    CHECK (source IN ('manual', 'voice', 'notification', 'import')),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted_at INTEGER,
+  -- Lot d'import d'origine (version 2) ; NULL hors import.
+  import_batch_id TEXT REFERENCES import_batches (id)
+) STRICT AS TransactionRow;
+
+CREATE INDEX transactions_by_import_batch
+  ON transactions (import_batch_id) WHERE import_batch_id IS NOT NULL;
+
+CREATE INDEX transactions_active_by_date
+  ON transactions (occurred_on, occurred_time) WHERE deleted_at IS NULL;
+CREATE INDEX transactions_by_category ON transactions (category_id, occurred_on);
+CREATE INDEX transactions_deleted
+  ON transactions (deleted_at) WHERE deleted_at IS NOT NULL;
+
+-- Le type d'une transaction est celui de sa catégorie (§7.8, règle 1).
+CREATE TRIGGER transactions_type_matches_category_insert
+BEFORE INSERT ON transactions
+WHEN (SELECT type FROM categories WHERE id = new.category_id) <> new.type
+BEGIN
+  SELECT RAISE(ABORT, 'transaction_category_type_mismatch');
+END;
+
+CREATE TRIGGER transactions_type_matches_category_update
+BEFORE UPDATE OF type, category_id ON transactions
+WHEN (SELECT type FROM categories WHERE id = new.category_id) <> new.type
+BEGIN
+  SELECT RAISE(ABORT, 'transaction_category_type_mismatch');
+END;
+
+-- Solde initial : journal en ajout seul, une révision courante par devise
+-- (ADR-0009). Le montant est signé.
+CREATE TABLE opening_balance_revisions (
+  id TEXT NOT NULL PRIMARY KEY,
+  currency_code TEXT NOT NULL CHECK (length(currency_code) = 3),
+  amount_minor INTEGER NOT NULL,
+  created_at INTEGER NOT NULL,
+  superseded_at INTEGER
+) STRICT AS OpeningBalanceRevisionRow;
+
+CREATE UNIQUE INDEX opening_balance_current
+  ON opening_balance_revisions (currency_code) WHERE superseded_at IS NULL;
+
+CREATE TABLE budgets (
+  id TEXT NOT NULL PRIMARY KEY,
+  category_id TEXT NOT NULL REFERENCES categories (id),
+  period TEXT NOT NULL CHECK (period IN ('weekly', 'monthly')),
+  limit_minor INTEGER NOT NULL CHECK (limit_minor > 0),
+  currency_code TEXT NOT NULL CHECK (length(currency_code) = 3),
+  suspended_at INTEGER,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted_at INTEGER
+) STRICT AS BudgetRow;
+
+-- Au plus un budget par (catégorie, période) parmi les budgets non supprimés
+-- (§7.8, règle 6).
+CREATE UNIQUE INDEX budgets_one_per_category_period
+  ON budgets (category_id, period) WHERE deleted_at IS NULL;
+CREATE INDEX budgets_deleted ON budgets (deleted_at) WHERE deleted_at IS NOT NULL;
+
+-- Un budget ne porte que sur une catégorie de dépense (§7.8, règle 6).
+CREATE TRIGGER budgets_expense_category_insert
+BEFORE INSERT ON budgets
+WHEN (SELECT type FROM categories WHERE id = new.category_id) <> 'expense'
+BEGIN
+  SELECT RAISE(ABORT, 'budget_category_not_expense');
+END;
+
+CREATE TRIGGER budgets_expense_category_update
+BEFORE UPDATE OF category_id ON budgets
+WHEN (SELECT type FROM categories WHERE id = new.category_id) <> 'expense'
+BEGIN
+  SELECT RAISE(ABORT, 'budget_category_not_expense');
+END;
+
+-- Journal des révisions de budget, en ajout seul, lu par aucun écran en V1
+-- (D-17). Il disparaît avec son budget à la purge de la corbeille (D-16).
+CREATE TABLE budget_revisions (
+  id TEXT NOT NULL PRIMARY KEY,
+  budget_id TEXT NOT NULL REFERENCES budgets (id) ON DELETE CASCADE,
+  event TEXT NOT NULL
+    CHECK (event IN ('created', 'limit_changed', 'suspended', 'resumed', 'deleted', 'restored')),
+  limit_minor INTEGER NOT NULL CHECK (limit_minor > 0),
+  occurred_at INTEGER NOT NULL
+) STRICT AS BudgetRevisionRow;
+
+CREATE INDEX budget_revisions_by_budget ON budget_revisions (budget_id, occurred_at);
+
+CREATE TABLE settings (
+  "key" TEXT NOT NULL PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+) STRICT AS SettingRow;
+
+-- Suggestions de la détection Android (étape 14). Le texte de la notification
+-- n'est pas conservé. Une transaction purgée détache sa suggestion.
+CREATE TABLE payment_suggestions (
+  id TEXT NOT NULL PRIMARY KEY,
+  amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+  currency_code TEXT NOT NULL CHECK (length(currency_code) = 3),
+  source_package TEXT NOT NULL,
+  detected_at INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'accepted', 'ignored')),
+  transaction_id TEXT REFERENCES transactions (id) ON DELETE SET NULL
+) STRICT AS PaymentSuggestionRow;

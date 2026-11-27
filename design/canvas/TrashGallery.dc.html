@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pandigo — Corbeille</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2636px; height: 1000px; box-sizing: border-box; padding: 48px; background: #101016; font-family: Inter, system-ui, sans-serif; color: #F3F3F7; display: flex; gap: 40px">
+  <sc-for list="{{screens}}" as="sc" hint-placeholder-count="6">
+    <div style="display: flex; flex-direction: column; gap: 16px; flex: none">
+      <div style="display: flex; flex-direction: column; gap: 4px; height: 44px">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">{{sc.title}}</span>
+        <span style="font-size: 13px; color: #A3A3B3">{{sc.note}}</span>
+      </div>
+      <div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; border: 1px solid #2A2A36">
+        <dc-import name="Prototype" start="{{sc.start}}" platform="{{sc.platform}}" theme="{{sc.theme}}" hint-size="390px,844px"></dc-import>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2636,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      screens: [
+        { title: "Supprimer", note: "Depuis le détail, confirmation", start: "transaction-supprimer", platform: "Android", theme: "Sombre" },
+        { title: "Annuler la suppression", note: "Toast 5 s avec « Annuler »", start: "transaction-supprimee", platform: "Android", theme: "Sombre" },
+        { title: "Corbeille", note: "Restaurer une ou toutes", start: "corbeille", platform: "Android", theme: "Sombre" },
+        { title: "Vider la corbeille", note: "Suppression définitive", start: "corbeille-vider", platform: "Android", theme: "Sombre" },
+        { title: "Corbeille vide", note: "État vide", start: "corbeille-vide", platform: "Android", theme: "Sombre" },
+        { title: "Corbeille (clair)", note: "Mode clair", start: "corbeille", platform: "Android", theme: "Clair" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

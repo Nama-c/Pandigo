@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Indigo de la marque (design-tokens.json, color.brand.indigo). -->
+    <color name="ic_launcher_background">#5E55F2</color>
+    <!-- Fond sombre fixe de l'écran de lancement (DECISIONS_LOG D-11). -->
+    <color name="launch_background">#0A0A0F</color>
+</resources>

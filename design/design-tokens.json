@@ -2,8 +2,8 @@
   "$schema": "pandigo-design-tokens/v1",
   "meta": {
     "product": "Pandigo",
-    "version": "1.0.0",
-    "note": "Source de vérité des tokens. Les mêmes valeurs alimentent lib/core/theme/pandigo_tokens.dart. Unités : px logiques Flutter (dp)."
+    "version": "1.2.0",
+    "note": "Source de vérité des tokens, alignée sur design/canvas/Prototype.dc.html le 16 novembre 2026. lib/core/theme/pandigo_tokens.dart est généré à partir de ce fichier par tool/generate_tokens.dart : ne jamais le modifier à la main. Unités : px logiques Flutter (dp). Couleurs : #RRGGBB ou #RRGGBBAA."
   },
   "color": {
     "dark": {
@@ -42,7 +42,11 @@
       "toastBg": "#F3F3F7",
       "toastFg": "#0A0A0F",
       "skeleton": "#17171F",
-      "skeletonHighlight": "#24242F"
+      "skeletonHighlight": "#24242F",
+      "deco1": "#14141E",
+      "deco2": "#111119",
+      "categoryRest": "#4A4A5A",
+      "scrim": "#05050A8C"
     },
     "light": {
       "bg": "#F5F5F8",
@@ -80,35 +84,11 @@
       "toastBg": "#0E0E14",
       "toastFg": "#F5F5F8",
       "skeleton": "#ECECF2",
-      "skeletonHighlight": "#F7F7FA"
-    },
-    "category": {
-      "dark": {
-        "food": "#F59E5B",
-        "transport": "#4FA3F7",
-        "leisure": "#E66BA8",
-        "bills": "#3CC6B0",
-        "shopping": "#A78BFA",
-        "health": "#F4D35E",
-        "communication": "#8A93A6",
-        "income": "#57D9A3",
-        "rest": "#4A4A5A"
-      },
-      "light": {
-        "food": "#E0782A",
-        "transport": "#2F7FD6",
-        "leisure": "#CF4A8D",
-        "bills": "#169C86",
-        "shopping": "#7B5BE0",
-        "health": "#B8930A",
-        "communication": "#677085",
-        "income": "#14855A",
-        "rest": "#B4B4C2"
-      },
-      "tintOpacity": {
-        "iconBackground": 0.16,
-        "selectedTile": 0.12
-      }
+      "skeletonHighlight": "#F7F7FA",
+      "deco1": "#E9E9F0",
+      "deco2": "#EEEEF3",
+      "categoryRest": "#B4B4C2",
+      "scrim": "#05050A8C"
     },
     "brand": {
       "indigo": "#5E55F2",
@@ -117,7 +97,7 @@
       "white": "#FFFFFF"
     },
     "categoryPalette": {
-      "note": "Itération 03 : couleurs choisies pour les catégories (prédéfinies et personnalisées). Remplace l’association fixe catégorie → couleur ; stocker color_key en base.",
+      "note": "Palette de 11 couleurs, partagée par les catégories prédéfinies et personnalisées (spécification §5, DATA_MODEL.md §6). La base stocke la clé de couleur.",
       "dark": {
         "orange": "#F59E5B",
         "blue": "#4FA3F7",
@@ -143,6 +123,10 @@
         "indigo": "#5E55F2",
         "brown": "#9A6532",
         "slate": "#677085"
+      },
+      "tintOpacity": {
+        "iconBackground": 0.16,
+        "selectedTile": 0.12
       }
     }
   },
@@ -153,91 +137,208 @@
     },
     "numerals": "tabular (FontFeature.tabularFigures) sur tous les montants",
     "styles": {
-      "amountXL": {
-        "family": "display",
-        "size": 38,
-        "height": 1.05,
-        "weight": 600,
-        "letterSpacing": -0.76
-      },
+      "note": "height null : interligne propre à la police (« normal » en CSS). letterSpacingEm : espacement en em, converti en dp par le générateur. color : clé de couleur du thème.",
       "amountHero": {
         "family": "display",
         "size": 56,
-        "height": 1.0,
         "weight": 600,
-        "letterSpacing": -1.68
+        "height": 1.0,
+        "letterSpacingEm": -0.03,
+        "color": "text",
+        "tabular": true
+      },
+      "amountXL": {
+        "family": "display",
+        "size": 40,
+        "weight": 600,
+        "height": 1.05,
+        "letterSpacingEm": -0.02,
+        "color": "text",
+        "tabular": true
+      },
+      "wordmark": {
+        "family": "display",
+        "size": 44,
+        "weight": 600,
+        "height": 1.0,
+        "letterSpacingEm": -0.035,
+        "color": "text"
       },
       "titleLarge": {
         "family": "display",
         "size": 32,
-        "height": 1.25,
         "weight": 700,
-        "letterSpacing": -0.64
+        "height": 1.25,
+        "letterSpacingEm": -0.02,
+        "color": "text"
       },
-      "titleOnb": {
+      "titleOnboarding": {
         "family": "display",
         "size": 28,
-        "height": 1.15,
         "weight": 700,
-        "letterSpacing": -0.56
+        "height": 1.15,
+        "letterSpacingEm": -0.02,
+        "color": "text"
+      },
+      "titleScreen": {
+        "family": "display",
+        "size": 26,
+        "weight": 700,
+        "height": 1.2308,
+        "letterSpacingEm": -0.02,
+        "color": "text"
       },
       "titleMedium": {
         "family": "display",
         "size": 18,
-        "height": 1.3,
         "weight": 600,
-        "letterSpacing": 0
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text"
       },
       "amountMedium": {
         "family": "display",
         "size": 16,
-        "height": 1.3,
         "weight": 600,
-        "letterSpacing": 0
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text",
+        "tabular": true
+      },
+      "pinKey": {
+        "family": "display",
+        "size": 28,
+        "weight": 500,
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text",
+        "tabular": true
+      },
+      "keypad": {
+        "family": "display",
+        "size": 24,
+        "weight": 500,
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text",
+        "tabular": true
       },
       "body": {
         "family": "text",
         "size": 15,
-        "height": 1.47,
         "weight": 500,
-        "letterSpacing": 0
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text"
       },
       "bodyRegular": {
         "family": "text",
         "size": 15,
-        "height": 1.5,
         "weight": 400,
-        "letterSpacing": 0
+        "height": 1.5,
+        "letterSpacingEm": 0,
+        "color": "text3"
       },
       "subtle": {
         "family": "text",
         "size": 13,
-        "height": 1.38,
         "weight": 400,
-        "letterSpacing": 0
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text3"
       },
       "button": {
         "family": "text",
         "size": 16,
-        "height": 1.25,
         "weight": 600,
-        "letterSpacing": 0
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "onPrimary"
+      },
+      "segment": {
+        "family": "text",
+        "size": 14,
+        "weight": 500,
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text3"
+      },
+      "chip": {
+        "family": "text",
+        "size": 13,
+        "weight": 500,
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text2"
       },
       "overline": {
         "family": "text",
         "size": 11,
-        "height": 1.27,
         "weight": 600,
-        "letterSpacing": 0.88,
+        "height": null,
+        "letterSpacingEm": 0.08,
+        "color": "text3",
         "uppercase": true
       },
       "tabLabel": {
         "family": "text",
         "size": 10,
-        "height": 1.2,
         "weight": 500,
-        "letterSpacing": 0
+        "height": null,
+        "letterSpacingEm": 0,
+        "color": "text4"
       }
+    },
+    "weights": {
+      "display": [
+        500,
+        600,
+        700
+      ],
+      "text": [
+        400,
+        500,
+        600
+      ]
+    },
+    "scale": {
+      "note": "Les 22 tailles du prototype, sans regroupement (DECISIONS_LOG D-09). Une taille n'existe que pour la famille qui l'utilise.",
+      "text": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        22,
+        26
+      ],
+      "display": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        40,
+        44,
+        48,
+        56
+      ]
     }
   },
   "spacing": {
@@ -280,15 +381,24 @@
     "fab": 50,
     "progressBar": 8,
     "progressBarSummary": 10,
-    "ringGauge": 78,
+    "ringGauge": 46,
     "donut": 168
   },
   "elevation": {
-    "dark": "Aucune ombre : l’élévation se lit par la surface (bg → surface → surface2).",
+    "note": "Ombres CSS du prototype. En sombre, l'élévation des cartes se lit par la surface (bg → surface → surface2) ; toast, feuille et pastille d'interrupteur gardent leur ombre.",
+    "dark": {
+      "card": "none",
+      "segOn": "none",
+      "toast": "0 8px 24px rgba(0,0,0,0.30)",
+      "sheet": "0 -8px 30px rgba(0,0,0,0.25)",
+      "switchThumb": "0 1px 2px rgba(0,0,0,0.20)"
+    },
     "light": {
       "card": "0 1px 2px rgba(14,14,20,0.05)",
       "segOn": "0 1px 3px rgba(14,14,20,0.12)",
-      "toast": "0 8px 24px rgba(0,0,0,0.30)"
+      "toast": "0 8px 24px rgba(0,0,0,0.30)",
+      "sheet": "0 -8px 30px rgba(0,0,0,0.25)",
+      "switchThumb": "0 1px 2px rgba(0,0,0,0.20)"
     }
   },
   "motion": {
@@ -307,7 +417,8 @@
       "curve": "easeInOut"
     },
     "toast": {
-      "visibleMs": 2800
+      "visibleMs": 2800,
+      "withActionMs": 5000
     },
     "pinShake": {
       "durationMs": 420
@@ -317,9 +428,23 @@
     },
     "splash": {
       "arcDrawMs": 1100,
+      "autoAdvanceMs": 2200,
       "minVisibleMs": 1800
     },
-    "skeletonShimmerMs": 1300
+    "skeletonShimmerMs": 1300,
+    "spinner": {
+      "durationMs": 800,
+      "curve": "linear"
+    },
+    "toggle": {
+      "durationMs": 200,
+      "curve": "ease"
+    }
+  },
+  "state": {
+    "note": "Opacités d'état. pressed : retour au toucher du prototype (:active, 0,7). disabled : ligne désactivée du prototype (0,45), appliquée aussi aux boutons désactivés, que le prototype ne montre pas (proposition).",
+    "pressedOpacity": 0.7,
+    "disabledOpacity": 0.45
   },
   "budget": {
     "warnThreshold": 0.8,

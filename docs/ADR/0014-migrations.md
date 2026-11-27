@@ -1,6 +1,6 @@
 # ADR-0014 — Migrations du schéma et du format de sauvegarde
 
-- **Statut** : proposé
+- **Statut** : accepté par le Product Owner le 15 novembre 2026
 - **Date** : 15 novembre 2026
 
 ## Contexte

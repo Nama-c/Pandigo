@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Parents AppCompat : exigés par local_auth (feuille biométrique du
+         système, plantage sur Android 8 à 10 sinon, ADR-0012). -->
+    <!-- Thème de la fenêtre au démarrage du processus, identique en mode clair et
+         sombre du système : fond sombre fixe et logo (DECISIONS_LOG D-11).
+         Retiré dès que Flutter dessine sa première image. -->
+    <style name="LaunchTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <!-- Thème de la fenêtre derrière l'interface Flutter. -->
+    <style name="NormalTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+    </style>
+</resources>
