@@ -3,13 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/database/database_providers.dart';
 import '../core/time/time_providers.dart';
+import '../features/notifications/presentation/notification_coordinator.dart';
 import '../features/payment_detection/domain/payment_detection_providers.dart';
 import '../features/security/presentation/lock_controller.dart';
 
 /// Au retour au premier plan : relit le jour courant (ARCHITECTURE.md §5) et
 /// purge la corbeille si ce n'est pas encore fait aujourd'hui (ADR-0006).
 /// En quittant puis en revenant : le verrouillage automatique (§3.17). Au
-/// démarrage et à chaque retour : la relève des paiements détectés (§3.20).
+/// démarrage et à chaque retour : la relève des paiements détectés (§3.20)
+/// et les notifications (D-67).
 class AppLifecycleHooks extends ConsumerStatefulWidget {
   const AppLifecycleHooks({required this.child, super.key});
 
@@ -35,13 +37,17 @@ class _AppLifecycleHooksState extends ConsumerState<AppLifecycleHooks> {
           .appReturned(ref.read(clockProvider).now()),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(paymentDetectionSyncProvider).run().ignore();
+      if (!mounted) return;
+      ref.read(paymentDetectionSyncProvider).run().ignore();
+      ref.read(notificationCoordinatorProvider).start();
     });
   }
 
   void _onResume() {
     ref.invalidate(todayProvider);
     ref.read(paymentDetectionSyncProvider).run().ignore();
+    // Rappels reprogrammés (le jour a pu changer, D-67).
+    ref.read(notificationCoordinatorProvider).refresh().ignore();
     // Un échec est journalisé par la purge ; l'application continue.
     ref.read(trashPurgeProvider).runIfDue().ignore();
   }

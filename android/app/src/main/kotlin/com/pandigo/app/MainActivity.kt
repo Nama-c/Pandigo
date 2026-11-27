@@ -32,6 +32,16 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success(null)
                     }
                     "drain" -> result.success(PaymentNotificationQueue.drain(this))
+                    "setNotices" -> {
+                        val args = call.arguments as? Map<*, *>
+                        PaymentNotificationQueue.setNotices(
+                            this,
+                            args?.get("enabled") == true,
+                            args?.get("title") as? String,
+                            args?.get("body") as? String,
+                        )
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }

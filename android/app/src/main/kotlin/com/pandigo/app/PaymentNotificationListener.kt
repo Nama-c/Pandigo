@@ -1,14 +1,19 @@
 package com.pandigo.app
 
 import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
+import java.text.Normalizer
 
 /// Détection des paiements (étape 14, §3.20). Le service ne garde que les
 /// notifications des applications de paiement mobile de la liste D-58,
@@ -31,6 +36,27 @@ object PaymentNotificationQueue {
         "com.orange.myorange.osn",
         "com.djamo.app",
     )
+
+    /// Même filtre que `detectPayment` (payment_notification.dart) : un
+    /// paiement sortant en francs CFA, ni argent reçu, ni coffre (D-60).
+    private val outgoing = Regex(
+        "\\b(paiement|paye|payee|payer|achat|envoye|envoyee|envoi|transfert|" +
+            "transfere|retrait|retire|debit|debite|debitee|regle|reglement|facture)\\b",
+    )
+    private val incoming = Regex(
+        "\\b(avez recu|avez recue|recu de|recue de|reception|credite|creditee|" +
+            "depot|rembourse|remboursement|rechargement de votre compte)\\b",
+    )
+    private val internal = Regex("\\b(coffre|coffres|coffre-fort|epargne|tirelire)\\b")
+    private val amount = Regex(
+        "\\d\\s*(f\\s?cfa|cfa|xof|xaf|f)(?![a-z])|(?<![a-z])(f\\s?cfa|cfa|xof|xaf)\\s*\\d",
+    )
+
+    private const val CHANNEL = "pandigo_detection"
+    private const val NOTICE_ID = 3
+    private const val NOTICES = "notices"
+    private const val NOTICE_TITLE = "notice_title"
+    private const val NOTICE_BODY = "notice_body"
 
     private const val PREFS = "pandigo_payment_detection"
     private const val ENABLED = "enabled"
@@ -99,6 +125,59 @@ object PaymentNotificationQueue {
         )
         while (queue.length() > MAX_QUEUE) queue.remove(0)
         store.edit().putString(SEEN, seen.toString()).putString(QUEUE, queue.toString()).apply()
+        if (store.getBoolean(NOTICES, false) && looksLikePayment("$title\n$text")) {
+            notify(context, store.getString(NOTICE_TITLE, null), store.getString(NOTICE_BODY, null))
+        }
+    }
+
+    /// Notification « Paiement détecté » de Pandigo (D-67), activée dans
+    /// Paramètres › Notifications ; les textes viennent de l'application.
+    @Synchronized
+    fun setNotices(context: Context, enabled: Boolean, title: String?, body: String?) {
+        prefs(context).edit()
+            .putBoolean(NOTICES, enabled)
+            .putString(NOTICE_TITLE, title)
+            .putString(NOTICE_BODY, body)
+            .apply()
+        if (!enabled) {
+            context.getSystemService(NotificationManager::class.java)?.cancel(NOTICE_ID)
+        }
+    }
+
+    private fun looksLikePayment(raw: String): Boolean {
+        val text = Normalizer.normalize(raw.lowercase(), Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
+        return !incoming.containsMatchIn(text) &&
+            !internal.containsMatchIn(text) &&
+            outgoing.containsMatchIn(text) &&
+            amount.containsMatchIn(text)
+    }
+
+    private fun notify(context: Context, title: String?, body: String?) {
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        if (!manager.areNotificationsEnabled() || title == null || body == null) return
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL, title, NotificationManager.IMPORTANCE_DEFAULT),
+        )
+        val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
+            ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val tap = launch?.let {
+            PendingIntent.getActivity(
+                context,
+                NOTICE_ID,
+                it,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+        }
+        val notice = Notification.Builder(context, CHANNEL)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setAutoCancel(true)
+            .apply { if (tap != null) setContentIntent(tap) }
+            .build()
+        // Une seule notification, mise à jour : jamais une par paiement.
+        manager.notify(NOTICE_ID, notice)
     }
 
     /// Notifications en attente ; la file est vidée.

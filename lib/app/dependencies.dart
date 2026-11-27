@@ -16,6 +16,10 @@ import '../features/data_portability/data/backup_codec.dart';
 import '../features/data_portability/data/drift_backup_repository.dart';
 import '../features/data_portability/domain/backup_providers.dart';
 import '../features/data_portability/presentation/export_actions.dart';
+import '../features/notifications/data/drift_notifications_repository.dart';
+import '../features/notifications/data/system_local_notifier.dart';
+import '../features/notifications/domain/notifications_providers.dart';
+import '../features/notifications/domain/notifications_repository.dart';
 import '../features/payment_detection/data/android_notification_source.dart';
 import '../features/payment_detection/data/drift_payment_detection_repository.dart';
 import '../features/payment_detection/domain/payment_detection_providers.dart';
@@ -50,6 +54,7 @@ List<Override> pandigoOverrides({
   BackupCodec backupCodec = const BackupCodec(),
   SpeechRecognizer? speech,
   PaymentNotificationSource? notifications,
+  LocalNotifier? notifier,
 }) => [
   databaseProvider.overrideWithValue(database),
   diagnosticsLogProvider.overrideWithValue(log),
@@ -103,6 +108,8 @@ List<Override> pandigoOverrides({
         () => ref
             .read(paymentNotificationSourceProvider)
             .setListening(listening: false),
+        // Notifications programmées (D-67).
+        () => ref.read(localNotifierProvider).cancelAll(),
       ],
     ),
   ),
@@ -125,5 +132,22 @@ List<Override> pandigoOverrides({
   ),
   paymentNotificationSourceProvider.overrideWith(
     (ref) => notifications ?? AndroidNotificationSource(),
+  ),
+  notificationsRepositoryProvider.overrideWith(
+    (ref) => DriftNotificationsRepository(
+      ref.watch(databaseProvider),
+      clock: ref.watch(clockProvider),
+    ),
+  ),
+  localNotifierProvider.overrideWith(
+    (ref) =>
+        notifier ??
+        SystemLocalNotifier(
+          channelNames: {
+            NoticeChannel.budget: 'Budgets',
+            NoticeChannel.planned: 'Opérations à venir',
+            NoticeChannel.reminder: 'Rappel de saisie',
+          },
+        ),
   ),
 ];

@@ -4139,5 +4139,177 @@
   "plannedEmpty": "Aucune opération à venir.",
   "@plannedEmpty": {
     "description": "Écran « À venir » vide (après la dernière suppression)."
+  },
+  "noticeChannelBudget": "Budgets",
+  "@noticeChannelBudget": {
+    "description": "Canal Android des notifications de budget (D-67)."
+  },
+  "noticeChannelPlanned": "Opérations à venir",
+  "@noticeChannelPlanned": {
+    "description": "Canal Android des opérations planifiées (D-67)."
+  },
+  "noticeChannelReminder": "Rappel de saisie",
+  "@noticeChannelReminder": {
+    "description": "Canal Android du rappel quotidien (D-67)."
+  },
+  "noticeDetectionTitle": "Paiement détecté · à confirmer",
+  "@noticeDetectionTitle": {
+    "description": "Notification du service de détection (Android, D-67)."
+  },
+  "noticeDetectionBody": "Ouvrez Pandigo pour vérifier et ajouter la dépense. Rien n’est enregistré sans votre accord.",
+  "@noticeDetectionBody": {
+    "description": "Notification du service de détection : texte."
+  },
+  "noticeReminderTitle": "Vos dépenses du jour",
+  "@noticeReminderTitle": {
+    "description": "Rappel quotidien : titre (D-67)."
+  },
+  "noticeReminderBody": "Pensez à noter vos dépenses et revenus d’aujourd’hui dans Pandigo.",
+  "@noticeReminderBody": {
+    "description": "Rappel quotidien : texte."
+  },
+  "noticePlannedTitle": "Aujourd’hui",
+  "@noticePlannedTitle": {
+    "description": "Opération planifiée du jour : titre (D-67)."
+  },
+  "noticePlannedBody": "{title} · {amount}",
+  "@noticePlannedBody": {
+    "description": "Opération planifiée du jour : « Loyer · −75 000 FCFA ».",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noticePlannedFallback": "Opération planifiée",
+  "@noticePlannedFallback": {
+    "description": "Opération planifiée sans description ni catégorie connue."
+  },
+  "noticeBudgetWarnTitle": "Budget {category} bientôt atteint",
+  "@noticeBudgetWarnTitle": {
+    "description": "Budget à 80 % (D-67, Q-16).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeBudgetOverTitle": "Budget {category} dépassé",
+  "@noticeBudgetOverTitle": {
+    "description": "Budget à 100 % (D-67, Q-16).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeBudgetBody": "{percent} % consommés · {spent} sur {limit}",
+  "@noticeBudgetBody": {
+    "description": "Budget : texte de la notification.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNotifications": "Notifications",
+  "@settingsNotifications": {
+    "description": "E15 : ligne vers l’écran des notifications (D-67)."
+  },
+  "settingsNotificationsOn": "{count, plural, =1{1 activée} other{{count} activées}}",
+  "@settingsNotificationsOn": {
+    "description": "E15 : valeur de la ligne Notifications.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsNotificationsOff": "Désactivées",
+  "@settingsNotificationsOff": {
+    "description": "E15 : valeur de la ligne Notifications."
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Écran des notifications (D-67, non dessiné) : titre."
+  },
+  "notificationsInfo": "Toutes les notifications sont préparées sur votre téléphone, sans connexion. Le téléphone vous demandera l’autorisation la première fois.",
+  "@notificationsInfo": {
+    "description": "Écran des notifications : explication."
+  },
+  "notificationsBudget": "Budgets",
+  "@notificationsBudget": {
+    "description": "Interrupteur : budget à 80 % puis dépassé."
+  },
+  "notificationsBudgetSub": "À 80 % et en cas de dépassement",
+  "@notificationsBudgetSub": {
+    "description": "Sous-titre de l’interrupteur Budgets."
+  },
+  "notificationsBudgetNeedsAlerts": "Activez aussi « Alertes de budget » dans les Préférences.",
+  "@notificationsBudgetNeedsAlerts": {
+    "description": "Quand les alertes de budget sont coupées."
+  },
+  "notificationsDetection": "Paiements détectés",
+  "@notificationsDetection": {
+    "description": "Interrupteur : paiement repéré par la détection (Android)."
+  },
+  "notificationsDetectionSub": "Quand un paiement mobile est repéré",
+  "@notificationsDetectionSub": {
+    "description": "Sous-titre de l’interrupteur Paiements détectés."
+  },
+  "notificationsDetectionNeedsDetection": "La détection des paiements doit aussi être activée.",
+  "@notificationsDetectionNeedsDetection": {
+    "description": "Quand la détection est désactivée."
+  },
+  "notificationsPlanned": "Opérations à venir",
+  "@notificationsPlanned": {
+    "description": "Interrupteur : opération planifiée du jour."
+  },
+  "notificationsPlannedSub": "Le matin du jour prévu, vers 9 h",
+  "@notificationsPlannedSub": {
+    "description": "Sous-titre de l’interrupteur Opérations à venir."
+  },
+  "notificationsReminder": "Rappel de saisie",
+  "@notificationsReminder": {
+    "description": "Interrupteur : rappel quotidien."
+  },
+  "notificationsReminderSub": "Chaque soir, pour noter vos dépenses",
+  "@notificationsReminderSub": {
+    "description": "Sous-titre de l’interrupteur Rappel de saisie."
+  },
+  "notificationsReminderHour": "{hour} h",
+  "@notificationsReminderHour": {
+    "description": "Puce d’heure du rappel.",
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsReminderHourA11y": "Rappel à {hour} heures",
+  "@notificationsReminderHourA11y": {
+    "description": "Lecteur d’écran : puce d’heure du rappel.",
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDenied": "Notifications refusées · autorisez-les dans les réglages du téléphone",
+  "@notificationsDenied": {
+    "description": "Toast quand l’autorisation est refusée (D-67)."
+  },
+  "notificationsOpenSettings": "Réglages",
+  "@notificationsOpenSettings": {
+    "description": "Action du toast de refus : ouvre les réglages du téléphone."
   }
 }
