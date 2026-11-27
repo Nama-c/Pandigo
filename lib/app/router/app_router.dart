@@ -34,6 +34,7 @@ import '../../features/settings/presentation/settings_page.dart';
 import '../../features/statistics/presentation/statistics_page.dart';
 import '../../features/transactions/domain/transaction_prefill.dart';
 import '../../features/transactions/presentation/dashboard_cards.dart';
+import '../../features/transactions/presentation/planned_page.dart';
 import '../../features/transactions/presentation/transaction_detail_page.dart';
 import '../../features/transactions/presentation/transaction_form_page.dart';
 import '../../features/transactions/presentation/transactions_page.dart';
@@ -78,6 +79,9 @@ abstract final class AppRoutes {
 
   /// Corbeille (D-27).
   static const trash = '/trash';
+
+  /// Opérations à venir (D-65).
+  static const planned = '/planned';
 
   /// Import de transactions depuis un fichier (ADR-0020).
   static const import = '/import';
@@ -228,6 +232,11 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
             child: NewBudgetPage(period: budget.period, editing: budget),
           );
         },
+      ),
+      GoRoute(
+        path: AppRoutes.planned,
+        builder: (context, state) =>
+            PlannedPage(onOpen: (id) => openTransaction(context, id)),
       ),
       GoRoute(
         path: AppRoutes.trash,
@@ -407,6 +416,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               onOpen: (id) => openTransaction(context, id),
               onAdd: () => addTransaction(context),
               onOpenTrash: () => context.push(AppRoutes.trash),
+              onOpenPlanned: () => context.push(AppRoutes.planned),
               onImport: () => context.push(AppRoutes.import),
               onExport: () => exportHistory(context),
             ),

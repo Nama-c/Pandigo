@@ -4115,5 +4115,29 @@
         "type": "int"
       }
     }
+  },
+  "plannedTitle": "À venir",
+  "@plannedTitle": {
+    "description": "E06 et écran des opérations planifiées (D-65) : titre."
+  },
+  "plannedLineSub": "{count, plural, =1{1 opération} other{{count} opérations}} · prochaine : {date}",
+  "@plannedLineSub": {
+    "description": "E06 : sous-titre de la ligne « À venir » (D-65).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedInfo": "Ces opérations sont datées dans le futur. Elles ne comptent pas encore dans le solde, les budgets ni les statistiques, et deviennent réalisées seules à leur date.",
+  "@plannedInfo": {
+    "description": "Écran « À venir » : explication (ADR-0008, D-65)."
+  },
+  "plannedEmpty": "Aucune opération à venir.",
+  "@plannedEmpty": {
+    "description": "Écran « À venir » vide (après la dernière suppression)."
   }
 }
