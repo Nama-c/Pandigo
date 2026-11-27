@@ -13,7 +13,17 @@ final class AndroidNotificationSource implements PaymentNotificationSource {
   AndroidNotificationSource({bool? supported})
     : supported =
           supported ??
-          (!kIsWeb && defaultTargetPlatform == TargetPlatform.android);
+          (detectionBuilt &&
+              !kIsWeb &&
+              defaultTargetPlatform == TargetPlatform.android);
+
+  /// La version « site » de l'APK est compilée sans le service de détection
+  /// (D-68) : `--dart-define=PANDIGO_DETECTION=false`, avec
+  /// `-P pandigoSite=true` (tool/build_site_apk.sh).
+  static const detectionBuilt = bool.fromEnvironment(
+    'PANDIGO_DETECTION',
+    defaultValue: true,
+  );
 
   static const _channel = MethodChannel('pandigo/payment_detection');
 

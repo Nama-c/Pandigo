@@ -15,6 +15,10 @@ val keyProperties = Properties().apply {
 }
 val hasReleaseKey = keyProperties.getProperty("storeFile") != null
 
+// Version « site » (D-68) : sans le service d'écoute des notifications, que
+// Play Protect bloque hors Play Store. Voir tool/build_site_apk.sh.
+val siteBuild = (project.findProperty("pandigoSite") as String?) == "true"
+
 android {
     namespace = "com.pandigo.app"
     compileSdk = flutter.compileSdkVersion
@@ -45,6 +49,10 @@ android {
                 keyPassword = keyProperties.getProperty("keyPassword")
             }
         }
+    }
+
+    if (siteBuild) {
+        sourceSets.getByName("release").manifest.srcFile("src/site/AndroidManifest.xml")
     }
 
     buildTypes {
