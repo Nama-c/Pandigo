@@ -77,6 +77,7 @@ Ordre de priorité : ce registre et l'addendum v1.1 priment sur la spécificatio
 | D-63 | 27/11/2026 | Limite modifiée, budget repris | Une nouvelle limite s'applique tout de suite à la période en cours. Un budget repris compte toutes les dépenses de la période en cours, y compris celles faites pendant la suspension. Aucun historique de périodes affiché en V1 (le journal des révisions reste conservé, D-17). | N-06 tranchée ; `feature/budget-lifecycle` |
 | D-64 | 27/11/2026 | Corbeille des budgets | La corbeille existante (D-27) gagne une section « Budgets » sous les transactions : chaque budget se restaure (sauf si un autre budget a pris sa place) ; « Vider » efface aussi les budgets et leur journal, après confirmation. | N-07 tranchée pour l'écran ; `feature/budget-lifecycle` |
 | D-65 | 27/11/2026 | Opérations planifiées | En tête de l'historique (E06), une ligne « À venir » ouvre la liste des opérations planifiées, que l'on peut ouvrir, modifier et supprimer. Elles deviennent réalisées seules à leur date, sans confirmation (ADR-0008). | N-05 tranchée ; `feature/planned-operations` |
+| D-66 | 27/11/2026 | Orientation de l'écran | Portrait uniquement, sur Android et iOS (iPad compris, en plein écran) : la rotation est bloquée. | `feature/portrait-only` |
 
 Hypothèses annoncées le 16/11/2026 et non contestées, appliquées comme propositions (pas comme décisions) : un solde initial par devise, sans date d'effet (recommandation de N-08) ; montants en EUR et en USD affichés avec 2 décimales (saisie des centimes : D-26).
 
