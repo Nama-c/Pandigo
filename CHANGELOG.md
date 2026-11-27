@@ -2,6 +2,14 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la numérotation [SemVer](https://semver.org/lang/fr/). Les références D-xx renvoient à `docs/DECISIONS_LOG.md`.
 
+## [1.0.1] — 27 novembre 2026
+
+### Modifié
+- La version Android est signée avec la clé de publication de Pandigo (et non plus la clé de débogage) : les prochaines mises à jour pourront s'installer par-dessus celle-ci. L'application elle-même ne change pas.
+
+### Connu
+- Une installation de la 1.0.0 signée en débogage ne peut pas être mise à jour par la 1.0.1 : désinstallez-la d'abord, après une sauvegarde chiffrée si vous voulez garder vos données.
+
 ## [1.0.0] — 27 novembre 2026
 
 Première version publiée, pour Android 8.0 et plus et iOS 15 et plus.
@@ -32,4 +40,4 @@ Première version publiée, pour Android 8.0 et plus et iOS 15 et plus.
 
 ### Connu
 - Les identifiants Android de MTN MoMo, Moov Money et Free Money ne sont pas encore vérifiés : leurs notifications ne sont pas lues.
-- La version Android est encore signée avec la clé de débogage : une clé de publication est nécessaire avant le Play Store.
+- La version Android est encore signée avec la clé de débogage (corrigé en 1.0.1).
