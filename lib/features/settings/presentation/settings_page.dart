@@ -10,6 +10,7 @@ import '../../../core/time/time_providers.dart';
 import '../../../core/widgets/pdg_widgets.dart';
 import '../../categories/domain/category.dart';
 import '../../categories/domain/category_providers.dart';
+import '../../notifications/domain/notifications_providers.dart';
 import '../../payment_detection/domain/payment_detection_providers.dart';
 import '../../security/domain/security_providers.dart';
 import '../../security/domain/security_repository.dart';
@@ -57,6 +58,7 @@ class SettingsPage extends ConsumerWidget {
     required this.onExportDiagnostics,
     required this.onOpenSecurity,
     required this.onOpenPaymentDetection,
+    required this.onOpenNotifications,
     required this.onBackup,
     required this.onRestore,
     required this.onDataErased,
@@ -80,6 +82,9 @@ class SettingsPage extends ConsumerWidget {
 
   /// Détection des paiements (E24), Android uniquement.
   final VoidCallback onOpenPaymentDetection;
+
+  /// Notifications (D-67).
+  final VoidCallback onOpenNotifications;
 
   /// Sauvegarde chiffrée et restauration (ADR-0013, D-50).
   final VoidCallback onBackup;
@@ -107,6 +112,15 @@ class SettingsPage extends ConsumerWidget {
     final trash = ref.watch(_trashProvider).value ?? const [];
     final activeCount = ref.watch(_activeCountProvider).value ?? 0;
     final budgetAlerts = ref.watch(_budgetAlertsProvider).value;
+    final notices = ref.watch(notificationSettingsProvider).value;
+    final noticeCount = notices == null
+        ? 0
+        : [
+            notices.budget,
+            notices.detection && ref.watch(paymentDetectionSupportedProvider),
+            notices.planned,
+            notices.reminder,
+          ].where((on) => on).length;
     final detectionSupported = ref.watch(paymentDetectionSupportedProvider);
     final detectionEnabled = detectionSupported
         ? ref.watch(paymentDetectionEnabledProvider).value
@@ -218,7 +232,14 @@ class SettingsPage extends ConsumerWidget {
               : (enabled) => ref
                     .read(settingsRepositoryProvider)
                     .setBudgetAlertsEnabled(enabled: enabled),
+        ),
+        PdgSettingsRow(
+          label: l10n.settingsNotifications,
+          value: noticeCount == 0
+              ? l10n.settingsNotificationsOff
+              : l10n.settingsNotificationsOn(noticeCount),
           divider: detectionSupported,
+          onPressed: onOpenNotifications,
         ),
         // Android uniquement (§2, E15).
         if (detectionSupported)

@@ -18,6 +18,7 @@ import '../../features/dashboard/presentation/dashboard_page.dart';
 import '../../features/data_portability/presentation/backup_page.dart';
 import '../../features/data_portability/presentation/restore_page.dart';
 import '../../features/import/presentation/import_page.dart';
+import '../../features/notifications/presentation/notifications_page.dart';
 import '../../features/onboarding/presentation/intro_page.dart';
 import '../../features/onboarding/presentation/setup_page.dart';
 import '../../features/onboarding/presentation/splash_page.dart';
@@ -105,6 +106,9 @@ abstract final class AppRoutes {
 
   /// Détection des paiements (E24, Android uniquement).
   static const paymentDetection = '/settings/payment-detection';
+
+  /// Notifications (D-67).
+  static const notifications = '/settings/notifications';
 
   /// Code d'accès (E20), selon `?mode=setup|change|disable`.
   static String pin(PinFlowMode mode) => Uri(
@@ -252,6 +256,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           onExportDiagnostics: () => exportDiagnostics(context),
           onOpenSecurity: () => context.push(AppRoutes.security),
           onOpenPaymentDetection: () => openPaymentDetection(context),
+          onOpenNotifications: () => context.push(AppRoutes.notifications),
           onBackup: () => openBackup(context),
           onRestore: () => openRestore(context),
           // Tout est effacé : l'application repart comme au premier
@@ -288,6 +293,16 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           openPin: (mode) => openPinFlow(context, mode),
           openBiometric: ({required afterSetup}) =>
               openBiometricEnroll(context, afterSetup: afterSetup),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) => NotificationsPage(
+            // L'autorisation du système ne verrouille pas Pandigo au retour.
+            systemScreen: (body) =>
+                ref.read(lockControllerProvider.notifier).external(body),
+          ),
         ),
       ),
       GoRoute(

@@ -67,7 +67,7 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 | Q-13 | Historique des périodes de budget, report du non-dépensé | Voir N-06 | B |
 | Q-14 | Début de semaine réglable ? | Une clé de réglage | C |
 | Q-15 | Favorites modifiables après la configuration ? | Un écran | C |
-| Q-16 | Notifications locales de dépassement de budget ? | Une dépendance et une permission supplémentaires | C |
+| Q-16 | ~~Notifications locales de dépassement de budget ?~~ (tranchée : D-67) | Une dépendance et une permission supplémentaires | C |
 | Q-17 | ~~Thème par défaut~~ **Tranchée** : sombre (D-19) | Une valeur par défaut | — |
 | Q-18 | ~~Délai de verrouillage par défaut~~ (tranchée : D-44) | Une valeur par défaut | B |
 | Q-19 | ~~Temporisation après des PIN incorrects~~ (tranchée : D-43) | Paramètres de la politique d'essais | B |

@@ -138,8 +138,17 @@ void main() {
     await settle(tester);
   }
 
-  Future<void> tapText(WidgetTester tester, String text) =>
-      tap(tester, find.text(text).last);
+  Future<void> tapText(WidgetTester tester, String text) async {
+    // Paramètres est une liste paresseuse : faire défiler jusqu'à la ligne.
+    if (find.text(text).evaluate().isEmpty) {
+      await tester.scrollUntilVisible(
+        find.text(text),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+    }
+    await tap(tester, find.text(text).last);
+  }
 
   Future<void> expense(String description, int amount) =>
       DriftTransactionRepository(db, clock: clock).create(

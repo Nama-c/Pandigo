@@ -398,6 +398,12 @@ void main() {
   testWidgets('paramètres : apparence et accès à la corbeille', (tester) async {
     await launch(tester);
     await tap(tester, find.bySemanticsLabel('Paramètres'));
+    // Paramètres est une liste paresseuse.
+    await tester.scrollUntilVisible(
+      find.text('Vide'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Vide'), findsOneWidget);
     await tapText(tester, 'Clair');
     final theme = await tester.runAsync(
