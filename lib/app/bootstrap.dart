@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:clock/clock.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -21,6 +22,9 @@ import 'lifecycle.dart';
 /// migrations, purge de la corbeille, puis interface.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Portrait uniquement, sur les deux plateformes (D-66) ; le manifeste
+  // Android et l'Info.plist iOS le déclarent aussi, dès le lancement.
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   const clock = Clock();
   final support = await getApplicationSupportDirectory();
   final log = RotatingFileDiagnosticsLog(
