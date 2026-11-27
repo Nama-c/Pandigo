@@ -17,6 +17,7 @@ import '../../categories/domain/category_providers.dart';
 import '../../settings/domain/settings_providers.dart';
 import '../domain/amount_entry.dart';
 import '../domain/transaction.dart';
+import '../domain/transaction_prefill.dart';
 import '../domain/transaction_providers.dart';
 import 'category_display.dart';
 import 'category_picker_sheet.dart';
@@ -38,8 +39,17 @@ class TransactionFormPage extends ConsumerStatefulWidget {
   const TransactionFormPage({
     required this.onCreateCategory,
     this.editId,
+    this.prefill,
+    this.onDictate,
     super.key,
   });
+
+  /// Formulaire prérempli (saisie vocale, §4.4).
+  final TransactionPrefill? prefill;
+
+  /// Micro d'une nouvelle saisie : passe à la saisie vocale (§4.2) ; absent
+  /// si la dictée n'est pas disponible (D-52).
+  final VoidCallback? onDictate;
 
   /// Transaction à modifier ; `null` pour une nouvelle saisie.
   final String? editId;
@@ -71,12 +81,25 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
   Future<void> _load() async {
     final editId = widget.editId;
     final TransactionFormState initial;
+    final prefill = widget.prefill;
     if (editId == null) {
       final currency = await ref
           .read(settingsRepositoryProvider)
           .watchMainCurrency()
           .first;
-      initial = TransactionFormState.create(currency: currency, today: _today);
+      final amount = prefill?.amount;
+      initial = prefill == null
+          ? TransactionFormState.create(currency: currency, today: _today)
+          : TransactionFormState(
+              type: prefill.type,
+              entry: amount == null
+                  ? AmountEntry.empty(currency)
+                  : AmountEntry.of(amount),
+              date: prefill.date,
+              categoryId: prefill.categoryId,
+              description: prefill.description,
+              fromVoice: prefill.fromVoice,
+            );
     } else {
       final transaction = await ref
           .read(transactionRepositoryProvider)
@@ -207,6 +230,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
     final editing = ref.read(transactionFormControllerProvider)!.isEditing;
     final saved = await _controller.save(categoryId: categoryId);
     if (saved == null || !mounted) return;
+    final fromVoice = ref.read(transactionFormControllerProvider)!.fromVoice;
     final text = _toastFor(saved, editing, l10n, labels);
     // Statut du budget à partir de 80 % (§3.2) ; l'impact a été calculé
     // sur ce qui vient d'être enregistré.
@@ -229,7 +253,12 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
       ),
       _ => (text: text, tone: PdgToastTone.ok),
     };
-    Navigator.of(context).pop(message);
+    // « … par la voix » (prototype).
+    Navigator.of(context).pop<PdgToastMessage>(
+      fromVoice
+          ? (text: l10n.voiceSavedToast(message.text), tone: message.tone)
+          : message,
+    );
   }
 
   String _toastFor(
@@ -302,15 +331,14 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
             ),
           ),
         ),
-        if (form.isEditing)
+        if (form.isEditing || form.fromVoice || widget.onDictate == null)
           const SizedBox(width: PdgSize.touchMin)
         else
-          // Saisie vocale : étape ultérieure (D-25).
           PdgIconButton(
             icon: PdgUiIcon.mic,
             semanticLabel: l10n.formToVoice,
             iconColor: c.accent,
-            onPressed: null,
+            onPressed: widget.onDictate,
           ),
       ],
     );
@@ -418,6 +446,8 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
 
     final saveLabel = form.isEditing
         ? l10n.formSaveChanges
+        : form.fromVoice
+        ? (isExpense ? l10n.voiceConfirmExpense : l10n.voiceConfirmIncome)
         : (isExpense ? l10n.formSaveExpense : l10n.formSaveIncome);
 
     final content = <Widget>[

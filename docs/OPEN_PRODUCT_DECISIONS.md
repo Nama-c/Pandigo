@@ -45,12 +45,13 @@ Priorité : **A** bloque le modèle de données ou une étape proche · **B** bl
 | N-06 | B | Budgets : une modification de limite s'applique-t-elle à la période en cours ? Garde-t-on l'historique des périodes ? Que se passe-t-il à la reprise après suspension ? | Explicitement laissé ouvert par la décision sur les budgets | Journal des révisions conservé (D-17) ; rétroactivité, historique affiché et reprise restent ouverts |
 | N-07 | B | Corbeille : quel écran ? (tranchée pour les transactions : design fourni, D-27 ; la corbeille des budgets reste sans écran) ~~Un budget supprimé est-il lui aussi restaurable pendant 30 jours ?~~ (oui, D-16) La sauvegarde contient-elle la corbeille ? | La politique des 30 jours n'est validée que pour les transactions | Recommandation : la sauvegarde contient la corbeille |
 | N-08 | A | Solde initial : un seul, ou un par devise ? Apparaît-il dans l'historique ? Que signifie-t-il si l'utilisateur saisit ensuite des transactions antérieures ? | Conséquence directe de « devise d'origine » et de « dates passées » | Recommandation : un solde de départ par devise, sans date d'effet |
-| N-09 | A | Dictée sur Android 8 à 11 : la reconnaissance strictement locale n'y est pas garantie. Masquer « Dicter », ou accepter le moteur du système avec une information à l'utilisateur ? | Constat vérifié dans le plugin ; la décision validée interdit tout cloud non consenti | Recommandation : masquer « Dicter » quand la reconnaissance locale du français n'est pas confirmée |
+| N-09 | A | ~~Dictée sur Android 8 à 11 : la reconnaissance strictement locale n'y est pas garantie. Masquer « Dicter », ou accepter le moteur du système avec une information à l'utilisateur ?~~ (tranchée : D-52) | Constat vérifié dans le plugin ; la décision validée interdit tout cloud non consenti | Recommandation : masquer « Dicter » quand la reconnaissance locale du français n'est pas confirmée |
 | N-10 | B | ~~Phrase secrète : longueur ou règles minimales ? La restauration est-elle proposée dès la première utilisation, sur un nouvel appareil ?~~ (tranchée : D-47, D-48) | Une phrase faible affaiblit le chiffrement ; « restaurable sur un nouvel appareil » suppose un point d'entrée | Recommandation : proposer la restauration dès l'écran de bienvenue |
 | N-11 | ✅ Tranchée | Faut-il exclure les données de Pandigo des sauvegardes du système (iCloud, sauvegarde automatique d'Android) ? | Par défaut, ces mécanismes copient la base hors du téléphone, ce qui contredit « données uniquement sur l'appareil » | **Tranchée le 15/11/2026 (D-04)** : exclues ; la sauvegarde chiffrée de Pandigo est la méthode de référence |
 | N-12 | ✅ Tranchée | Versions minimales à figer : iOS 15 et Android 8.0 ? | Hypothèses de travail compatibles avec tous les composants vérifiés | **Tranchée le 15/11/2026 (D-05)** : iOS 15 et API 26 |
 | N-13 | A | Écrans à dessiner pour les décisions v1.1 et v1.2 (voir §4.2). Les icônes ne sont plus un manque : leur source est dans le canevas (§4.1) | Bloque l'interface de neuf fonctions validées, pas leur logique | — |
 | N-14 | ✅ Tranchée | Que versionner : les sources du canevas Design (17 fichiers, 0,4 Mo), `Pandigo.html` (14 Mo), `Pandigo.pdf` (11 Mo) ? | À décider avant le premier commit, car l'historique ne se réécrit pas sans autorisation | **Tranchée le 15/11/2026 (D-03)** : sources du canevas dans `design/canvas/` ; exports retirés du suivi, historique conservé |
+| N-15 | C | Dictée en v1.x : comment améliorer nettement la reconnaissance et la compréhension (phrases ambiguës, devise prononcée, plusieurs transactions, faible confiance, éventuel moteur en ligne avec consentement, ADR-0011) ? | La V1.0 est acceptée avec un parseur à règles (D-57) ; le Product Owner prévoit une amélioration importante après la V1.0 | À cadrer avant la version 1.x concernée ; un fournisseur en ligne demanderait un nouvel ADR |
 
 ## 3. Questions de la spécification toujours ouvertes
 
@@ -71,10 +72,10 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 | Q-19 | ~~Temporisation après des PIN incorrects~~ (tranchée : D-43) | Paramètres de la politique d'essais | B |
 | Q-20 | ~~Biométrie lancée automatiquement à l'ouverture ?~~ (tranchée : D-45) | Un comportement d'écran | C |
 | Q-21 | Libellés biométriques par plateforme | Textes | C |
-| Q-22 | Écrans de permission micro refusée | Écrans à dessiner | B |
-| Q-23 | Mots-clés du parseur et catégories par défaut | Données du parseur | B |
+| Q-22 | ~~Écrans de permission micro refusée~~ (tranchée : D-53) | Écrans à dessiner | B |
+| Q-23 | ~~Mots-clés du parseur et catégories par défaut~~ (tranchée : D-54) | Données du parseur | B |
 | Q-24 | Applications et formats de notification pris en charge | Module Android | B |
-| Q-25 | Phrases ambiguës, plusieurs transactions dans une phrase | Règles du parseur | B |
+| Q-25 | Phrases ambiguës, plusieurs transactions dans une phrase (plusieurs montants : D-55 ; faible confiance et devise prononcée : ouverts) | Règles du parseur | B |
 | Q-26 | Même nom de catégorie en dépense et en revenu | Aucune : l'unicité par type l'autorise déjà | C |
 | Q-27 | Budget d'une catégorie archivée | Une règle de requête | B |
 | Q-29 | ~~Budget hebdomadaire et mensuel sur la même catégorie : lequel afficher ?~~ (tranchée : le mensuel, sinon l’hebdomadaire, D-35) | Règle d'affichage | B |

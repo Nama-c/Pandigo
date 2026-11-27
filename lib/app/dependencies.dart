@@ -26,13 +26,17 @@ import '../features/settings/data/drift_settings_repository.dart';
 import '../features/settings/domain/settings_providers.dart';
 import '../features/transactions/data/drift_transaction_repository.dart';
 import '../features/transactions/domain/transaction_providers.dart';
+import '../features/voice/data/device_speech_recognizer.dart';
+import '../features/voice/domain/voice_providers.dart';
+import '../features/voice/domain/voice_session.dart';
 
 /// Branchements des fournisseurs déclarés dans le domaine sur leurs
 /// implémentations (ADR-0019). Une fonctionnalité nouvelle ajoute ici le sien.
 ///
 /// [secrets], [deviceAuth] et [hasher] remplacent le trousseau,
 /// `local_auth` et le hash de 150 000 itérations dans les tests ;
-/// [backupCodec], l'Argon2id de 64 Mio.
+/// [backupCodec], l'Argon2id de 64 Mio ; [speech], la reconnaissance
+/// vocale du système.
 List<Override> pandigoOverrides({
   required PandigoDatabase database,
   required DiagnosticsLog log,
@@ -40,6 +44,7 @@ List<Override> pandigoOverrides({
   DeviceAuth? deviceAuth,
   PinHasher hasher = const PinHasher(),
   BackupCodec backupCodec = const BackupCodec(),
+  SpeechRecognizer? speech,
 }) => [
   databaseProvider.overrideWithValue(database),
   diagnosticsLogProvider.overrideWithValue(log),
@@ -97,5 +102,8 @@ List<Override> pandigoOverrides({
       appInfo: ref.watch(appInfoReaderProvider),
       codec: backupCodec,
     ),
+  ),
+  speechRecognizerProvider.overrideWith(
+    (ref) => speech ?? DeviceSpeechRecognizer(),
   ),
 ];
