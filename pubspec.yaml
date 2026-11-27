@@ -2,7 +2,7 @@ name: pandigo
 description: "Pandigo — finances personnelles, hors ligne et locales."
 publish_to: 'none'
 
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.12.0
