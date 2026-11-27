@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/time/period.dart';
 import '../../core/widgets/pdg_widgets.dart';
 
+import '../../features/budgets/domain/budget.dart';
 import '../../features/budgets/presentation/budget_overview.dart';
 import '../../features/budgets/presentation/budgets_page.dart';
 import '../../features/budgets/presentation/new_budget_page.dart';
@@ -70,6 +71,10 @@ abstract final class AppRoutes {
     path: '/budget/new',
     queryParameters: {'period': period.name},
   ).toString();
+
+  /// Modification de la limite d'un budget (E13, D-62) ; le budget passe
+  /// en `extra`.
+  static const editBudget = '/budget/edit';
 
   /// Corbeille (D-27).
   static const trash = '/trash';
@@ -213,6 +218,16 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
                 PeriodKind.monthly,
           ),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.editBudget,
+        pageBuilder: (context, state) {
+          final budget = state.extra! as Budget;
+          return PdgSheetPage<NewBudgetOutcome>(
+            key: state.pageKey,
+            child: NewBudgetPage(period: budget.period, editing: budget),
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.trash,
@@ -401,6 +416,10 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
             (context) => BudgetsPage(
               onCreate: (period) =>
                   context.push<NewBudgetOutcome>(AppRoutes.newBudget(period)),
+              onEdit: (budget) => context.push<NewBudgetOutcome>(
+                AppRoutes.editBudget,
+                extra: budget,
+              ),
             ),
           ),
           _branch(AppRoutes.stats, (_) => const StatisticsPage()),

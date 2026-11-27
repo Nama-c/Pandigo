@@ -271,6 +271,45 @@ void main() {
       ]);
     });
 
+    test('vider la corbeille : budgets et journal effacés (D-64)', () async {
+      final kept = await create();
+      final trashed = await create(category: 'transport');
+      await repo.delete(trashed.id);
+      expect(await repo.emptyTrash(), 1);
+      expect(await repo.watchTrash(now: time.current).first, isEmpty);
+      expect(await journal(trashed.id), isEmpty);
+      expect(await journal(kept.id), ['created:10000']);
+      expect(
+        (await repo.watchUsage(PeriodKind.monthly, today: today).first)
+            .single
+            .budget
+            .id,
+        kept.id,
+      );
+    });
+
+    test(
+      'reprise : toutes les dépenses de la période comptent (D-63)',
+      () async {
+        final budget = await create();
+        await spend(2000);
+        await repo.suspend(budget.id);
+        // Dépense faite pendant la suspension.
+        await spend(3000);
+        await repo.resume(budget.id);
+        final [usage] = await repo
+            .watchUsage(PeriodKind.monthly, today: today)
+            .first;
+        expect(usage.spent, xof(5000));
+        // Nouvelle limite : tout de suite sur la période en cours (D-63).
+        await repo.changeLimit(budget.id, xof(4000));
+        final [changed] = await repo
+            .watchUsage(PeriodKind.monthly, today: today)
+            .first;
+        expect(changed.status, BudgetStatus.over);
+      },
+    );
+
     test('budget inconnu ou supprimé', () async {
       final budget = await create();
       await repo.delete(budget.id);
