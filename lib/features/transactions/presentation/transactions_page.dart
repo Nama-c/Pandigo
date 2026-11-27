@@ -6,6 +6,7 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/money/amount_format.dart';
 import '../../../core/money/money.dart';
 import '../../../core/theme/pandigo_theme.dart';
+import '../../../core/time/civil_date.dart';
 import '../../../core/time/time_providers.dart';
 import '../../../core/widgets/pdg_widgets.dart';
 import '../../categories/domain/category.dart';
@@ -24,6 +25,14 @@ final historyProvider = StreamProvider<List<Transaction>>((ref) {
   return ref.watch(transactionRepositoryProvider).watchHistory(today: today);
 });
 
+/// Opérations planifiées (datées après aujourd'hui), par date croissante
+/// (D-65, ADR-0008).
+final plannedProvider = StreamProvider<List<Transaction>>((ref) {
+  final today = ref.watch(todayProvider).value;
+  if (today == null) return const Stream.empty();
+  return ref.watch(transactionRepositoryProvider).watchPlanned(today: today);
+});
+
 /// Historique des transactions (E06) : recherche, filtres, totaux selon le
 /// filtre, groupes par jour. [onOpen] ouvre le détail (E07) ; [onAdd] ouvre
 /// la saisie (E08) depuis l'état vide.
@@ -32,6 +41,7 @@ class TransactionsPage extends ConsumerStatefulWidget {
     required this.onOpen,
     required this.onAdd,
     required this.onOpenTrash,
+    required this.onOpenPlanned,
     required this.onImport,
     required this.onExport,
     super.key,
@@ -42,6 +52,9 @@ class TransactionsPage extends ConsumerStatefulWidget {
 
   /// Ouvre la corbeille (D-27).
   final VoidCallback onOpenTrash;
+
+  /// Ouvre les opérations à venir (D-65).
+  final VoidCallback onOpenPlanned;
 
   /// Ouvre l'import d'un fichier (ADR-0020), depuis l'état vide.
   final VoidCallback onImport;
@@ -78,6 +91,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     final today = ref.watch(todayProvider).value;
     final history = ref.watch(historyProvider).value;
     final categories = ref.watch(categoriesByIdProvider).value ?? const {};
+    final planned = ref.watch(plannedProvider).value ?? const <Transaction>[];
 
     final view = buildHistory(
       history ?? const [],
@@ -133,6 +147,13 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           ],
         ),
       ),
+      // Opérations planifiées : à part, en tête (D-65).
+      if (planned.isNotEmpty && today != null)
+        _PlannedLine(
+          planned: planned,
+          today: today,
+          onPressed: widget.onOpenPlanned,
+        ),
       if (history != null && !view.isEmpty) _summary(context, view),
     ];
 
@@ -150,7 +171,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
       if (view.hasNoResult) _NoResult(onReset: _reset),
       if (today != null)
         for (final day in view.days)
-          _DayGroup(
+          HistoryDayGroup(
             day: day,
             label: labels.dayHeader(day.date, today: today),
             categories: categories,
@@ -231,13 +252,15 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   }
 }
 
-/// Un jour : en-tête avec le solde net, puis la carte de ses lignes.
-class _DayGroup extends StatelessWidget {
-  const _DayGroup({
+/// Un jour : en-tête avec le solde net, puis la carte de ses lignes (E06 et
+/// opérations à venir, D-65).
+class HistoryDayGroup extends StatelessWidget {
+  const HistoryDayGroup({
     required this.day,
     required this.label,
     required this.categories,
     required this.onOpen,
+    super.key,
   });
 
   final HistoryDay day;
@@ -295,6 +318,67 @@ class _DayGroup extends StatelessWidget {
       isIncome: transaction.type == FlowType.income,
       divider: divider,
       onPressed: () => onOpen(transaction.id),
+    );
+  }
+}
+
+/// Ligne « À venir » en tête de E06 (D-65, non dessinée) : carte touchable,
+/// « À venir », « 2 opérations · prochaine : 20 nov. », chevron.
+class _PlannedLine extends StatelessWidget {
+  const _PlannedLine({
+    required this.planned,
+    required this.today,
+    required this.onPressed,
+  });
+
+  final List<Transaction> planned;
+  final CivilDate today;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pdg;
+    final t = context.pdgText;
+    final l10n = AppLocalizations.of(context);
+    final next = DateLabels(
+      l10n,
+    ).shortDay(planned.first.occurredOn, today: today);
+    final subtitle = l10n.plannedLineSub(planned.length, next);
+    return PdgPressable(
+      onPressed: onPressed,
+      semanticLabel: '${l10n.plannedTitle}, $subtitle',
+      child: PdgCard(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: c.chipBg,
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: PdgIcon(PdgUiIcon.list, size: 18, color: c.chipFg),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.plannedTitle,
+                    style: t.text(PdgTextSize.s15, weight: 600),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(subtitle, style: t.subtle),
+                ],
+              ),
+            ),
+            PdgIcon(PdgUiIcon.chevronRight, size: 16, color: c.text4),
+          ],
+        ),
+      ),
     );
   }
 }
