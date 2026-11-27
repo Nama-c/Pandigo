@@ -6,6 +6,7 @@ import '../../../core/money/money.dart';
 import '../../../core/time/civil_date.dart';
 import '../../../core/time/time_providers.dart';
 import '../../categories/domain/category.dart';
+import '../../payment_detection/domain/payment_detection_providers.dart';
 import '../domain/amount_entry.dart';
 import '../domain/transaction.dart';
 import '../domain/transaction_providers.dart';
@@ -35,6 +36,8 @@ final class TransactionFormState {
     this.errorCount = 0,
     this.saving = false,
     this.fromVoice = false,
+    this.time,
+    this.suggestionId,
   });
 
   /// Nouvelle saisie : dépense par défaut, datée du jour.
@@ -79,6 +82,12 @@ final class TransactionFormState {
   /// Saisie dictée (mode `voice` de E09).
   final bool fromVoice;
 
+  /// Heure imposée (notification) ; `null` : l'heure de l'enregistrement.
+  final CivilTime? time;
+
+  /// Suggestion de paiement acceptée à l'enregistrement (§3.20).
+  final String? suggestionId;
+
   bool get isEditing => editing != null;
 
   /// Catégorie retenue parmi [active] (catégories actives du type, favorites
@@ -106,6 +115,8 @@ final class TransactionFormState {
     errorCount: errorCount ?? this.errorCount,
     saving: saving ?? this.saving,
     fromVoice: fromVoice,
+    time: time,
+    suggestionId: suggestionId,
   );
 }
 
@@ -185,10 +196,15 @@ class TransactionFormController extends Notifier<TransactionFormState?> {
       // d'origine.
       occurredTime:
           editing?.occurredTime ??
+          form.time ??
           CivilTime.fromDateTime(ref.read(clockProvider).now()),
       source:
           editing?.source ??
-          (form.fromVoice ? TransactionSource.voice : TransactionSource.manual),
+          (form.suggestionId != null
+              ? TransactionSource.notification
+              : form.fromVoice
+              ? TransactionSource.voice
+              : TransactionSource.manual),
     );
     final repository = ref.read(transactionRepositoryProvider);
     final result = editing == null
@@ -197,6 +213,13 @@ class TransactionFormController extends Notifier<TransactionFormState?> {
     if (!ref.mounted) return null;
     switch (result) {
       case Ok(:final value):
+        final suggestionId = form.suggestionId;
+        if (editing == null && suggestionId != null) {
+          await ref
+              .read(paymentDetectionRepositoryProvider)
+              .accept(suggestionId, value.id);
+          if (!ref.mounted) return null;
+        }
         state = _form.copyWith(saving: false);
         return value;
       case Err():

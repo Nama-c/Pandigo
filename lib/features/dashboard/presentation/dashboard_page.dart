@@ -49,6 +49,7 @@ class DashboardPage extends ConsumerStatefulWidget {
     required this.budgetAlerts,
     required this.spendingSplit,
     required this.recentTransactions,
+    this.suggestions,
     super.key,
   });
 
@@ -57,6 +58,10 @@ class DashboardPage extends ConsumerStatefulWidget {
   final DashboardSection budgetAlerts;
   final DashboardSection spendingSplit;
   final Widget recentTransactions;
+
+  /// Suggestions de paiement détecté (Android, §3.20), au-dessus de la carte
+  /// principale ; elles posent leur propre écart.
+  final Widget? suggestions;
 
   @override
   ConsumerState<DashboardPage> createState() => _DashboardPageState();
@@ -249,10 +254,15 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
       gap: 16,
       children: [
         ...header,
-        // Les alertes posent leur propre écart : elles peuvent être absentes.
+        // Les suggestions et les alertes posent leur propre écart : elles
+        // peuvent être absentes.
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [balanceCard, widget.budgetAlerts(_period)],
+          children: [
+            ?widget.suggestions,
+            balanceCard,
+            widget.budgetAlerts(_period),
+          ],
         ),
         widget.spendingSplit(_period),
         widget.recentTransactions,

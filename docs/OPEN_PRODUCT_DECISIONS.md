@@ -52,6 +52,7 @@ Priorité : **A** bloque le modèle de données ou une étape proche · **B** bl
 | N-13 | A | Écrans à dessiner pour les décisions v1.1 et v1.2 (voir §4.2). Les icônes ne sont plus un manque : leur source est dans le canevas (§4.1) | Bloque l'interface de neuf fonctions validées, pas leur logique | — |
 | N-14 | ✅ Tranchée | Que versionner : les sources du canevas Design (17 fichiers, 0,4 Mo), `Pandigo.html` (14 Mo), `Pandigo.pdf` (11 Mo) ? | À décider avant le premier commit, car l'historique ne se réécrit pas sans autorisation | **Tranchée le 15/11/2026 (D-03)** : sources du canevas dans `design/canvas/` ; exports retirés du suivi, historique conservé |
 | N-15 | C | Dictée en v1.x : comment améliorer nettement la reconnaissance et la compréhension (phrases ambiguës, devise prononcée, plusieurs transactions, faible confiance, éventuel moteur en ligne avec consentement, ADR-0011) ? | La V1.0 est acceptée avec un parseur à règles (D-57) ; le Product Owner prévoit une amélioration importante après la V1.0 | À cadrer avant la version 1.x concernée ; un fournisseur en ligne demanderait un nouvel ADR |
+| N-16 | C | « Poches » (version future) : suivre où se trouve l'argent (portefeuille Wave, coffre, Orange Money, espèces, banque) et les transferts entre poches, distincts des dépenses ? Effet sur le solde, l'historique, la détection et la sauvegarde ? | Demandé par le Product Owner le 27/11/2026 ; en V1, la détection ignore simplement les mouvements internes (D-60) | À concevoir après la V1.0 ; demandera un changement de schéma et sans doute un ADR |
 
 ## 3. Questions de la spécification toujours ouvertes
 
@@ -60,7 +61,7 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 | ID | Question | Effet technique | Priorité |
 |---|---|---|---|
 | Q-06 | L'heure d'une transaction est-elle modifiable ? | Un champ de formulaire | C |
-| Q-07 | Détection des doublons, notamment pour les notifications Android (tranchée pour l'import : D-34) | Une règle dans le repository, éventuellement un index | B |
+| Q-07 | Détection des doublons, notamment pour les notifications Android (tranchée pour l'import : D-34 ; pour la détection : D-59) | Une règle dans le repository, éventuellement un index | B |
 | Q-11 | ~~Format exact du CSV (colonnes, séparateur, encodage, période)~~ (tranchée : D-41) | Paramètres de l'export | B |
 | Q-12 | Navigation vers les périodes antérieures | Paramètre de période dans les requêtes, déjà prévu | B |
 | Q-13 | Historique des périodes de budget, report du non-dépensé | Voir N-06 | B |
@@ -74,7 +75,7 @@ Aucune ne remet en cause l'architecture. La colonne « Effet » indique ce qu'il
 | Q-21 | Libellés biométriques par plateforme | Textes | C |
 | Q-22 | ~~Écrans de permission micro refusée~~ (tranchée : D-53) | Écrans à dessiner | B |
 | Q-23 | ~~Mots-clés du parseur et catégories par défaut~~ (tranchée : D-54) | Données du parseur | B |
-| Q-24 | Applications et formats de notification pris en charge | Module Android | B |
+| Q-24 | ~~Applications et formats de notification pris en charge~~ (tranchée : D-58) | Module Android | B |
 | Q-25 | Phrases ambiguës, plusieurs transactions dans une phrase (plusieurs montants : D-55 ; faible confiance et devise prononcée : ouverts) | Règles du parseur | B |
 | Q-26 | Même nom de catégorie en dépense et en revenu | Aucune : l'unicité par type l'autorise déjà | C |
 | Q-27 | Budget d'une catégorie archivée | Une règle de requête | B |
