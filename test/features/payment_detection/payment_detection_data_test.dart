@@ -6,6 +6,7 @@ import 'package:pandigo/core/error/result.dart';
 import 'package:pandigo/core/money/money.dart';
 import 'package:pandigo/core/time/civil_date.dart';
 import 'package:pandigo/features/categories/domain/category.dart';
+import 'package:pandigo/features/payment_detection/data/android_notification_source.dart';
 import 'package:pandigo/features/payment_detection/data/drift_payment_detection_repository.dart';
 import 'package:pandigo/features/payment_detection/domain/payment_detection_providers.dart';
 import 'package:pandigo/features/payment_detection/domain/payment_detection_repository.dart';
@@ -79,6 +80,11 @@ void main() {
     sourcePackage: 'com.wave.personal',
     detectedAt: DateTime(2026, 11, 14, 13, 52),
   );
+
+  test('détection compilée par défaut ; la version site la retire (D-68)', () {
+    expect(AndroidNotificationSource.detectionBuilt, isTrue);
+    expect(AndroidNotificationSource(supported: false).supported, isFalse);
+  });
 
   group('DriftPaymentDetectionRepository', () {
     test('une même notification ne crée qu’une suggestion (D-59)', () async {

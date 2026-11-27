@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version « site » (D-68) : APK téléchargé depuis le site web. Play Protect
+     bloque l'installation hors Play Store d'une appli qui écoute les
+     notifications ; cette version retire donc le service de détection des
+     paiements. Fusionné seulement avec -P pandigoSite=true
+     (tool/build_site_apk.sh). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <service
+            android:name=".PaymentNotificationListener"
+            tools:node="remove" />
+    </application>
+</manifest>
