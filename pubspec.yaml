@@ -35,6 +35,7 @@ dependencies:
   local_auth: ^3.0.2
   cryptography: ^2.9.0
   cryptography_flutter: ^2.3.4
+  speech_to_text: ^7.5.0
 
 dev_dependencies:
   flutter_test:

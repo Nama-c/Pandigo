@@ -3535,5 +3535,245 @@
   "restoreWorking": "Restauration…",
   "@restoreWorking": {
     "description": "Restauration en cours (accessibilité) (D-50, proposition)"
+  },
+  "voiceTitle": "Saisie vocale",
+  "@voiceTitle": {
+    "description": "E10 : barre haute."
+  },
+  "voiceCancelA11y": "Annuler la saisie vocale",
+  "@voiceCancelA11y": {
+    "description": "E10 : fermer (accessibilité)."
+  },
+  "voiceToManualA11y": "Passer à la saisie manuelle",
+  "@voiceToManualA11y": {
+    "description": "E10 : clavier (accessibilité)."
+  },
+  "voiceListeningBadge": "Écoute · {time}",
+  "@voiceListeningBadge": {
+    "description": "E10 : écoute en cours, minuteur.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "voicePrompt": "Dites simplement ce que vous avez dépensé ou reçu.",
+  "@voicePrompt": {
+    "description": "E10 prêt : consigne."
+  },
+  "voiceExamples": "Par exemple",
+  "@voiceExamples": {
+    "description": "E10 prêt : surtitre des exemples."
+  },
+  "voiceExample1": "J’ai dépensé 3 500 francs pour le déjeuner avec mes collègues.",
+  "@voiceExample1": {
+    "description": "E10 : exemple."
+  },
+  "voiceExample2": "J’ai pris un taxi ce matin pour 2 000 francs.",
+  "@voiceExample2": {
+    "description": "E10 : exemple."
+  },
+  "voiceExample3": "J’ai reçu 150 000 francs pour mon projet freelance.",
+  "@voiceExample3": {
+    "description": "E10 : exemple."
+  },
+  "voiceExample4": "J’ai acheté des courses.",
+  "@voiceExample4": {
+    "description": "E10 : exemple."
+  },
+  "voiceExampleQuoted": "« {text} »",
+  "@voiceExampleQuoted": {
+    "description": "E10 : exemple entre guillemets.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceTapToSpeak": "Touchez pour parler",
+  "@voiceTapToSpeak": {
+    "description": "E10 prêt : légende du micro."
+  },
+  "voiceTapToStop": "Touchez pour terminer",
+  "@voiceTapToStop": {
+    "description": "E10 écoute : légende du bouton stop."
+  },
+  "voiceListeningEmpty": "Je vous écoute…",
+  "@voiceListeningEmpty": {
+    "description": "E10 écoute : aucun mot encore."
+  },
+  "voiceFinished": "Enregistrement terminé",
+  "@voiceFinished": {
+    "description": "E10 terminé."
+  },
+  "voiceAnalyzing": "Analyse de votre phrase…",
+  "@voiceAnalyzing": {
+    "description": "E10 analyse."
+  },
+  "voiceCancel": "Annuler",
+  "@voiceCancel": {
+    "description": "E10 : annuler."
+  },
+  "voiceStartA11y": "Commencer à parler",
+  "@voiceStartA11y": {
+    "description": "E10 : micro (accessibilité)."
+  },
+  "voiceStopA11y": "Arrêter l’enregistrement",
+  "@voiceStopA11y": {
+    "description": "E10 : stop (accessibilité)."
+  },
+  "voiceAnswerA11y": "Répondre à voix haute",
+  "@voiceAnswerA11y": {
+    "description": "E10 précision : micro (accessibilité)."
+  },
+  "voiceClarifyExpense": "Combien avez-vous dépensé ?",
+  "@voiceClarifyExpense": {
+    "description": "E10 précision (dépense)."
+  },
+  "voiceClarifyIncome": "Combien avez-vous reçu ?",
+  "@voiceClarifyIncome": {
+    "description": "E10 précision (revenu)."
+  },
+  "voiceClarifyMissed": "Je n’ai pas saisi de montant. Réessayez, par exemple « 8 000 francs ».",
+  "@voiceClarifyMissed": {
+    "description": "E10 précision : réponse sans montant."
+  },
+  "voiceClarifyType": "Saisir",
+  "@voiceClarifyType": {
+    "description": "E10 précision : formulaire prérempli."
+  },
+  "voiceErrNothingTitle": "Je n’ai rien entendu",
+  "@voiceErrNothingTitle": {
+    "description": "E10 erreur."
+  },
+  "voiceErrNothingBody": "Vérifiez que le micro n’est pas couvert, puis parlez juste après avoir touché le bouton.",
+  "@voiceErrNothingBody": {
+    "description": "E10 erreur."
+  },
+  "voiceErrNotTxTitle": "Je n’ai pas reconnu de transaction",
+  "@voiceErrNotTxTitle": {
+    "description": "E10 erreur."
+  },
+  "voiceErrNotTxBody": "La saisie vocale sert uniquement à enregistrer une dépense ou un revenu. Indiquez un montant, par exemple « 2 000 francs de taxi ».",
+  "@voiceErrNotTxBody": {
+    "description": "E10 erreur."
+  },
+  "voiceErrUnavailableTitle": "Dictée indisponible",
+  "@voiceErrUnavailableTitle": {
+    "description": "E10 : reconnaissance locale indisponible (D-52, proposition)."
+  },
+  "voiceErrUnavailableBody": "La reconnaissance du français sans connexion n’est pas disponible sur ce téléphone. Saisissez la transaction à la main.",
+  "@voiceErrUnavailableBody": {
+    "description": "E10 : reconnaissance locale indisponible (D-52, proposition)."
+  },
+  "voiceRetry": "Réessayer",
+  "@voiceRetry": {
+    "description": "E10 erreur : relancer l'écoute."
+  },
+  "voiceManual": "Saisir à la main",
+  "@voiceManual": {
+    "description": "E10 : saisie manuelle."
+  },
+  "voicePermTitle": "Micro non autorisé",
+  "@voicePermTitle": {
+    "description": "E10 : micro refusé (D-53, proposition)."
+  },
+  "voicePermBody": "Pandigo a besoin du micro pour la dictée. Autorisez-le dans les réglages du téléphone, ou saisissez la transaction à la main. Aucun enregistrement n’est conservé.",
+  "@voicePermBody": {
+    "description": "E10 : micro refusé (D-53, proposition)."
+  },
+  "voiceOpenSettings": "Ouvrir les réglages",
+  "@voiceOpenSettings": {
+    "description": "E10 : micro refusé (D-53)."
+  },
+  "voiceReviewTitle": "Vérification",
+  "@voiceReviewTitle": {
+    "description": "E10 vérification : titre."
+  },
+  "voiceReviewCancelA11y": "Annuler, ne rien enregistrer",
+  "@voiceReviewCancelA11y": {
+    "description": "E10 vérification : fermer (accessibilité)."
+  },
+  "voiceRestartA11y": "Recommencer la dictée",
+  "@voiceRestartA11y": {
+    "description": "E10 vérification : micro (accessibilité)."
+  },
+  "voiceAmountA11y": "Corriger le montant",
+  "@voiceAmountA11y": {
+    "description": "E10 vérification : montant (accessibilité)."
+  },
+  "voiceAmountHint": "Touchez le montant pour le corriger",
+  "@voiceAmountHint": {
+    "description": "E10 vérification : sous le montant."
+  },
+  "voiceFieldType": "Type",
+  "@voiceFieldType": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceFieldCategory": "Catégorie",
+  "@voiceFieldCategory": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceReason": "Déduit de « {keyword} »",
+  "@voiceReason": {
+    "description": "E10 vérification : raison de la catégorie.",
+    "placeholders": {
+      "keyword": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceAllCategories": "Toutes",
+  "@voiceAllCategories": {
+    "description": "E10 vérification : ouvrir le sélecteur E11."
+  },
+  "voiceFieldDescription": "Description",
+  "@voiceFieldDescription": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceFieldDate": "Date",
+  "@voiceFieldDate": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceDayBefore": "Avant-hier",
+  "@voiceDayBefore": {
+    "description": "E10 vérification : date."
+  },
+  "voiceFieldCurrency": "Devise",
+  "@voiceFieldCurrency": {
+    "description": "E10 vérification : champ."
+  },
+  "voiceNothingSaved": "Rien n’est enregistré avant votre confirmation.",
+  "@voiceNothingSaved": {
+    "description": "E10 vérification : mention."
+  },
+  "voiceEdit": "Modifier",
+  "@voiceEdit": {
+    "description": "E10 vérification : formulaire E09."
+  },
+  "voiceConfirmExpense": "Confirmer la dépense",
+  "@voiceConfirmExpense": {
+    "description": "E10 vérification : enregistrer."
+  },
+  "voiceConfirmIncome": "Confirmer le revenu",
+  "@voiceConfirmIncome": {
+    "description": "E10 vérification : enregistrer."
+  },
+  "voiceSeveralAmounts": "Une seule transaction à la fois : vérifiez le montant.",
+  "@voiceSeveralAmounts": {
+    "description": "E10 vérification : plusieurs montants dits (D-55)."
+  },
+  "voiceSavedToast": "{message} par la voix",
+  "@voiceSavedToast": {
+    "description": "Toast après une saisie vocale.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceCancelledToast": "Saisie vocale annulée · rien n’a été enregistré",
+  "@voiceCancelledToast": {
+    "description": "Toast après une saisie vocale abandonnée."
   }
 }

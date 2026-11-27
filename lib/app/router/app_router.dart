@@ -28,11 +28,14 @@ import '../../features/security/presentation/security_page.dart';
 import '../../features/settings/domain/settings_providers.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import '../../features/statistics/presentation/statistics_page.dart';
+import '../../features/transactions/domain/transaction_prefill.dart';
 import '../../features/transactions/presentation/dashboard_cards.dart';
 import '../../features/transactions/presentation/transaction_detail_page.dart';
 import '../../features/transactions/presentation/transaction_form_page.dart';
 import '../../features/transactions/presentation/transactions_page.dart';
 import '../../features/transactions/presentation/trash_page.dart';
+import '../../features/voice/domain/voice_providers.dart';
+import '../../features/voice/presentation/voice_page.dart';
 import '../shell/app_shell.dart';
 import 'backup_flows.dart';
 import 'budget_flows.dart';
@@ -54,6 +57,9 @@ abstract final class AppRoutes {
 
   /// Formulaire de transaction (E09), en création.
   static const newTransaction = '/transaction/new';
+
+  /// Saisie vocale (E10).
+  static const voiceEntry = '/transaction/voice';
 
   /// Nouveau budget (E13), sur une période (`?period=weekly|monthly`).
   static String newBudget(PeriodKind period) => Uri(
@@ -145,11 +151,36 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       // d'origine.
       GoRoute(
         path: AppRoutes.newTransaction,
-        pageBuilder: (context, state) => PdgSheetPage<PdgToastMessage>(
+        pageBuilder: (context, state) {
+          final prefill = state.extra as TransactionPrefill?;
+          return PdgSheetPage<Object>(
+            key: state.pageKey,
+            child: Consumer(
+              builder: (context, ref, _) => TransactionFormPage(
+                prefill: prefill,
+                onCreateCategory: (type, name) =>
+                    createCategoryFromEntry(context, type, name),
+                // Micro d'une nouvelle saisie : seulement si la dictée est
+                // possible (D-52).
+                onDictate:
+                    prefill == null &&
+                        (ref.watch(voiceAvailableProvider).value ?? false)
+                    ? () => Navigator.of(
+                        context,
+                      ).pop<Object>(const DictateRequested())
+                    : null,
+              ),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.voiceEntry,
+        pageBuilder: (context, state) => PdgSheetPage<VoiceResult>(
           key: state.pageKey,
-          child: TransactionFormPage(
-            onCreateCategory: (type, name) =>
-                createCategoryFromEntry(context, type, name),
+          child: VoicePage(
+            pickCategory: (type, selected) =>
+                pickCategoryFor(context, type, selected),
           ),
         ),
       ),

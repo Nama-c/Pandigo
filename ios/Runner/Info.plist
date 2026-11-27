@@ -72,5 +72,9 @@
 	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Face ID permet de déverrouiller Pandigo sans saisir votre code.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Le micro sert uniquement à dicter une dépense ou un revenu. Aucun enregistrement n’est conservé.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>La reconnaissance vocale de l’iPhone transforme votre phrase en texte, sur l’appareil, pour préremplir la transaction.</string>
 </dict>
 </plist>

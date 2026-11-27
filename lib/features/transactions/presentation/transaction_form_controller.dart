@@ -34,6 +34,7 @@ final class TransactionFormState {
     this.error,
     this.errorCount = 0,
     this.saving = false,
+    this.fromVoice = false,
   });
 
   /// Nouvelle saisie : dépense par défaut, datée du jour.
@@ -75,6 +76,9 @@ final class TransactionFormState {
   final int errorCount;
   final bool saving;
 
+  /// Saisie dictée (mode `voice` de E09).
+  final bool fromVoice;
+
   bool get isEditing => editing != null;
 
   /// Catégorie retenue parmi [active] (catégories actives du type, favorites
@@ -101,6 +105,7 @@ final class TransactionFormState {
     error: error == null ? this.error : error(),
     errorCount: errorCount ?? this.errorCount,
     saving: saving ?? this.saving,
+    fromVoice: fromVoice,
   );
 }
 
@@ -181,7 +186,9 @@ class TransactionFormController extends Notifier<TransactionFormState?> {
       occurredTime:
           editing?.occurredTime ??
           CivilTime.fromDateTime(ref.read(clockProvider).now()),
-      source: editing?.source ?? TransactionSource.manual,
+      source:
+          editing?.source ??
+          (form.fromVoice ? TransactionSource.voice : TransactionSource.manual),
     );
     final repository = ref.read(transactionRepositoryProvider);
     final result = editing == null

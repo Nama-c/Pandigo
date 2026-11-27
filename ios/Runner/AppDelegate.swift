@@ -1,4 +1,5 @@
 import Flutter
+import Speech
 import UIKit
 
 @main
@@ -13,6 +14,30 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PandigoPlatform") {
+      registerPlatformChannel(messenger: registrar.messenger())
+    }
+  }
+
+  /// Canal `pandigo/platform` : réglages de Pandigo dans le système (micro
+  /// refusé, D-53) et reconnaissance du français sur l'appareil (D-52).
+  private func registerPlatformChannel(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "pandigo/platform", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "openAppSettings":
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+          UIApplication.shared.open(url)
+        }
+        result(nil)
+      case "onDeviceSpeech":
+        let language = (call.arguments as? String) ?? "fr-FR"
+        let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language))
+        result(["available": recognizer?.supportsOnDeviceRecognition ?? false])
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
   }
 
   /// Exclut les données de Pandigo des sauvegardes iCloud et de l'ordinateur
