@@ -21,6 +21,9 @@ import 'package:pandigo/features/budgets/presentation/new_budget_page.dart';
 import 'package:pandigo/features/categories/data/drift_category_repository.dart';
 import 'package:pandigo/features/categories/domain/category.dart';
 import 'package:pandigo/features/categories/domain/category_providers.dart';
+import 'package:pandigo/features/payment_detection/data/android_notification_source.dart';
+import 'package:pandigo/features/payment_detection/data/drift_payment_detection_repository.dart';
+import 'package:pandigo/features/payment_detection/domain/payment_detection_providers.dart';
 import 'package:pandigo/features/security/data/secret_store.dart';
 import 'package:pandigo/features/security/data/stored_security_repository.dart';
 import 'package:pandigo/features/security/domain/security_providers.dart';
@@ -317,6 +320,12 @@ void main() {
         balanceRepositoryProvider.overrideWithValue(balance),
         securityRepositoryProvider.overrideWithValue(
           StoredSecurityRepository(const SystemSecretStore(), db, clock: clock),
+        ),
+        paymentDetectionRepositoryProvider.overrideWithValue(
+          DriftPaymentDetectionRepository(db, clock: clock),
+        ),
+        paymentNotificationSourceProvider.overrideWithValue(
+          AndroidNotificationSource(supported: false),
         ),
       ],
     );

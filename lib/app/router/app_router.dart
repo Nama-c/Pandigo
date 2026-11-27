@@ -20,6 +20,9 @@ import '../../features/import/presentation/import_page.dart';
 import '../../features/onboarding/presentation/intro_page.dart';
 import '../../features/onboarding/presentation/setup_page.dart';
 import '../../features/onboarding/presentation/splash_page.dart';
+import '../../features/payment_detection/domain/payment_detection_providers.dart';
+import '../../features/payment_detection/presentation/payment_detection_page.dart';
+import '../../features/payment_detection/presentation/suggestion_cards.dart';
 import '../../features/security/domain/security_providers.dart';
 import '../../features/security/presentation/biometric_enroll_page.dart';
 import '../../features/security/presentation/lock_controller.dart';
@@ -41,6 +44,7 @@ import 'backup_flows.dart';
 import 'budget_flows.dart';
 import 'category_flows.dart';
 import 'export_flows.dart';
+import 'payment_detection_flows.dart';
 import 'security_flows.dart';
 import 'sheet_page.dart';
 import 'transaction_flows.dart';
@@ -89,6 +93,9 @@ abstract final class AppRoutes {
 
   /// Confidentialité et sécurité (E19).
   static const security = '/settings/security';
+
+  /// Détection des paiements (E24, Android uniquement).
+  static const paymentDetection = '/settings/payment-detection';
 
   /// Code d'accès (E20), selon `?mode=setup|change|disable`.
   static String pin(PinFlowMode mode) => Uri(
@@ -220,6 +227,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           onExportHistory: () => exportHistory(context),
           onExportDiagnostics: () => exportDiagnostics(context),
           onOpenSecurity: () => context.push(AppRoutes.security),
+          onOpenPaymentDetection: () => openPaymentDetection(context),
           onBackup: () => openBackup(context),
           onRestore: () => openRestore(context),
           // Tout est effacé : l'application repart comme au premier
@@ -256,6 +264,19 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
           openPin: (mode) => openPinFlow(context, mode),
           openBiometric: ({required afterSetup}) =>
               openBiometricEnroll(context, afterSetup: afterSetup),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.paymentDetection,
+        pageBuilder: (context, state) => PdgSheetPage<PdgToastMessage>(
+          key: state.pageKey,
+          child: Consumer(
+            builder: (context, ref, _) => PaymentDetectionPage(
+              // Le réglage du système ne verrouille pas Pandigo au retour.
+              systemScreen: (body) =>
+                  ref.read(lockControllerProvider.notifier).external(body),
+            ),
+          ),
         ),
       ),
       GoRoute(
@@ -359,6 +380,10 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
                 onSeeAll: () => context.go(AppRoutes.transactions),
                 onAdd: () => addTransaction(context),
               ),
+              suggestions: PaymentSuggestionCards(
+                onAccept: (suggestion) =>
+                    acceptPaymentSuggestion(context, suggestion),
+              ),
             ),
           ),
           _branch(
@@ -409,9 +434,29 @@ void _enterHome(
   String message,
 ) {
   final overlay = rootNavigator.currentState?.overlay;
+  final detection = ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(paymentDetectionSupportedProvider);
   context.go(AppRoutes.home);
   if (overlay == null) return;
-  Timer(welcomeToastDelay, () => PdgToast.showOn(overlay, message));
+  Timer(welcomeToastDelay, () async {
+    // Android : la détection des paiements est proposée à la première
+    // ouverture (D-61), « Plus tard » possible ; son toast remplace alors
+    // celui de bienvenue.
+    final root = rootNavigator.currentContext;
+    final PdgToastMessage? answer = detection && root != null && root.mounted
+        ? await GoRouter.of(
+            root,
+          ).push<PdgToastMessage>(AppRoutes.paymentDetection)
+        : null;
+    if (!overlay.mounted) return;
+    PdgToast.showOn(
+      overlay,
+      answer?.text ?? message,
+      tone: answer?.tone ?? PdgToastTone.ok,
+    );
+  });
 }
 
 /// Splash (E01), puis : première utilisation → présentation ; sinon accueil.

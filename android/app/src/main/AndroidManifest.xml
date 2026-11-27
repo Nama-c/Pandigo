@@ -36,6 +36,18 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Détection des paiements (étape 14, §3.20) : facultative, activée
+             par l'utilisateur dans E24 via l'accès aux notifications. Seules
+             les applications de paiement mobile de la liste D-58 sont lues. -->
+        <service
+            android:name=".PaymentNotificationListener"
+            android:label="Pandigo"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

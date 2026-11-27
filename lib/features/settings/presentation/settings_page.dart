@@ -10,6 +10,7 @@ import '../../../core/time/time_providers.dart';
 import '../../../core/widgets/pdg_widgets.dart';
 import '../../categories/domain/category.dart';
 import '../../categories/domain/category_providers.dart';
+import '../../payment_detection/domain/payment_detection_providers.dart';
 import '../../security/domain/security_providers.dart';
 import '../../security/domain/security_repository.dart';
 import '../../transactions/domain/transaction.dart';
@@ -45,8 +46,8 @@ final _trashProvider = StreamProvider.autoDispose<List<Transaction>>(
 /// Paramètres (E15) : Général (devise, catégories, début de semaine),
 /// Apparence, Confidentialité (E19), Préférences (alertes de budget),
 /// Données (export CSV, import, corbeille, stockage, rapport de diagnostic)
-/// et « Effacer toutes les données ». La détection Android arrive à son
-/// étape (14).
+/// et « Effacer toutes les données ». Sur Android, Préférences a aussi la
+/// détection des paiements (E24).
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({
     required this.onOpenCategories,
@@ -55,6 +56,7 @@ class SettingsPage extends ConsumerWidget {
     required this.onExportHistory,
     required this.onExportDiagnostics,
     required this.onOpenSecurity,
+    required this.onOpenPaymentDetection,
     required this.onBackup,
     required this.onRestore,
     required this.onDataErased,
@@ -75,6 +77,9 @@ class SettingsPage extends ConsumerWidget {
 
   /// Confidentialité et sécurité (E19).
   final VoidCallback onOpenSecurity;
+
+  /// Détection des paiements (E24), Android uniquement.
+  final VoidCallback onOpenPaymentDetection;
 
   /// Sauvegarde chiffrée et restauration (ADR-0013, D-50).
   final VoidCallback onBackup;
@@ -102,6 +107,10 @@ class SettingsPage extends ConsumerWidget {
     final trash = ref.watch(_trashProvider).value ?? const [];
     final activeCount = ref.watch(_activeCountProvider).value ?? 0;
     final budgetAlerts = ref.watch(_budgetAlertsProvider).value;
+    final detectionSupported = ref.watch(paymentDetectionSupportedProvider);
+    final detectionEnabled = detectionSupported
+        ? ref.watch(paymentDetectionEnabledProvider).value
+        : null;
     final security = ref.watch(securityStateProvider).value;
     final bio = ref.watch(deviceSecurityProvider).value?.biometric;
     // Libellé biométrique (Q-21, proposition) : Face ID ou Touch ID sur iOS,
@@ -209,8 +218,19 @@ class SettingsPage extends ConsumerWidget {
               : (enabled) => ref
                     .read(settingsRepositoryProvider)
                     .setBudgetAlertsEnabled(enabled: enabled),
-          divider: false,
+          divider: detectionSupported,
         ),
+        // Android uniquement (§2, E15).
+        if (detectionSupported)
+          PdgSettingsRow(
+            label: l10n.settingsDetection,
+            subtitle: l10n.settingsDetectionSub,
+            value: detectionEnabled == true
+                ? l10n.settingsDetectionOn
+                : l10n.settingsDetectionOff,
+            divider: false,
+            onPressed: onOpenPaymentDetection,
+          ),
       ]),
       overline(l10n.settingsData),
       card([

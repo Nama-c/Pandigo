@@ -16,6 +16,10 @@ import '../features/data_portability/data/backup_codec.dart';
 import '../features/data_portability/data/drift_backup_repository.dart';
 import '../features/data_portability/domain/backup_providers.dart';
 import '../features/data_portability/presentation/export_actions.dart';
+import '../features/payment_detection/data/android_notification_source.dart';
+import '../features/payment_detection/data/drift_payment_detection_repository.dart';
+import '../features/payment_detection/domain/payment_detection_providers.dart';
+import '../features/payment_detection/domain/payment_detection_repository.dart';
 import '../features/security/data/local_device_auth.dart';
 import '../features/security/data/pin_hasher.dart';
 import '../features/security/data/secret_store.dart';
@@ -36,7 +40,7 @@ import '../features/voice/domain/voice_session.dart';
 /// [secrets], [deviceAuth] et [hasher] remplacent le trousseau,
 /// `local_auth` et le hash de 150 000 itérations dans les tests ;
 /// [backupCodec], l'Argon2id de 64 Mio ; [speech], la reconnaissance
-/// vocale du système.
+/// vocale du système ; [notifications], le service Android de détection.
 List<Override> pandigoOverrides({
   required PandigoDatabase database,
   required DiagnosticsLog log,
@@ -45,6 +49,7 @@ List<Override> pandigoOverrides({
   PinHasher hasher = const PinHasher(),
   BackupCodec backupCodec = const BackupCodec(),
   SpeechRecognizer? speech,
+  PaymentNotificationSource? notifications,
 }) => [
   databaseProvider.overrideWithValue(database),
   diagnosticsLogProvider.overrideWithValue(log),
@@ -92,7 +97,13 @@ List<Override> pandigoOverrides({
     (ref) => DataReset(
       ref.watch(databaseProvider),
       ref.watch(diagnosticsLogProvider),
-      also: [ref.watch(securityRepositoryProvider).eraseSecrets],
+      also: [
+        ref.watch(securityRepositoryProvider).eraseSecrets,
+        // La file du service Android et son activation (étape 14).
+        () => ref
+            .read(paymentNotificationSourceProvider)
+            .setListening(listening: false),
+      ],
     ),
   ),
   backupRepositoryProvider.overrideWith(
@@ -105,5 +116,14 @@ List<Override> pandigoOverrides({
   ),
   speechRecognizerProvider.overrideWith(
     (ref) => speech ?? DeviceSpeechRecognizer(),
+  ),
+  paymentDetectionRepositoryProvider.overrideWith(
+    (ref) => DriftPaymentDetectionRepository(
+      ref.watch(databaseProvider),
+      clock: ref.watch(clockProvider),
+    ),
+  ),
+  paymentNotificationSourceProvider.overrideWith(
+    (ref) => notifications ?? AndroidNotificationSource(),
   ),
 ];

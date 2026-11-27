@@ -3775,5 +3775,144 @@
   "voiceCancelledToast": "Saisie vocale annulée · rien n’a été enregistré",
   "@voiceCancelledToast": {
     "description": "Toast après une saisie vocale abandonnée."
+  },
+  "detectionCardTitle": "Paiement détecté · à confirmer",
+  "@detectionCardTitle": {
+    "description": "E05 : surtitre de la carte de suggestion (Android)."
+  },
+  "detectionCardSource": "Paiement mobile · {time}",
+  "@detectionCardSource": {
+    "description": "E05 : ligne de la suggestion, heure de la notification.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "detectionCardBody": "Repéré dans une notification. Rien n’est enregistré sans votre accord.",
+  "@detectionCardBody": {
+    "description": "E05 : texte de la carte de suggestion."
+  },
+  "detectionCardDuplicate": "Une dépense de {amount} existe déjà ce jour-là : vérifiez qu’il ne s’agit pas d’un doublon.",
+  "@detectionCardDuplicate": {
+    "description": "E05 : doublon possible (D-59), proposition.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "detectionCardA11y": "Paiement détecté de {amount}, à confirmer",
+  "@detectionCardA11y": {
+    "description": "E05 : lecteur d’écran, carte de suggestion.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "detectionIgnore": "Ignorer",
+  "@detectionIgnore": {
+    "description": "E05 : bouton de la carte de suggestion."
+  },
+  "detectionAccept": "Vérifier et ajouter",
+  "@detectionAccept": {
+    "description": "E05 : bouton de la carte de suggestion, ouvre E09 prérempli."
+  },
+  "detectionIgnoredToast": "Suggestion ignorée",
+  "@detectionIgnoredToast": {
+    "description": "Toast après « Ignorer » (§3.20)."
+  },
+  "detectionDescription": "Paiement mobile",
+  "@detectionDescription": {
+    "description": "E09 : description préremplie d’une suggestion (§3.20)."
+  },
+  "detectionBadge": "Android uniquement",
+  "@detectionBadge": {
+    "description": "E24 : badge."
+  },
+  "detectionBack": "Retour",
+  "@detectionBack": {
+    "description": "E24 : bouton retour (lecteur d’écran)."
+  },
+  "detectionDemoApp": "App de paiement mobile · 13:52",
+  "@detectionDemoApp": {
+    "description": "E24 : illustration, notification générique (sans marque)."
+  },
+  "detectionDemoBefore": "Paiement de ",
+  "@detectionDemoBefore": {
+    "description": "E24 : illustration, texte avant le montant."
+  },
+  "detectionDemoAmount": "3 500 F",
+  "@detectionDemoAmount": {
+    "description": "E24 : illustration, montant surligné."
+  },
+  "detectionDemoAfter": " effectué",
+  "@detectionDemoAfter": {
+    "description": "E24 : illustration, texte après le montant."
+  },
+  "detectionDemoChip": "Dépense proposée · à confirmer",
+  "@detectionDemoChip": {
+    "description": "E24 : illustration, pastille."
+  },
+  "detectionTitle": "Saisissez vos dépenses mobiles en un geste",
+  "@detectionTitle": {
+    "description": "E24 : titre."
+  },
+  "detectionBody": "Avec votre accord, Pandigo lit les notifications de paiement d’applis comme Wave ou Orange Money pour vous proposer la dépense correspondante.",
+  "@detectionBody": {
+    "description": "E24 : texte."
+  },
+  "detectionPromiseConfirm": "Rien n’est enregistré sans votre confirmation.",
+  "@detectionPromiseConfirm": {
+    "description": "E24 : engagement 1."
+  },
+  "detectionPromiseLocal": "Aucune connexion à vos comptes : Pandigo ne voit que le texte des notifications, traité sur votre téléphone.",
+  "@detectionPromiseLocal": {
+    "description": "E24 : engagement 2."
+  },
+  "detectionPromiseOff": "Désactivable à tout moment dans les paramètres.",
+  "@detectionPromiseOff": {
+    "description": "E24 : engagement 3."
+  },
+  "detectionAllow": "Autoriser l’accès aux notifications",
+  "@detectionAllow": {
+    "description": "E24 : bouton principal."
+  },
+  "detectionLater": "Plus tard",
+  "@detectionLater": {
+    "description": "E24 : bouton secondaire."
+  },
+  "detectionDisable": "Désactiver la détection",
+  "@detectionDisable": {
+    "description": "E24 : bouton quand la détection est activée."
+  },
+  "detectionEnabledToast": "Détection activée",
+  "@detectionEnabledToast": {
+    "description": "Toast après l’activation (le prototype ajoute une suggestion de démonstration)."
+  },
+  "detectionDisabledToast": "Détection désactivée",
+  "@detectionDisabledToast": {
+    "description": "Toast après la désactivation."
+  },
+  "detectionDeniedToast": "Accès aux notifications non accordé · la détection reste désactivée",
+  "@detectionDeniedToast": {
+    "description": "Toast quand l’utilisateur revient sans accorder l’accès (proposition)."
+  },
+  "settingsDetection": "Détection des paiements",
+  "@settingsDetection": {
+    "description": "E15 : ligne vers E24 (Android uniquement)."
+  },
+  "settingsDetectionSub": "Android · notifications de paiement mobile",
+  "@settingsDetectionSub": {
+    "description": "E15 : sous-titre de la ligne Détection des paiements."
+  },
+  "settingsDetectionOn": "Activée",
+  "@settingsDetectionOn": {
+    "description": "E15 : valeur de la ligne Détection des paiements."
+  },
+  "settingsDetectionOff": "Désactivée",
+  "@settingsDetectionOff": {
+    "description": "E15 : valeur de la ligne Détection des paiements."
   }
 }

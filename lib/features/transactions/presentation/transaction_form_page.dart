@@ -99,6 +99,8 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
               categoryId: prefill.categoryId,
               description: prefill.description,
               fromVoice: prefill.fromVoice,
+              time: prefill.time,
+              suggestionId: prefill.suggestionId,
             );
     } else {
       final transaction = await ref

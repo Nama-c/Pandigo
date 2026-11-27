@@ -14,6 +14,7 @@ import 'package:pandigo/core/time/time_providers.dart';
 import 'package:pandigo/core/widgets/pdg_widgets.dart';
 import 'package:pandigo/features/onboarding/presentation/intro_page.dart';
 import 'package:pandigo/features/onboarding/presentation/setup_page.dart';
+import 'package:pandigo/features/payment_detection/data/android_notification_source.dart';
 
 import '../core/database/test_database.dart';
 
@@ -37,7 +38,13 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          ...pandigoOverrides(database: db, log: MemoryDiagnosticsLog()),
+          // Sans la détection Android, proposée à part (D-61) :
+          // journey_detection_test.dart.
+          ...pandigoOverrides(
+            database: db,
+            log: MemoryDiagnosticsLog(),
+            notifications: AndroidNotificationSource(supported: false),
+          ),
           clockProvider.overrideWithValue(
             Clock.fixed(DateTime(2026, 11, 14, 12, 40)),
           ),
