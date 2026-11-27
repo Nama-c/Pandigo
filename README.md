@@ -23,7 +23,7 @@
 - **Budgets** hebdomadaires ou mensuels par catégorie, alerte à 80 % et au dépassement, sans jamais bloquer une saisie ; modification, suspension et corbeille.
 - **Tableau de bord et statistiques** : solde, revenus et dépenses de la période, répartition par catégorie, tendances du mois et de la semaine.
 - **Historique** avec recherche, filtres, opérations à venir et corbeille de 30 jours.
-- **Détection des paiements (Android)** : avec votre accord, Pandigo lit les notifications d'applis de paiement mobile (Wave, Orange Money, Djamo…) et propose la dépense à confirmer. Ce n'est pas une connexion bancaire.
+- **Détection des paiements (Android, version Play Store)** : avec votre accord, Pandigo lit les notifications d'applis de paiement mobile (Wave, Orange Money, Djamo…) et propose la dépense à confirmer. Ce n'est pas une connexion bancaire.
 - **Notifications locales** : budget atteint, paiement détecté, opération du jour, rappel du soir ; toutes désactivables.
 - **Confidentialité** : aucune inscription, aucun serveur. Code d'accès et biométrie facultatifs, sauvegarde chiffrée (Argon2id et AES-256-GCM) à garder où vous voulez, export CSV et import de relevés (CSV, Excel, PDF).
 - **Devises** : franc CFA (XOF, XAF), euro et dollar ; les montants de devises différentes ne sont jamais additionnés.
@@ -54,6 +54,8 @@ tool/check.sh                       # format, analyse statique et tous les tests
 flutter run                         # sur le téléphone ou le simulateur connecté
 flutter run -t lib/dev/catalog_main.dart   # catalogue des composants (développement)
 ```
+
+Deux APK Android sont produits avec la clé de publication : la version complète pour le Play Store (`flutter build apk --release`) et la version du site, sans la détection des paiements, que Play Protect bloquerait hors Play Store (`tool/build_site_apk.sh`).
 
 Les captures de ce fichier sont produites avec des données fictives :
 

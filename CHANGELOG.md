@@ -2,6 +2,14 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la numérotation [SemVer](https://semver.org/lang/fr/). Les références D-xx renvoient à `docs/DECISIONS_LOG.md`.
 
+## [1.0.2] — 27 novembre 2026
+
+### Ajouté
+- Deux APK Android, signés avec la même clé : `pandigo-1.0.2.apk` pour le site, installable depuis un navigateur, et `pandigo-1.0.2-complete.apk` avec la détection des paiements, destiné au Play Store (D-68).
+
+### Modifié
+- La version du site n'inclut pas la détection des paiements : Google Play Protect bloque l'installation hors Play Store des applis qui lisent les notifications. Tout le reste est identique.
+
 ## [1.0.1] — 27 novembre 2026
 
 ### Modifié
