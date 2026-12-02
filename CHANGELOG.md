@@ -2,6 +2,21 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la numérotation [SemVer](https://semver.org/lang/fr/). Les références D-xx renvoient à `docs/DECISIONS_LOG.md`.
 
+## [1.0.3] — 2 décembre 2026
+
+### Ajouté
+- Option « Vérifier les mises à jour » (Android, désactivée par défaut) : une fois par jour au plus, Pandigo regarde si une nouvelle version est publiée et l'annonce sur le tableau de bord. Elle est proposée à la première ouverture (D-70).
+
+### Modifié
+- Après deux ouvertures, « Dicter » lance l'écoute aussitôt, sans l'écran d'exemples (D-69).
+- La notification « Paiement détecté » disparaît dès qu'on ouvre Pandigo, même sans la toucher.
+- Icône des notifications plus grande dans la barre d'état.
+
+### Corrigé
+- Le contenu qui défile ne passe plus sous l'heure et les icônes du téléphone.
+- Le bouton « Toutes » de la vérification vocale ouvre bien la liste des catégories.
+- Dictée : « j'ai acheté 12 voitures à 5000 » donne 5 000 et non 12 ; les mots-clés sont reconnus au pluriel (« pains ») et la description reprend ce qui a été acheté (D-71).
+
 ## [1.0.2] — 27 novembre 2026
 
 ### Ajouté

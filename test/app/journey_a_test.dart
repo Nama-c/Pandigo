@@ -141,7 +141,10 @@ void main() {
     // E05 et toast de bienvenue.
     expect(find.text('Tableau de bord'), findsOneWidget);
     await tester.pump(welcomeToastDelay);
-    await tester.pump(const Duration(milliseconds: 300));
+    await settle(tester);
+    // Android : la vérification des mises à jour est proposée (D-70).
+    expect(find.text('Être prévenu des nouvelles versions ?'), findsOneWidget);
+    await tap(tester, 'Plus tard');
     expect(
       find.text('Budget Transport créé · bienvenue sur Pandigo'),
       findsOneWidget,
@@ -179,9 +182,13 @@ void main() {
     // Sombre tant que rien n'est choisi (D-19).
     expect(brightness(tester, find.text('Tableau de bord')), Brightness.dark);
     await tester.pump(welcomeToastDelay);
-    await tester.pump(const Duration(milliseconds: 300));
+    await settle(tester);
+    await tap(tester, 'Plus tard');
     expect(find.text('Bienvenue sur Pandigo'), findsOneWidget);
     expect(await tester.runAsync(() => db.select(db.budgets).get()), isEmpty);
+    // Refusée : l'application reste hors ligne (D-70).
+    final settings = await tester.runAsync(() => db.select(db.settings).get());
+    expect(settings!.where((s) => s.key == 'update_check_enabled'), isEmpty);
     await close(tester);
   });
 

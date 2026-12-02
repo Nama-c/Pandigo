@@ -15,6 +15,18 @@ abstract final class PandigoPlatform {
     }
   }
 
+  /// Ouvre [url] dans le navigateur (page de téléchargement, D-70) ; `false`
+  /// si rien n'a pu l'ouvrir.
+  static Future<bool> openUrl(String url) async {
+    try {
+      return await _channel.invokeMethod<bool>('openUrl', url) ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   /// Le français est-il reconnu sur l'appareil, sans réseau (D-52) ?
   /// Android : à partir de l'API 33, langue installée sur l'appareil ;
   /// iOS : `supportsOnDeviceRecognition`.

@@ -8,6 +8,7 @@ import '../../../core/money/money.dart';
 import '../../../core/theme/pandigo_theme.dart';
 import '../../../core/time/time_providers.dart';
 import '../../../core/widgets/pdg_widgets.dart';
+import '../../app_update/domain/app_update_providers.dart';
 import '../../categories/domain/category.dart';
 import '../../categories/domain/category_providers.dart';
 import '../../notifications/domain/notifications_providers.dart';
@@ -122,6 +123,8 @@ class SettingsPage extends ConsumerWidget {
             notices.reminder,
           ].where((on) => on).length;
     final detectionSupported = ref.watch(paymentDetectionSupportedProvider);
+    final updateSupported = ref.watch(updateCheckSupportedProvider);
+    final updateCheck = ref.watch(updateCheckStateProvider).value;
     final detectionEnabled = detectionSupported
         ? ref.watch(paymentDetectionEnabledProvider).value
         : null;
@@ -238,7 +241,7 @@ class SettingsPage extends ConsumerWidget {
           value: noticeCount == 0
               ? l10n.settingsNotificationsOff
               : l10n.settingsNotificationsOn(noticeCount),
-          divider: detectionSupported,
+          divider: detectionSupported || updateSupported,
           onPressed: onOpenNotifications,
         ),
         // Android uniquement (§2, E15).
@@ -249,8 +252,28 @@ class SettingsPage extends ConsumerWidget {
             value: detectionEnabled == true
                 ? l10n.settingsDetectionOn
                 : l10n.settingsDetectionOff,
-            divider: false,
+            divider: updateSupported,
             onPressed: onOpenPaymentDetection,
+          ),
+        // Android uniquement, désactivée par défaut (D-70).
+        if (updateSupported)
+          PdgSettingsRow.toggle(
+            label: l10n.settingsUpdateCheck,
+            subtitle: l10n.settingsUpdateCheckSub,
+            value: updateCheck?.enabled ?? false,
+            divider: false,
+            onChanged: updateCheck == null
+                ? null
+                : (enabled) async {
+                    await ref
+                        .read(appUpdateRepositoryProvider)
+                        .setEnabled(enabled: enabled);
+                    if (enabled) {
+                      await ref
+                          .read(appUpdateCheckProvider)
+                          .runIfDue(force: true);
+                    }
+                  },
           ),
       ]),
       overline(l10n.settingsData),

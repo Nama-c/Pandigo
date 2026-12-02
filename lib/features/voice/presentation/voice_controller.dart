@@ -73,6 +73,19 @@ class VoiceController extends Notifier<VoiceState> {
     today: CivilDate.today(ref.read(clockProvider)),
   );
 
+  /// Ouverture de E10 : l'écran d'exemples les [voiceIntroViews] premières
+  /// fois, puis l'écoute directement (D-69).
+  Future<void> open() async {
+    final settings = ref.read(settingsRepositoryProvider);
+    final seen = await settings.readVoiceIntroViews();
+    if (!ref.mounted) return;
+    if (showVoiceIntro(seen)) {
+      await settings.setVoiceIntroViews(seen + 1);
+      return;
+    }
+    await listen();
+  }
+
   /// Lance l'écoute ; [clarifying] : réponse à « Combien… ? ».
   Future<void> listen({VoiceParse? clarifying}) async {
     final session = ++_session;

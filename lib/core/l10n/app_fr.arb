@@ -4311,5 +4311,53 @@
   "notificationsOpenSettings": "Réglages",
   "@notificationsOpenSettings": {
     "description": "Action du toast de refus : ouvre les réglages du téléphone."
+  },
+  "settingsUpdateCheck": "Vérifier les mises à jour",
+  "@settingsUpdateCheck": {
+    "description": "E15, Préférences (Android, D-70) : interrupteur, désactivé par défaut."
+  },
+  "settingsUpdateCheckSub": "Une fois par jour, par Internet. Aucune donnée n’est envoyée.",
+  "@settingsUpdateCheckSub": {
+    "description": "E15 : sous-titre de « Vérifier les mises à jour » (D-70)."
+  },
+  "updateCardTitle": "Nouvelle version",
+  "@updateCardTitle": {
+    "description": "E05 : titre de la carte de mise à jour (D-70)."
+  },
+  "updateCardBody": "Pandigo {version} est disponible. Vous avez la version {current}.",
+  "@updateCardBody": {
+    "description": "E05 : texte de la carte de mise à jour (D-70).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "updateLater": "Plus tard",
+  "@updateLater": {
+    "description": "E05 : écarte cette version ; la suivante sera signalée (D-70)."
+  },
+  "updateDownload": "Télécharger",
+  "@updateDownload": {
+    "description": "E05 : ouvre la page de téléchargement dans le navigateur (D-70)."
+  },
+  "updateOpenFailed": "Impossible d’ouvrir le navigateur",
+  "@updateOpenFailed": {
+    "description": "E05 : toast si la page de téléchargement n'a pas pu s'ouvrir."
+  },
+  "updateOfferTitle": "Être prévenu des nouvelles versions ?",
+  "@updateOfferTitle": {
+    "description": "Première ouverture (Android, D-70) : titre de la proposition."
+  },
+  "updateOfferBody": "Une fois par jour, Pandigo regarde par Internet si une nouvelle version est sortie et vous l’annonce sur l’accueil. Aucune donnée n’est envoyée. Vous pourrez changer d’avis dans Paramètres.",
+  "@updateOfferBody": {
+    "description": "Première ouverture (D-70) : texte de la proposition."
+  },
+  "updateOfferAccept": "Activer",
+  "@updateOfferAccept": {
+    "description": "Première ouverture (D-70) : active la vérification des mises à jour."
   }
 }

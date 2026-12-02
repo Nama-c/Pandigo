@@ -39,10 +39,6 @@ final class VoiceCancelled extends VoiceResult {
   const VoiceCancelled();
 }
 
-/// Choix d'une catégorie dans le sélecteur E11 (« Toutes »).
-typedef VoicePickCategory =
-    Future<String?> Function(FlowType type, String? selectedId);
-
 /// Saisie vocale (E10, §4) : prêt, écoute, terminé, analyse, précision,
 /// erreur, micro refusé (D-53), vérification. Rien n'est enregistré sans
 /// confirmation explicite.
@@ -57,6 +53,19 @@ class VoicePage extends ConsumerStatefulWidget {
 
 class _VoicePageState extends ConsumerState<VoicePage> {
   VoiceController get _controller => ref.read(voiceControllerProvider.notifier);
+
+  /// Choix entre l'écran d'exemples et l'écoute directe (D-69) : rien n'est
+  /// montré d'ici là, pour ne pas faire clignoter les exemples.
+  bool _opening = true;
+
+  @override
+  void initState() {
+    super.initState();
+    // En cas d'échec de lecture, l'écran d'exemples reste le repli.
+    _controller.open().catchError((Object _) {}).whenComplete(() {
+      if (mounted) setState(() => _opening = false);
+    });
+  }
 
   Future<void> _close() async {
     final hadContent = _controller.hadContent;
@@ -236,11 +245,17 @@ class _VoicePageState extends ConsumerState<VoicePage> {
                 missed: false,
                 listening: recording,
               )
+            : _opening && state is VoiceReady
+            ? const SizedBox.shrink()
             : _ListenBody(state: state, onExample: _controller.listen);
         bottom = _Controls(
           level: level,
           recording: recording,
           button: switch (state) {
+            VoiceReady() when _opening => VoiceButton(
+              kind: VoiceButtonKind.busy,
+              semanticLabel: l10n.voiceStartA11y,
+            ),
             VoiceReady() => VoiceButton(
               kind: VoiceButtonKind.mic,
               semanticLabel: l10n.voiceStartA11y,
@@ -257,6 +272,7 @@ class _VoicePageState extends ConsumerState<VoicePage> {
             ),
           },
           caption: switch (state) {
+            VoiceReady() when _opening => '',
             VoiceReady() => l10n.voiceTapToSpeak,
             VoiceListening() => l10n.voiceTapToStop,
             _ => '',
