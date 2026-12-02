@@ -2,7 +2,7 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la numérotation [SemVer](https://semver.org/lang/fr/). Les références D-xx renvoient à `docs/DECISIONS_LOG.md`.
 
-## [Non publié]
+## [1.0.3] — 2 décembre 2026
 
 ### Ajouté
 - Option « Vérifier les mises à jour » (Android, désactivée par défaut) : une fois par jour au plus, Pandigo regarde si une nouvelle version est publiée et l'annonce sur le tableau de bord. Elle est proposée à la première ouverture (D-70).
