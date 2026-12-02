@@ -137,6 +137,13 @@ sealed class VoiceState {
   const VoiceState();
 }
 
+/// Nombre d'ouvertures de E10 qui montrent l'écran d'exemples (D-69) ;
+/// ensuite, « Dicter » lance l'écoute directement.
+const voiceIntroViews = 2;
+
+/// L'écran d'exemples est-il montré, déjà vu [seen] fois ?
+bool showVoiceIntro(int seen) => seen < voiceIntroViews;
+
 /// « Dites simplement ce que vous avez dépensé ou reçu. »
 final class VoiceReady extends VoiceState {
   const VoiceReady();

@@ -262,6 +262,8 @@ void main() {
     );
     // « Plus tard » : l'accueil et le toast de bienvenue, rien d'activé.
     await tapText(tester, 'Plus tard');
+    // Puis la vérification des mises à jour (D-70).
+    await tapText(tester, 'Plus tard');
     expect(find.text('Tableau de bord'), findsOneWidget);
     expect(find.text('Bienvenue sur Pandigo'), findsOneWidget);
     expect(source.requests, 0);
@@ -274,6 +276,7 @@ void main() {
     await launch(tester, firstUse: true);
     await skipOnboarding(tester);
     await tapText(tester, 'Autoriser l’accès aux notifications');
+    await tapText(tester, 'Plus tard');
     expect(source.listening, isTrue);
     expect(find.text('Tableau de bord'), findsOneWidget);
     expect(find.text('Détection activée'), findsOneWidget);

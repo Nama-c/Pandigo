@@ -21,6 +21,15 @@ import '../domain/voice_session.dart';
 import 'voice_display.dart';
 import 'voice_widgets.dart';
 
+/// Choix d'une catégorie dans le sélecteur E11 (« Toutes »), ouvert depuis
+/// [context], celui de l'écran de vérification (sous le navigateur).
+typedef VoicePickCategory =
+    Future<String?> Function(
+      BuildContext context,
+      FlowType type,
+      String? selectedId,
+    );
+
 /// Vérification (E10, §4.4) : citation de la phrase, type et montant en 48
 /// (toucher le montant ouvre E09), carte des champs (type, catégorie avec
 /// sa raison, description, date, devise), effet sur le budget, « Rien n'est
@@ -42,8 +51,7 @@ class VoiceReviewView extends ConsumerStatefulWidget {
   final VoidCallback onRestart;
   final ValueChanged<VoiceDraft> onEdit;
   final void Function(VoiceDraft Function(VoiceDraft draft)) onChange;
-  final Future<String?> Function(FlowType type, String? selectedId)
-  pickCategory;
+  final VoicePickCategory pickCategory;
   final ValueChanged<PdgToastMessage> onSaved;
 
   @override
@@ -254,6 +262,7 @@ class _VoiceReviewViewState extends ConsumerState<VoiceReviewView> {
                       ),
                       onPressed: () async {
                         final id = await widget.pickCategory(
+                          context,
                           draft.type,
                           categoryId,
                         );

@@ -16,6 +16,7 @@ final class FakeSettingsRepository implements SettingsRepository {
   Currency _currency = Currency.defaultCurrency;
   bool _onboarding = false;
   bool _alerts = true;
+  int voiceIntroViews = 0;
   final _changes = StreamController<void>.broadcast();
 
   Stream<T> _watch<T>(T Function() read) async* {
@@ -60,6 +61,12 @@ final class FakeSettingsRepository implements SettingsRepository {
     _alerts = enabled;
     _changes.add(null);
   }
+
+  @override
+  Future<int> readVoiceIntroViews() async => voiceIntroViews;
+
+  @override
+  Future<void> setVoiceIntroViews(int views) async => voiceIntroViews = views;
 }
 
 /// Lance l'application complète avec des réglages en mémoire.

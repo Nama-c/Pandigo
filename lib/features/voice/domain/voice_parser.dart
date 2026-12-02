@@ -223,9 +223,13 @@ VoiceParse parseVoice(
   // montant.
   final date = _dateOf(folded, today, spans);
   final dateSpans = spans.toList();
-  final amounts = findAmounts(text, currency)
+  final found = findAmounts(text, currency)
       .where((a) => !dateSpans.any((d) => a.start < d.end && d.start < a.end))
       .toList();
+  // « 12 voitures à 5 000 » : un nombre suivi d'un nom est une quantité, pas
+  // le montant, dès qu'un autre nombre peut l'être (D-71).
+  final prices = found.where((a) => !_isQuantity(folded, a.end)).toList();
+  final amounts = prices.isEmpty ? found : prices;
   final amount = amounts.isEmpty ? null : amounts.first;
   if (amount != null) {
     spans.add((
@@ -302,6 +306,27 @@ VoiceParse parseVoice(
     severalAmounts: amounts.length > 1,
     spans: spans..sort((a, b) => a.start.compareTo(b.start)),
   );
+}
+
+/// Mots qui, après un nombre, n'en font pas une quantité : devises,
+/// multiplicateurs, prépositions, articles, dates.
+const _afterAmountWords = {
+  'f', 'fr', 'frs', 'franc', 'francs', 'fcfa', 'cfa', 'xof', 'xaf', //
+  'euro', 'euros', 'eur', 'dollar', 'dollars', 'usd', //
+  'mille', 'million', 'millions', //
+  'a', 'au', 'aux', 'pour', 'de', 'du', 'des', 'd', 'le', 'la', 'les', 'l', //
+  'et', 'ou', 'en', 'chez', 'avec', 'sur', 'dans', 'par', 'ce', 'cette', //
+  'hier', 'avant', 'aujourd', 'aujourdhui', 'demain', 'mon', 'ma', //
+  'mes', 'son', 'sa', 'ses', 'un', 'une', 'qui', 'que', 'quand', 'puis', //
+};
+
+/// Le nombre qui finit en [end] est-il une quantité (« 12 voitures ») ?
+/// Oui s'il est suivi d'un mot qui n'est ni une devise, ni un mot de liaison.
+bool _isQuantity(String folded, int end) {
+  final next = RegExp(r'^\s+([a-z]+)').firstMatch(folded.substring(end));
+  if (next == null) return false;
+  final word = next.group(1)!;
+  return !_afterAmountWords.contains(word) && !_isNumberWord(word);
 }
 
 /// Montant d'une réponse à « Combien avez-vous dépensé ? » (précision).
@@ -562,15 +587,28 @@ String _description(
   if (description.isEmpty && keyword != null) {
     description = _keywordDescriptions[foldForVoice(keyword)] ?? keyword;
   }
+  // « j'ai acheté 12 voitures à 5 000 » : ce qui a été acheté (D-71).
+  if (description.isEmpty) {
+    final bought = RegExp(
+      r"\b(?:achet[ée]e?s?|pay[ée]e?s?|pris|offert)\s+(?:le |la |les |l'|un |une |des |du |mon |ma |mes )?"
+      r'(.+?)(?:\s+(?:à|a|pour|de)\s+\d.*|\s+\d[\d \u00A0\u202F.,]*\s*(?:francs?|fcfa|f)?\s*)?[.!?]*$',
+      caseSensitive: false,
+    ).firstMatch(text);
+    final object = bought?.group(1)?.trim() ?? '';
+    if (object.isNotEmpty && !RegExp(r'^\d+$').hasMatch(object)) {
+      description = object;
+    }
+  }
   if (description.isEmpty) return '';
   return description[0].toUpperCase() + description.substring(1);
 }
 
-/// Occurrence de [word] (déjà sans accents) comme mot entier dans [folded].
+/// Occurrence de [word] (déjà sans accents) comme mot entier dans [folded],
+/// au pluriel aussi (« pains », « gâteaux », D-71).
 Match? _wordMatch(String folded, String word) {
   if (word.isEmpty) return null;
   return RegExp(
-    '(?<![a-z0-9])${RegExp.escape(word)}(?![a-z0-9])',
+    '(?<![a-z0-9])${RegExp.escape(word)}(?:s|x)?(?![a-z0-9])',
   ).firstMatch(folded);
 }
 

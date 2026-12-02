@@ -274,4 +274,41 @@ void main() {
       expect(at(VoiceSpanKind.category), 'freelance');
     });
   });
+
+  group('quantités (retour PO du 02/12, D-71)', () {
+    test('« 12 voitures à 5000 » : 5 000, sans alerte', () {
+      final r = parse("j'ai acheté 12 voitures à 5000");
+      expect(r.amount, xof(5000));
+      expect(r.severalAmounts, isFalse);
+      expect(r.description, '12 voitures');
+    });
+
+    test('« 2 pains à 500 francs » : 500, catégorie Alimentation', () {
+      final r = parse("j'ai acheté 2 pains à 500 francs");
+      expect(r.amount, xof(500));
+      expect(r.categoryId, 'food');
+      expect(r.severalAmounts, isFalse);
+    });
+
+    test('« 3 kilos de riz 4500 » : 4 500', () {
+      final r = parse('3 kilos de riz 4500');
+      expect(r.amount, xof(4500));
+    });
+
+    test('un seul nombre suivi d’un nom reste le montant', () {
+      expect(parse('2000 taxi').amount, xof(2000));
+    });
+
+    test('deux prix restent signalés', () {
+      final r = parse('taxi 1500 et bus 500');
+      expect(r.amount, xof(1500));
+      expect(r.severalAmounts, isTrue);
+    });
+
+    test('« payé 5 mille pour le loyer » inchangé', () {
+      final r = parse("j'ai payé 5 mille pour le loyer");
+      expect(r.amount, xof(5000));
+      expect(r.description, 'Loyer');
+    });
+  });
 }

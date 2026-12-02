@@ -183,6 +183,50 @@ void main() {
     await close(tester);
   });
 
+  testWidgets(
+    'les exemples deux fois, puis « Dicter » écoute aussitôt (D-69)',
+    (tester) async {
+      await launch(tester);
+      for (var i = 0; i < 2; i++) {
+        await openVoice(tester);
+        expect(find.text('Touchez pour parler'), findsOneWidget);
+        await tap(tester, find.bySemanticsLabel('Annuler la saisie vocale'));
+      }
+      await tap(tester, find.bySemanticsLabel('Ajouter une transaction'));
+      await tapText(tester, 'Dicter');
+      expect(
+        find.text('Dites simplement ce que vous avez dépensé ou reçu.'),
+        findsNothing,
+      );
+      expect(find.text('Touchez pour terminer'), findsOneWidget);
+      await close(tester);
+    },
+  );
+
+  testWidgets('vérification : « Toutes » ouvre E11 et change la catégorie', (
+    tester,
+  ) async {
+    speech.phrases.add('J’ai dépensé 3 500 francs pour le déjeuner.');
+    await launch(tester);
+    await openVoice(tester);
+    await dictate(tester, 'Commencer à parler');
+    expect(find.text('Vérification'), findsOneWidget);
+    await tapText(tester, 'Toutes');
+    expect(find.text('Choisir une catégorie'), findsOneWidget);
+    await tap(tester, find.text('Éducation').last);
+    expect(find.text('Choisir une catégorie'), findsNothing);
+    await tapText(tester, 'Confirmer la dépense');
+    final rows = await tester.runAsync(() => db.select(db.transactions).get());
+    final categories = await tester.runAsync(
+      () => db.select(db.categories).get(),
+    );
+    final education = categories!.singleWhere(
+      (cat) => cat.presetKey == 'education',
+    );
+    expect(rows!.single.categoryId, education.id);
+    await close(tester);
+  });
+
   testWidgets('précision : répondre, puis « Modifier » vers E09', (
     tester,
   ) async {

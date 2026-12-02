@@ -4,9 +4,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/pandigo_theme.dart';
 import '../../core/time/period.dart';
 import '../../core/widgets/pdg_widgets.dart';
 
+import '../../features/app_update/domain/app_update_providers.dart';
+import '../../features/app_update/presentation/update_card.dart';
+import '../../features/app_update/presentation/update_offer_sheet.dart';
 import '../../features/budgets/domain/budget.dart';
 import '../../features/budgets/presentation/budget_overview.dart';
 import '../../features/budgets/presentation/budgets_page.dart';
@@ -146,13 +150,15 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
     routes: [
       GoRoute(
         path: AppRoutes.splash,
-        builder: (context, state) => const _SplashGate(),
+        builder: (context, state) => _screen(const _SplashGate()),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
-        builder: (context, state) => IntroPage(
-          onFinished: () => context.push(AppRoutes.setup),
-          onRestore: () => openRestore(context),
+        builder: (context, state) => _screen(
+          IntroPage(
+            onFinished: () => context.push(AppRoutes.setup),
+            onRestore: () => openRestore(context),
+          ),
         ),
       ),
       GoRoute(
@@ -198,10 +204,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
         path: AppRoutes.voiceEntry,
         pageBuilder: (context, state) => PdgSheetPage<VoiceResult>(
           key: state.pageKey,
-          child: VoicePage(
-            pickCategory: (type, selected) =>
-                pickCategoryFor(context, type, selected),
-          ),
+          child: const VoicePage(pickCategory: pickCategoryFor),
         ),
       ),
       GoRoute(
@@ -240,34 +243,36 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       GoRoute(
         path: AppRoutes.planned,
         builder: (context, state) =>
-            PlannedPage(onOpen: (id) => openTransaction(context, id)),
+            _screen(PlannedPage(onOpen: (id) => openTransaction(context, id))),
       ),
       GoRoute(
         path: AppRoutes.trash,
-        builder: (context, state) => const TrashPage(),
+        builder: (context, state) => _screen(const TrashPage()),
       ),
       GoRoute(
         path: AppRoutes.settings,
-        builder: (context, state) => SettingsPage(
-          onOpenCategories: () => context.push(AppRoutes.categories),
-          onOpenTrash: () => context.push(AppRoutes.trash),
-          onOpenImport: () => context.push(AppRoutes.import),
-          onExportHistory: () => exportHistory(context),
-          onExportDiagnostics: () => exportDiagnostics(context),
-          onOpenSecurity: () => context.push(AppRoutes.security),
-          onOpenPaymentDetection: () => openPaymentDetection(context),
-          onOpenNotifications: () => context.push(AppRoutes.notifications),
-          onBackup: () => openBackup(context),
-          onRestore: () => openRestore(context),
-          // Tout est effacé : l'application repart comme au premier
-          // lancement, sur la présentation (D-39).
-          onDataErased: () {
-            ProviderScope.containerOf(
-              context,
-              listen: false,
-            ).invalidate(budgetsTabPeriodProvider);
-            context.go(AppRoutes.onboarding);
-          },
+        builder: (context, state) => _screen(
+          SettingsPage(
+            onOpenCategories: () => context.push(AppRoutes.categories),
+            onOpenTrash: () => context.push(AppRoutes.trash),
+            onOpenImport: () => context.push(AppRoutes.import),
+            onExportHistory: () => exportHistory(context),
+            onExportDiagnostics: () => exportDiagnostics(context),
+            onOpenSecurity: () => context.push(AppRoutes.security),
+            onOpenPaymentDetection: () => openPaymentDetection(context),
+            onOpenNotifications: () => context.push(AppRoutes.notifications),
+            onBackup: () => openBackup(context),
+            onRestore: () => openRestore(context),
+            // Tout est effacé : l'application repart comme au premier
+            // lancement, sur la présentation (D-39).
+            onDataErased: () {
+              ProviderScope.containerOf(
+                context,
+                listen: false,
+              ).invalidate(budgetsTabPeriodProvider);
+              context.go(AppRoutes.onboarding);
+            },
+          ),
         ),
       ),
       GoRoute(
@@ -289,19 +294,23 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       ),
       GoRoute(
         path: AppRoutes.security,
-        builder: (context, state) => SecurityPage(
-          openPin: (mode) => openPinFlow(context, mode),
-          openBiometric: ({required afterSetup}) =>
-              openBiometricEnroll(context, afterSetup: afterSetup),
+        builder: (context, state) => _screen(
+          SecurityPage(
+            openPin: (mode) => openPinFlow(context, mode),
+            openBiometric: ({required afterSetup}) =>
+                openBiometricEnroll(context, afterSetup: afterSetup),
+          ),
         ),
       ),
       GoRoute(
         path: AppRoutes.notifications,
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) => NotificationsPage(
-            // L'autorisation du système ne verrouille pas Pandigo au retour.
-            systemScreen: (body) =>
-                ref.read(lockControllerProvider.notifier).external(body),
+        builder: (context, state) => _screen(
+          Consumer(
+            builder: (context, ref, _) => NotificationsPage(
+              // L'autorisation du système ne verrouille pas Pandigo au retour.
+              systemScreen: (body) =>
+                  ref.read(lockControllerProvider.notifier).external(body),
+            ),
           ),
         ),
       ),
@@ -353,9 +362,11 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       ),
       GoRoute(
         path: AppRoutes.categories,
-        builder: (context, state) => CategoriesPage(
-          openEditor: ({required type, editId}) =>
-              openCategoryEditor(context, type: type, editId: editId),
+        builder: (context, state) => _screen(
+          CategoriesPage(
+            openEditor: ({required type, editId}) =>
+                openCategoryEditor(context, type: type, editId: editId),
+          ),
         ),
       ),
       GoRoute(
@@ -387,15 +398,18 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
         path: '/transaction/:id',
         builder: (context, state) {
           final id = state.pathParameters['id']!;
-          return TransactionDetailPage(
-            id: id,
-            onEdit: () =>
-                context.push<PdgToastMessage>(AppRoutes.editTransaction(id)),
+          return _screen(
+            TransactionDetailPage(
+              id: id,
+              onEdit: () =>
+                  context.push<PdgToastMessage>(AppRoutes.editTransaction(id)),
+            ),
           );
         },
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(navigationShell: shell),
+        builder: (context, state, shell) =>
+            _screen(AppShell(navigationShell: shell)),
         branches: [
           _branch(
             AppRoutes.home,
@@ -419,6 +433,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
                 onSeeAll: () => context.go(AppRoutes.transactions),
                 onAdd: () => addTransaction(context),
               ),
+              updateNotice: const UpdateNoticeCard(),
               suggestions: PaymentSuggestionCards(
                 onAccept: (suggestion) =>
                     acceptPaymentSuggestion(context, suggestion),
@@ -454,6 +469,11 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
   );
 }
 
+/// Fond derrière la barre d'état sur chaque écran (bord à bord) : le
+/// contenu qui défile ne passe pas sous l'heure. Les feuilles plein écran
+/// ([PdgSheetPage]) le posent elles-mêmes.
+Widget _screen(Widget child) => PdgStatusBarScrim(child: child);
+
 /// Un onglet : on passe de l'un à l'autre sans animation, comme le prototype.
 StatefulShellBranch _branch(String path, WidgetBuilder page) =>
     StatefulShellBranch(
@@ -478,10 +498,9 @@ void _enterHome(
   String message,
 ) {
   final overlay = rootNavigator.currentState?.overlay;
-  final detection = ProviderScope.containerOf(
-    context,
-    listen: false,
-  ).read(paymentDetectionSupportedProvider);
+  final container = ProviderScope.containerOf(context, listen: false);
+  final detection = container.read(paymentDetectionSupportedProvider);
+  final updates = container.read(updateCheckSupportedProvider);
   context.go(AppRoutes.home);
   if (overlay == null) return;
   Timer(welcomeToastDelay, () async {
@@ -494,6 +513,17 @@ void _enterHome(
             root,
           ).push<PdgToastMessage>(AppRoutes.paymentDetection)
         : null;
+    // Puis la vérification des mises à jour (Android, D-70), désactivée tant
+    // que l'utilisateur ne l'accepte pas.
+    final after = rootNavigator.currentContext;
+    if (updates && after != null && after.mounted) {
+      if (await showUpdateOfferSheet(after) == true) {
+        await container
+            .read(appUpdateRepositoryProvider)
+            .setEnabled(enabled: true);
+        container.read(appUpdateCheckProvider).runIfDue(force: true).ignore();
+      }
+    }
     if (!overlay.mounted) return;
     PdgToast.showOn(
       overlay,

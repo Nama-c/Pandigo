@@ -50,6 +50,7 @@ class DashboardPage extends ConsumerStatefulWidget {
     required this.spendingSplit,
     required this.recentTransactions,
     this.suggestions,
+    this.updateNotice,
     super.key,
   });
 
@@ -62,6 +63,10 @@ class DashboardPage extends ConsumerStatefulWidget {
   /// Suggestions de paiement détecté (Android, §3.20), au-dessus de la carte
   /// principale ; elles posent leur propre écart.
   final Widget? suggestions;
+
+  /// Carte « Nouvelle version » (D-70), tout en haut ; elle pose son propre
+  /// écart.
+  final Widget? updateNotice;
 
   @override
   ConsumerState<DashboardPage> createState() => _DashboardPageState();
@@ -259,6 +264,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            ?widget.updateNotice,
             ?widget.suggestions,
             balanceCard,
             widget.budgetAlerts(_period),

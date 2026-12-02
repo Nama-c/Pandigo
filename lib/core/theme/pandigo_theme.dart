@@ -94,6 +94,34 @@ class PdgPageTransitionsBuilder extends PageTransitionsBuilder {
   }
 }
 
+/// Fond opaque derrière la barre d'état : l'application est dessinée bord à
+/// bord, et sans lui le contenu qui défile passe sous l'heure et les icônes
+/// du système. Posé sur chaque écran par le routeur et par les feuilles
+/// plein écran.
+class PdgStatusBarScrim extends StatelessWidget {
+  const PdgStatusBarScrim({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    if (top <= 0) return child;
+    return Stack(
+      children: [
+        Positioned.fill(child: child),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: top,
+          child: ColoredBox(color: context.pdg.bg),
+        ),
+      ],
+    );
+  }
+}
+
 extension PdgThemeContext on BuildContext {
   PdgColors get pdg => Theme.of(this).extension<PdgColors>()!;
   PdgTextStyles get pdgText => Theme.of(this).extension<PdgTextStyles>()!;

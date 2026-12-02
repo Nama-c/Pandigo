@@ -19,6 +19,13 @@ class MainActivity : FlutterFragmentActivity() {
     /// Réponse de `requestAccess`, rendue au retour du réglage du système.
     private var accessResult: MethodChannel.Result? = null
 
+    // Ouvrir l'application, par la notification ou non, retire la
+    // notification « Paiement détecté ».
+    override fun onResume() {
+        super.onResume()
+        PaymentNotificationQueue.dismissNotice(this)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Canal pandigo/payment_detection : détection des paiements (§3.20).
@@ -58,6 +65,19 @@ class MainActivity : FlutterFragmentActivity() {
                             ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                         )
                         result.success(null)
+                    }
+                    "openUrl" -> {
+                        val url = call.arguments as? String
+                        val opened = url != null && url.startsWith("https://") && try {
+                            startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                            true
+                        } catch (_: android.content.ActivityNotFoundException) {
+                            false
+                        }
+                        result.success(opened)
                     }
                     "onDeviceSpeech" -> onDeviceSpeech(call.arguments as? String ?: "fr", result)
                     else -> result.notImplemented()

@@ -34,7 +34,7 @@ final class SystemLocalNotifier implements LocalNotifier {
     try {
       await _plugin.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('ic_launcher_monochrome'),
+          android: AndroidInitializationSettings('ic_notification'),
           iOS: DarwinInitializationSettings(
             requestAlertPermission: false,
             requestBadgePermission: false,
@@ -53,7 +53,7 @@ final class SystemLocalNotifier implements LocalNotifier {
     android: AndroidNotificationDetails(
       'pandigo_${channel.name}',
       channelNames[channel] ?? channel.name,
-      icon: 'ic_launcher_monochrome',
+      icon: 'ic_notification',
     ),
     iOS: const DarwinNotificationDetails(),
   );
