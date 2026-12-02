@@ -26,4 +26,9 @@ abstract interface class SettingsRepository {
   /// Alertes de budget, activées par défaut **[V]**.
   Stream<bool> watchBudgetAlertsEnabled();
   Future<void> setBudgetAlertsEnabled({required bool enabled});
+
+  /// Nombre de fois où l'écran d'exemples de la saisie vocale a été montré
+  /// (D-69) : réglage de l'appareil, hors sauvegarde.
+  Future<int> readVoiceIntroViews();
+  Future<void> setVoiceIntroViews(int views);
 }

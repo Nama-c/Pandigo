@@ -9,6 +9,10 @@
          approximatives : pas d'alarme exacte. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Vérification des mises à jour (D-70) : option désactivée par défaut,
+         une lecture par jour au plus du numéro de la dernière version publiée.
+         Aucune donnée de l'utilisateur n'est envoyée. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Pandigo"
         android:name="${applicationName}"

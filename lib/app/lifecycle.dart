@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/database/database_providers.dart';
 import '../core/time/time_providers.dart';
+import '../features/app_update/domain/app_update_providers.dart';
 import '../features/notifications/presentation/notification_coordinator.dart';
 import '../features/payment_detection/domain/payment_detection_providers.dart';
 import '../features/security/presentation/lock_controller.dart';
@@ -40,6 +41,7 @@ class _AppLifecycleHooksState extends ConsumerState<AppLifecycleHooks> {
       if (!mounted) return;
       ref.read(paymentDetectionSyncProvider).run().ignore();
       ref.read(notificationCoordinatorProvider).start();
+      ref.read(appUpdateCheckProvider).runIfDue().ignore();
     });
   }
 
@@ -50,6 +52,8 @@ class _AppLifecycleHooksState extends ConsumerState<AppLifecycleHooks> {
     ref.read(notificationCoordinatorProvider).refresh().ignore();
     // Un échec est journalisé par la purge ; l'application continue.
     ref.read(trashPurgeProvider).runIfDue().ignore();
+    // Au plus une fois par jour, si l'option est activée (D-70).
+    ref.read(appUpdateCheckProvider).runIfDue().ignore();
   }
 
   @override

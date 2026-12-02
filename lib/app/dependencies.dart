@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:riverpod/misc.dart';
 
 import '../core/database/data_reset.dart';
@@ -6,6 +8,11 @@ import '../core/database/pandigo_database.dart';
 import '../core/error/diagnostics_log.dart';
 import '../core/error/diagnostics_providers.dart';
 import '../core/time/time_providers.dart';
+import '../features/app_update/data/drift_app_update_repository.dart';
+import '../features/app_update/data/github_release_source.dart';
+import '../features/app_update/data/platform_app_version.dart';
+import '../features/app_update/domain/app_update.dart';
+import '../features/app_update/domain/app_update_providers.dart';
 import '../features/balance/data/drift_balance_repository.dart';
 import '../features/balance/domain/balance_providers.dart';
 import '../features/budgets/data/drift_budget_repository.dart';
@@ -44,7 +51,9 @@ import '../features/voice/domain/voice_session.dart';
 /// [secrets], [deviceAuth] et [hasher] remplacent le trousseau,
 /// `local_auth` et le hash de 150 000 itérations dans les tests ;
 /// [backupCodec], l'Argon2id de 64 Mio ; [speech], la reconnaissance
-/// vocale du système ; [notifications], le service Android de détection.
+/// vocale du système ; [notifications], le service Android de détection ;
+/// [releases] et [installedVersion], la lecture des publications et la
+/// version installée (D-70).
 List<Override> pandigoOverrides({
   required PandigoDatabase database,
   required DiagnosticsLog log,
@@ -55,6 +64,8 @@ List<Override> pandigoOverrides({
   SpeechRecognizer? speech,
   PaymentNotificationSource? notifications,
   LocalNotifier? notifier,
+  ReleaseSource releases = const GitHubReleaseSource(),
+  AppVersion? installedVersion,
 }) => [
   databaseProvider.overrideWithValue(database),
   diagnosticsLogProvider.overrideWithValue(log),
@@ -149,5 +160,19 @@ List<Override> pandigoOverrides({
             NoticeChannel.reminder: 'Rappel de saisie',
           },
         ),
+  ),
+  appUpdateRepositoryProvider.overrideWith(
+    (ref) => DriftAppUpdateRepository(
+      ref.watch(databaseProvider),
+      clock: ref.watch(clockProvider),
+    ),
+  ),
+  releaseSourceProvider.overrideWithValue(releases),
+  currentAppVersionProvider.overrideWith(
+    (ref) async => installedVersion ?? await readInstalledVersion(),
+  ),
+  // Android seulement : l'application s'y installe aussi depuis le site.
+  updateCheckSupportedProvider.overrideWithValue(
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
   ),
 ];

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/theme/pandigo_tokens.dart';
+import '../../core/theme/pandigo_theme.dart';
 
 /// Page d'une feuille plein écran (E03, E09, E10, E13, E17, E20, E21, E24) :
 /// entrée du prototype (`.sheet`, fondu et montée de 48 dp en 340 ms),
@@ -42,7 +42,7 @@ final class PdgSheetPage<T> extends CustomTransitionPage<T> {
           child: child,
         ),
       ),
-      child: child,
+      child: PdgStatusBarScrim(child: child),
     );
   }
 }

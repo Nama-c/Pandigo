@@ -16,6 +16,7 @@ final class DriftSettingsRepository implements SettingsRepository {
   static const themeModeKey = 'theme_mode';
   static const onboardingCompletedKey = 'onboarding_completed';
   static const budgetAlertsEnabledKey = 'budget_alerts_enabled';
+  static const voiceIntroViewsKey = 'voice_intro_views';
 
   @override
   Stream<Currency> watchMainCurrency() => _watch(mainCurrencyKey).map(
@@ -55,6 +56,14 @@ final class DriftSettingsRepository implements SettingsRepository {
   @override
   Future<void> setBudgetAlertsEnabled({required bool enabled}) =>
       _set(budgetAlertsEnabledKey, '$enabled');
+
+  @override
+  Future<int> readVoiceIntroViews() async =>
+      int.tryParse(await _watch(voiceIntroViewsKey).first ?? '') ?? 0;
+
+  @override
+  Future<void> setVoiceIntroViews(int views) =>
+      _set(voiceIntroViewsKey, '$views');
 
   Stream<String?> _watch(String key) =>
       (_db.select(_db.settings)..where((s) => s.key.equals(key)))

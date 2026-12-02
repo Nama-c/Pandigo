@@ -139,9 +139,13 @@ object PaymentNotificationQueue {
             .putString(NOTICE_TITLE, title)
             .putString(NOTICE_BODY, body)
             .apply()
-        if (!enabled) {
-            context.getSystemService(NotificationManager::class.java)?.cancel(NOTICE_ID)
-        }
+        if (!enabled) dismissNotice(context)
+    }
+
+    /// Retire la notification « Paiement détecté » : l'utilisateur est dans
+    /// l'application, les suggestions y sont visibles.
+    fun dismissNotice(context: Context) {
+        context.getSystemService(NotificationManager::class.java)?.cancel(NOTICE_ID)
     }
 
     private fun looksLikePayment(raw: String): Boolean {
@@ -170,7 +174,7 @@ object PaymentNotificationQueue {
             )
         }
         val notice = Notification.Builder(context, CHANNEL)
-            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
             .setAutoCancel(true)

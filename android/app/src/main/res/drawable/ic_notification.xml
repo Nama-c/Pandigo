@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Petite icône des notifications : le glyphe Pandigo cadré sur sa taille
+     réelle (l'icône monochrome du lanceur garde la marge des icônes adaptatives
+     et paraît minuscule dans la barre d'état). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="60" android:viewportHeight="60">
+    <group android:translateX="-22.75" android:translateY="-18.25">
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M33,25 A6,6 0 0 1 39,31 L39,70 A6,6 0 0 1 27,70 L27,31 A6,6 0 0 1 33,25 Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="11" android:strokeLineCap="round"
+            android:pathData="M39,43 A17,17 0 1 1 47.5,57.7" />
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M42,57.7 A5.5,5.5 0 1 0 53,57.7 A5.5,5.5 0 1 0 42,57.7 Z" />
+    </group>
+</vector>
